@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.4.0-beta.2] - 2026-12-06
+### Added
+- Multi-provider AI support (OpenAI, Anthropic, Ollama).
+- Settings UI redesigned for clarity and collapsible privacy sections.
+- Manage Countries shortcut in the Contract Wizard.
+- Arabic language English-generation warning banner.
+
+### Fixed
+- CRITICAL: Resolved silent DPAPI decryption failures overwriting contract data.
+- CRITICAL: Fixed app crash when deleting contracts with saved analyses (Cascade Delete).
+- Fixed duplicated contracts losing their text and jurisdiction.
+- Fixed PDF export failing if the local database was temporarily unavailable.
+- Fixed dark mode showing blue instead of dark slate.
+- Fixed raw C# object names appearing in dropdown menus.
+
 ## 0.4.0-beta.1 (local candidate)
 - Local test installer uses Windows upgrade version 0.4.0.1 and retains the v0.2.2 installer AppId.
 - About displays the assembly version plus its build commit and UTC timestamp.

@@ -16,7 +16,7 @@
 ;   ISCC.exe /DAppVersion=0.4.0.1 installer\DraftEngine.iss
 ; The fallback below only keeps a manual ISCC run from failing.
 #ifndef AppVersion
-#define AppVersion "0.4.0.1"
+#define AppVersion "0.4.0.2"
 #endif
 ; ---------------------------------------------------------------------------
 

@@ -133,49 +133,29 @@ public sealed class SensitiveDataInterceptor : SaveChangesInterceptor, IMaterial
 
         foreach (var propertyName in propertyNames)
         {
+            var propertyInfo = GetCachedProperty(entityType, propertyName);
+            if (propertyInfo?.GetValue(entity) is not string value ||
+                !value.StartsWith(MarkerPrefix, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             try
             {
-                var propertyInfo = GetCachedProperty(entityType, propertyName);
-                if (propertyInfo?.GetValue(entity) is string value &&
-                    value.StartsWith(MarkerPrefix, StringComparison.Ordinal))
-                {
-                    try
-                    {
-                        var decrypted = Unprotect(value);
-                        propertyInfo.SetValue(entity, decrypted);
-                    }
-                    catch (Exception ex)
-                    {
-                        _logger?.LogWarning(ex,
-                            "Decrypting sensitive column '{PropertyName}' on entity '{EntityType}' failed during materialization; applying defensive value.",
-                            propertyName,
-                            entityType.Name);
-                        try
-                        {
-                            if (propertyInfo != null && propertyInfo.CanWrite)
-                            {
-                                var propType = propertyInfo.PropertyType;
-                                if (propType == typeof(string))
-                                {
-                                    propertyInfo.SetValue(entity, string.Empty);
-                                }
-                                else if (Nullable.GetUnderlyingType(propType) == typeof(string))
-                                {
-                                    propertyInfo.SetValue(entity, null);
-                                }
-                                // For non-nullable required strings, setting empty is defensive; avoid leaving DEENC1: visible
-                            }
-                        }
-                        catch
-                        {
-                            // Avoid breaking materialization
-                        }
-                    }
-                }
+                propertyInfo.SetValue(entity, Unprotect(value));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Continue to other properties
+                // Never replace unreadable ciphertext with a blank value: that would look like
+                // an empty contract and the next save would persist the loss. Fail loudly so
+                // the caller can warn the user that the database belongs to another profile.
+                _logger?.LogError(ex,
+                    "Decrypting sensitive column '{PropertyName}' on entity '{EntityType}' failed during materialization.",
+                    propertyName,
+                    entityType.Name);
+                throw new InvalidOperationException(
+                    "Unable to decrypt contract data. The database may have been moved to a different Windows user account.",
+                    ex);
             }
         }
 

@@ -485,6 +485,8 @@
   <data name="Clause.BodyLabel" xml:space="preserve"><value>Body template</value></data>
   <data name="Clause.BodyAutomation" xml:space="preserve"><value>Clause body template</value></data>
   <data name="Clause.Optional" xml:space="preserve"><value>Optional clause</value></data>
+  <data name="Clause.OptionalBadge" xml:space="preserve"><value>Optional</value></data>
+  <data name="Clause.ColumnDetails" xml:space="preserve"><value>Details</value></data>
   <data name="Clause.OptionalAutomation" xml:space="preserve"><value>Mark clause as optional</value></data>
   <data name="Clause.Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Clause.CancelAutomation" xml:space="preserve"><value>Discard changes</value></data>

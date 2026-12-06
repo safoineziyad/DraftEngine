@@ -175,6 +175,22 @@ public partial class DraftEngineDbContext
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
+        modelBuilder.Entity<ContractAnalysis>(entity =>
+        {
+            entity.ToTable("ContractAnalyses");
+            entity.HasKey(analysis => analysis.Id);
+
+            entity.HasIndex(analysis => analysis.ContractId);
+
+            // A saved review belongs to the contract it was run for; removing the contract
+            // removes its analyses instead of leaving them behind (or blocking the delete
+            // with a foreign-key violation). Standalone imports keep a null ContractId.
+            entity.HasOne(analysis => analysis.Contract)
+                .WithMany()
+                .HasForeignKey(analysis => analysis.ContractId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
         modelBuilder.Entity<WizardDraft>(entity =>
         {
             entity.ToTable("WizardDrafts");

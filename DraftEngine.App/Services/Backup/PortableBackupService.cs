@@ -210,6 +210,9 @@ public sealed class PortableBackupService : IPortableBackupService
         var contractFields = await context.Set<ContractField>().AsNoTracking().ToListAsync(cancellationToken);
         var chatMessages = await context.Set<ChatMessage>().AsNoTracking().ToListAsync(cancellationToken);
         var contractVersions = await context.Set<ContractVersion>().AsNoTracking().ToListAsync(cancellationToken);
+        // FileName and ResultJson are encrypted columns, so load entities (not projections)
+        // and let the materialization interceptor hand back plaintext for the DTO.
+        var contractAnalyses = await context.Set<ContractAnalysis>().AsNoTracking().ToListAsync(cancellationToken);
 
         var payload = new BackupPayload
         {
@@ -288,6 +291,18 @@ public sealed class PortableBackupService : IPortableBackupService
                 Reason = version.Reason,
                 CreatedAt = version.CreatedAt
             }).ToList(),
+            ContractAnalyses = contractAnalyses.Select(analysis => new BackupContractAnalysis
+            {
+                Id = analysis.Id,
+                ContractId = analysis.ContractId,
+                FileName = analysis.FileName,
+                ContractType = analysis.ContractType,
+                ResultJson = analysis.ResultJson,
+                CreatedAt = analysis.CreatedAt,
+                UpdatedAt = analysis.UpdatedAt,
+                IsArchived = analysis.IsArchived,
+                ArchivedAt = analysis.ArchivedAt
+            }).ToList(),
             GeneratedDocuments = await context.Set<GeneratedDocument>().AsNoTracking().Select(document => new BackupGeneratedDocument
             {
                 Id = document.Id,
@@ -350,6 +365,7 @@ public sealed class PortableBackupService : IPortableBackupService
         await context.Set<ChatMessage>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<ContractVersion>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<GeneratedDocument>().ExecuteDeleteAsync(cancellationToken);
+        await context.Set<ContractAnalysis>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<Contract>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<Clause>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<WizardDraft>().ExecuteDeleteAsync(cancellationToken);
@@ -434,6 +450,19 @@ public sealed class PortableBackupService : IPortableBackupService
             CreatedAt = message.CreatedAt
         }));
 
+        context.AddRange(payload.ContractAnalyses.Select(analysis => new ContractAnalysis
+        {
+            Id = analysis.Id,
+            ContractId = analysis.ContractId,
+            FileName = analysis.FileName,
+            ContractType = analysis.ContractType,
+            ResultJson = analysis.ResultJson,
+            CreatedAt = analysis.CreatedAt,
+            UpdatedAt = analysis.UpdatedAt,
+            IsArchived = analysis.IsArchived,
+            ArchivedAt = analysis.ArchivedAt
+        }));
+
         context.AddRange(payload.ContractVersions.Select(version => new ContractVersion
         {
             Id = version.Id,
@@ -485,7 +514,8 @@ public sealed class PortableBackupService : IPortableBackupService
             ("ContractClauses", "UPDATE sqlite_sequence SET seq = (SELECT COALESCE(MAX(Id), 0) FROM ContractClauses) WHERE name = {0}"),
             ("ChatMessages", "UPDATE sqlite_sequence SET seq = (SELECT COALESCE(MAX(Id), 0) FROM ChatMessages) WHERE name = {0}"),
             ("ContractVersions", "UPDATE sqlite_sequence SET seq = (SELECT COALESCE(MAX(Id), 0) FROM ContractVersions) WHERE name = {0}"),
-            ("GeneratedDocuments", "UPDATE sqlite_sequence SET seq = (SELECT COALESCE(MAX(Id), 0) FROM GeneratedDocuments) WHERE name = {0}")
+            ("GeneratedDocuments", "UPDATE sqlite_sequence SET seq = (SELECT COALESCE(MAX(Id), 0) FROM GeneratedDocuments) WHERE name = {0}"),
+            ("ContractAnalyses", "UPDATE sqlite_sequence SET seq = (SELECT COALESCE(MAX(Id), 0) FROM ContractAnalyses) WHERE name = {0}")
         };
         foreach (var (table, sql) in commands)
         {
@@ -645,7 +675,9 @@ public sealed class PortableBackupService : IPortableBackupService
             payload.ContractClauses.Any(selection => !contractIds.Contains(selection.ContractId)) ||
             payload.ChatMessages.Any(message => !contractIds.Contains(message.ContractId)) ||
             payload.ContractVersions.Any(version => !contractIds.Contains(version.ContractId)) ||
-            payload.GeneratedDocuments.Any(document => !contractIds.Contains(document.ContractId)))
+            payload.GeneratedDocuments.Any(document => !contractIds.Contains(document.ContractId)) ||
+            payload.ContractAnalyses.Any(analysis =>
+                analysis.ContractId.HasValue && !contractIds.Contains(analysis.ContractId.Value)))
         {
             throw new BackupFormatException("The backup contains records that reference a missing contract.");
         }

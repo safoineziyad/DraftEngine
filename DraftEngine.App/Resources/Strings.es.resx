@@ -485,6 +485,8 @@
   <data name="Clause.BodyLabel" xml:space="preserve"><value>Cuerpo de la plantilla</value></data>
   <data name="Clause.BodyAutomation" xml:space="preserve"><value>Cuerpo de la plantilla de cláusula</value></data>
   <data name="Clause.Optional" xml:space="preserve"><value>Cláusula opcional</value></data>
+  <data name="Clause.OptionalBadge" xml:space="preserve"><value>Opcional</value></data>
+  <data name="Clause.ColumnDetails" xml:space="preserve"><value>Detalles</value></data>
   <data name="Clause.OptionalAutomation" xml:space="preserve"><value>Marcar la cláusula como opcional</value></data>
   <data name="Clause.Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Clause.CancelAutomation" xml:space="preserve"><value>Descartar cambios</value></data>

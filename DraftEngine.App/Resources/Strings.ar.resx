@@ -485,6 +485,8 @@
   <data name="Clause.BodyLabel" xml:space="preserve"><value>نص القالب</value></data>
   <data name="Clause.BodyAutomation" xml:space="preserve"><value>نص قالب البند</value></data>
   <data name="Clause.Optional" xml:space="preserve"><value>بند اختياري</value></data>
+  <data name="Clause.OptionalBadge" xml:space="preserve"><value>اختياري</value></data>
+  <data name="Clause.ColumnDetails" xml:space="preserve"><value>التفاصيل</value></data>
   <data name="Clause.OptionalAutomation" xml:space="preserve"><value>تعليم البند كاختياري</value></data>
   <data name="Clause.Cancel" xml:space="preserve"><value>إلغاء</value></data>
   <data name="Clause.CancelAutomation" xml:space="preserve"><value>تجاهل التغييرات</value></data>

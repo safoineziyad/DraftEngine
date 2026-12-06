@@ -172,7 +172,7 @@ public class DpapiRoundtripIntegrationTests
     }
 
     [Fact]
-    public async Task DecryptFailure_WithCorruptedCiphertext_ScrubsValueInsteadOfLeakingCiphertext()
+    public async Task DecryptFailure_WithCorruptedCiphertext_ThrowsInsteadOfScrubbingValue()
     {
         var dbPath = Path.Combine(Path.GetTempPath(), $"draftengine_dpapi_{Guid.NewGuid():N}.db");
         try
@@ -230,21 +230,16 @@ public class DpapiRoundtripIntegrationTests
                 Assert.Equal(corruptValue, reader.GetString(1));
             }
 
-            // A failed decryption may never break materialization: the load must not throw.
-            Contract loaded;
-            using (var context = new DraftEngineDbContext(options))
+            // A failed decryption must surface as an actionable error instead of silently
+            // replacing the user's contract text with an empty string, which the next save
+            // would persist as real data loss.
+            var failure = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
             {
-                loaded = await context.Contracts.AsNoTracking().SingleAsync();
-            }
-
-            // The intact columns are still decrypted: the failure was isolated to AssembledText.
-            Assert.Equal("Safe Client", loaded.ClientName);
-            Assert.Equal("safe@example.com", loaded.ClientEmail);
-            Assert.Equal("""[{"name":"Acme"}]""", loaded.PartiesJson);
-
-            // On decryption failure, the interceptor applies a defensive value (empty string)
-            // to avoid leaking DEENC1: ciphertext to the UI.
-            Assert.Equal(string.Empty, loaded.AssembledText);
+                using var context = new DraftEngineDbContext(options);
+                await context.Contracts.AsNoTracking().SingleAsync();
+            });
+            Assert.Contains("Unable to decrypt contract data", failure.Message);
+            Assert.IsType<FormatException>(failure.InnerException);
 
             // The failed load did not write back: the row on disk is byte-for-byte what was written.
             using (var conn = new SqliteConnection($"Data Source={dbPath}"))

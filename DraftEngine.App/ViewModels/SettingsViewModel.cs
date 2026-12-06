@@ -66,7 +66,14 @@ public partial class SettingsViewModel : ObservableObject
     /// Model ids offered in the picker: whatever the provider published plus the current manual
     /// id. Nothing is hardcoded and no pricing is attached.
     /// </summary>
-    public ObservableCollection<string> ModelOptions { get; } = new();
+    public ObservableCollection<string> ModelOptions { get; } = new()
+    {
+        "gpt-4o",
+        "gpt-4o-mini",
+        "o1-mini",
+        "o3-mini",
+        "gpt-4-turbo"
+    };
 
     /// <summary>Configured providers; the active one is used for drafting.</summary>
     public ObservableCollection<AiProfile> Profiles { get; } = new();
@@ -488,6 +495,8 @@ public partial class SettingsViewModel : ObservableObject
         {
             var current = _settingsService.Current;
             current.AiDataConsentAccepted = false;
+            current.AiDataConsentAcceptedAtUtc = null;
+            current.AiDataConsentMode = null;
             await _settingsService.SaveAsync(current);
             AiConsentGranted = false;
             SetSaveStatus("Settings.ConsentRevoked");
@@ -668,6 +677,10 @@ public partial class SettingsViewModel : ObservableObject
                 // Preserve the AI data-sharing acknowledgement — editing settings must not
                 // silently withdraw the consent given during a chat edit.
                 AiDataConsentAccepted = AiConsentGranted,
+                AiDataMode = _settingsService.Current.AiDataMode,
+                UseMoroccoDataProtectionDefaults = _settingsService.Current.UseMoroccoDataProtectionDefaults,
+                AiDataConsentAcceptedAtUtc = _settingsService.Current.AiDataConsentAcceptedAtUtc,
+                AiDataConsentMode = _settingsService.Current.AiDataConsentMode,
                 OnboardingCompleted = _settingsService.Current.OnboardingCompleted,
                 OpenAiBaseUrl = string.IsNullOrWhiteSpace(OpenAiBaseUrl) ? null : OpenAiBaseUrl.Trim(),
                 UseCustomOpenAiEndpoint = UseCustomOpenAiEndpoint,
@@ -1019,7 +1032,7 @@ public partial class SettingsViewModel : ObservableObject
             UseCustomOpenAiEndpoint = saved.UseCustomOpenAiEndpoint;
             OpenAiBaseUrl = saved.OpenAiBaseUrl ?? string.Empty;
             HidePartyNamesFromAi = saved.HidePartyNamesFromAi;
-            AiConsentGranted = saved.AiDataConsentAccepted;
+            AiConsentGranted = saved.HasCloudAiConsent;
             IsDirty = false;
         }
         finally

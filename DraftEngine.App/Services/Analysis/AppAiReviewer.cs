@@ -1,5 +1,8 @@
 using DraftEngine.Analysis;
+using DraftEngine.AI.Exceptions;
+using DraftEngine.App.Services;
 using DraftEngine.App.Services.Settings;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
 
 namespace DraftEngine.App.Services.Analysis;
@@ -29,9 +32,14 @@ public sealed class AppAiReviewer : IAiReviewer
         AiReviewRequest request,
         CancellationToken cancellationToken = default)
     {
-        if (!_settings.Current.AiDataConsentAccepted)
+        if (_settings.Current.AiDataMode == AiDataMode.Disabled)
         {
-            throw new InvalidOperationException("AI review requires consent.");
+            throw new AiEndpointPolicyException(AiEndpointPolicyFailure.Disabled);
+        }
+
+        if (_settings.Current.AiDataMode == AiDataMode.CloudWithConsent && !_settings.Current.HasCloudAiConsent)
+        {
+            throw new OpenAiConsentRequiredException();
         }
 
         var names = PartyNameDetector.Detect(request.DocumentText);

@@ -3,6 +3,7 @@ using DraftEngine.AI.Exceptions;
 using DraftEngine.App.Configuration;
 using DraftEngine.App.Services;
 using DraftEngine.App.Services.Settings;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
 
 namespace DraftEngine.App.Tests;
@@ -46,6 +47,9 @@ public sealed class AiConsentGateTests
             Current = new AppSettings
             {
                 AiDataConsentAccepted = consent,
+                AiDataMode = AiDataMode.CloudWithConsent,
+                AiDataConsentAcceptedAtUtc = consent ? DateTimeOffset.UtcNow : null,
+                AiDataConsentMode = consent ? AiDataMode.CloudWithConsent : null,
                 OpenAiApiKey = key,
                 OpenAiModel = "test-model",
                 ActiveAiProfileId = "p1",

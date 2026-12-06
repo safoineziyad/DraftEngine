@@ -572,4 +572,5 @@
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>تجاهل</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>تم التصدير إلى {0}. تعذّر تحديث سجل التصدير.</value></data>
+  <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>إدارة الدول في الإعدادات</value></data>
 </root>

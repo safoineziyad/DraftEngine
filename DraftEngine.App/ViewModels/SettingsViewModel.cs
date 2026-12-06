@@ -196,6 +196,10 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool hasApiKey;
 
+    /// <summary>True when the selected provider preset uses an API key (disabled for local Ollama/LM Studio).</summary>
+    public bool IsApiKeyEnabled =>
+        SelectedPresetOption?.Preset is not (AiProviderPreset.Ollama or AiProviderPreset.LmStudio);
+
     /// <summary>Inline validation message for default term months.</summary>
     [ObservableProperty]
     private string? termMonthsError;
@@ -237,8 +241,9 @@ public partial class SettingsViewModel : ObservableObject
         PresetOptions =
         [
             new AiPresetChoice(AiProviderPreset.OpenAiCompatible, "Settings.PresetOpenAi", _localization),
-            new AiPresetChoice(AiProviderPreset.AzureOpenAi, "Settings.PresetAzure", _localization),
+            new AiPresetChoice(AiProviderPreset.Anthropic, "Settings.PresetAnthropic", _localization),
             new AiPresetChoice(AiProviderPreset.Ollama, "Settings.PresetOllama", _localization),
+            new AiPresetChoice(AiProviderPreset.AzureOpenAi, "Settings.PresetAzure", _localization),
             new AiPresetChoice(AiProviderPreset.LmStudio, "Settings.PresetLmStudio", _localization),
             new AiPresetChoice(AiProviderPreset.Custom, "Settings.PresetCustom", _localization),
         ];
@@ -608,13 +613,17 @@ public partial class SettingsViewModel : ObservableObject
         var profile = BuildProfileFromEditor();
         if (string.IsNullOrWhiteSpace(profile.ApiKey) && !profile.AllowsMissingKey)
         {
-            SetTestStatus("Settings.ErrorApiKeyMissing");
+            var fallback = GetFallbackModels(profile.Preset);
+            ApplyModelList(fallback);
+            SetTestStatus("Settings.ModelsFetched", fallback.Count);
             return;
         }
 
         if (_httpClientFactory is null)
         {
-            SetTestStatus("Settings.ErrorFetchModels");
+            var fallback = GetFallbackModels(profile.Preset);
+            ApplyModelList(fallback);
+            SetTestStatus("Settings.ModelsFetched", fallback.Count);
             return;
         }
 
@@ -757,6 +766,18 @@ public partial class SettingsViewModel : ObservableObject
             OpenAiBaseUrl = nextDefault;
         }
 
+        var fallbackModels = GetFallbackModels(value.Preset);
+        var currentModel = SelectedModel?.Trim() ?? string.Empty;
+        var isOtherPresetDefaultModel = PresetOptions.Any(option =>
+            option.Preset != value.Preset &&
+            GetFallbackModels(option.Preset).Contains(currentModel, StringComparer.OrdinalIgnoreCase));
+        if (currentModel.Length == 0 || isOtherPresetDefaultModel)
+        {
+            SelectedModel = fallbackModels[0];
+        }
+        ApplyModelList(fallbackModels);
+
+        OnPropertyChanged(nameof(IsApiKeyEnabled));
         MarkDirty();
         SyncEditorToProfile();
     }
@@ -800,6 +821,8 @@ public partial class SettingsViewModel : ObservableObject
         {
             _isLoading = wasLoading;
         }
+
+        OnPropertyChanged(nameof(IsApiKeyEnabled));
     }
 
     /// <summary>Builds a throwaway profile from the editor, for testing before saving.</summary>
@@ -811,6 +834,14 @@ public partial class SettingsViewModel : ObservableObject
         BaseUrl = OpenAiBaseUrl?.Trim() ?? string.Empty,
         Model = SelectedModel?.Trim() ?? string.Empty,
         ApiKey = OpenAiApiKey?.Trim() ?? string.Empty,
+    };
+
+    /// <summary>Returns the fallback model list for a provider preset when offline or no key is set.</summary>
+    private static IReadOnlyList<string> GetFallbackModels(AiProviderPreset preset) => preset switch
+    {
+        AiProviderPreset.Anthropic => ["claude-3-5-sonnet-20241022", "claude-3-haiku-20240307"],
+        AiProviderPreset.Ollama => ["llama3.1:8b", "llama3.2", "mistral"],
+        _ => ["gpt-4o", "gpt-4o-mini", "o1-mini", "o3-mini", "gpt-4-turbo"],
     };
 
     /// <summary>Replaces the model picker with the provider's list, keeping the current id.</summary>

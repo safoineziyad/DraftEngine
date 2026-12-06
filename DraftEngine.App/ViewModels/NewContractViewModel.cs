@@ -52,6 +52,14 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     /// <summary>Localized Business notice.</summary>
     public string NotLegalAdviceText => _localization.GetString("Profile.Notice.NotLegalAdvice");
 
+    /// <summary>Warns Arabic UI users that generated contract templates are currently English-only.</summary>
+    public bool ShowArabicEnglishOnlyNotice =>
+        string.Equals(_localization.Culture.TwoLetterISOLanguageName, "ar", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Warning text shown when the active UI culture is Arabic.</summary>
+    public string ArabicEnglishOnlyNoticeText =>
+        "Notice: Contract templates are currently only available in English. The generated document will be in English.";
+
     private bool _clausesLoaded;
 
     /// <summary>The page title shown in the view header.</summary>
@@ -422,6 +430,7 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         OnPropertyChanged(nameof(BackAutomationName));
         OnPropertyChanged(nameof(NextAutomationName));
         OnPropertyChanged(nameof(AiPolishAutomationName));
+        OnPropertyChanged(nameof(ShowArabicEnglishOnlyNotice));
 
         foreach (var step in Steps)
         {

@@ -344,8 +344,9 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         }
     }
 
+    /// <summary>Refresh button on the saved-analyses card: reloads the list from the database.</summary>
     [RelayCommand]
-    private async Task ReloadRecentCommandAsync() => await ReloadRecentAsync();
+    private async Task RefreshRecentAsync() => await ReloadRecentAsync();
 }
 
 public sealed record ContractTypeOption(string Id, string DisplayName);

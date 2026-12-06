@@ -941,7 +941,7 @@ namespace DraftEngine.Data.Migrations
 
                     b.HasIndex("ContractId");
 
-                    b.ToTable("ContractAnalyses");
+                    b.ToTable("ContractAnalyses", (string)null);
                 });
 
             modelBuilder.Entity("DraftEngine.Core.Models.ContractClause", b =>
@@ -1166,7 +1166,8 @@ namespace DraftEngine.Data.Migrations
                 {
                     b.HasOne("DraftEngine.Core.Models.Contract", "Contract")
                         .WithMany()
-                        .HasForeignKey("ContractId");
+                        .HasForeignKey("ContractId")
+                        .OnDelete(DeleteBehavior.Cascade);
 
                     b.Navigation("Contract");
                 });

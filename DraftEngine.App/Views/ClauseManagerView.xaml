@@ -30,6 +30,7 @@
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
@@ -81,8 +82,35 @@
                     </Grid>
                 </Border>
 
+                <!-- Column headers: widths mirror the row template below. -->
+                <Border Grid.Row="1" Padding="16,8"
+                        Background="{DynamicResource PanelBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,0,1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*" />
+                            <ColumnDefinition Width="1.5*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="Auto" MinWidth="80" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{loc:T Clause.TitleLabel}" FontWeight="SemiBold"
+                                   Margin="0,0,12,0" TextTrimming="CharacterEllipsis"
+                                   Style="{StaticResource SecondaryTextStyle}" />
+                        <TextBlock Grid.Column="1" Text="{loc:T Clause.CategoryLabel}" FontWeight="SemiBold"
+                                   Margin="0,0,12,0" TextTrimming="CharacterEllipsis"
+                                   Style="{StaticResource SecondaryTextStyle}" />
+                        <TextBlock Grid.Column="2" Text="{loc:T Clause.FilterSource}" FontWeight="SemiBold"
+                                   Margin="0,0,12,0" TextTrimming="CharacterEllipsis"
+                                   Style="{StaticResource SecondaryTextStyle}" />
+                        <TextBlock Grid.Column="3" Text="{loc:T Clause.ColumnDetails}" FontWeight="SemiBold"
+                                   Margin="8,0,0,0"
+                                   Style="{StaticResource SecondaryTextStyle}" />
+                    </Grid>
+                </Border>
+
                 <!-- Rows -->
-                <ListView Grid.Row="1" ItemsSource="{Binding Clauses}"
+                <ListView Grid.Row="2" ItemsSource="{Binding Clauses}"
                           SelectedItem="{Binding SelectedClause, Mode=TwoWay}"
                           AutomationProperties.Name="{loc:T Clause.ListAutomation}">
                     <ListView.ItemContainerStyle>
@@ -109,18 +137,30 @@
                                            TextTrimming="CharacterEllipsis" />
                                 <TextBlock Grid.Column="2" Text="{Binding Source}"
                                            VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" />
-                                <TextBlock Grid.Column="3" VerticalAlignment="Center" Margin="8,0,0,0"
-                                           Style="{StaticResource SecondaryTextStyle}" FontSize="11">
-                                    <Run Text="{Binding SortOrder}" />
-                                    <Run Text="{Binding IsOptional, StringFormat=' optional'}" />
-                                </TextBlock>
+                                <StackPanel Grid.Column="3" Orientation="Horizontal"
+                                            VerticalAlignment="Center" Margin="8,0,0,0">
+                                    <TextBlock Text="{Binding SortOrder}" VerticalAlignment="Center"
+                                               Style="{StaticResource SecondaryTextStyle}" FontSize="11" />
+                                    <!-- Badge instead of "True optional" / "False optional". -->
+                                    <Border Margin="8,0,0,0" Padding="8,1" CornerRadius="9"
+                                            VerticalAlignment="Center"
+                                            Visibility="{Binding IsOptional, Converter={StaticResource BoolToVis}}">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="{DynamicResource BadgeGeneratedBackgroundBrush}" />
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{loc:T Clause.OptionalBadge}" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="{DynamicResource DiffAddedForegroundBrush}" />
+                                    </Border>
+                                </StackPanel>
                             </Grid>
                         </DataTemplate>
                     </ListView.ItemTemplate>
                 </ListView>
 
                 <!-- Empty state -->
-                <StackPanel Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center"
+                <StackPanel Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center"
                             Visibility="{Binding HasNoClauses, Converter={StaticResource BoolToVis}}">
                     <TextBlock Text="{loc:T Clause.Empty}"
                                Style="{StaticResource BodyTextStyle}" FontSize="15"

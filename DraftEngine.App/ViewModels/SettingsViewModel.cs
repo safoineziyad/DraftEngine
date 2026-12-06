@@ -104,6 +104,12 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool isKeyVisible;
 
+    /// <summary>
+    /// Inverse of <see cref="IsKeyVisible"/>: drives the masked PasswordBox's visibility so the
+    /// Show/Hide button reliably swaps the two controls.
+    /// </summary>
+    public bool IsKeyHidden => !IsKeyVisible;
+
     /// <summary>Language code selected in the picker (e.g. "en", "fr", "ar", "es").</summary>
     [ObservableProperty]
     private string selectedLanguage = "en";
@@ -869,7 +875,11 @@ public partial class SettingsViewModel : ObservableObject
         MarkDirty();
     }
 
-    partial void OnIsKeyVisibleChanged(bool value) => OnPropertyChanged(nameof(ShowHideKeyText));
+    partial void OnIsKeyVisibleChanged(bool value)
+    {
+        OnPropertyChanged(nameof(ShowHideKeyText));
+        OnPropertyChanged(nameof(IsKeyHidden));
+    }
 
     partial void OnAiConsentGrantedChanged(bool value) =>
         OnPropertyChanged(nameof(AiConsentStatusText));

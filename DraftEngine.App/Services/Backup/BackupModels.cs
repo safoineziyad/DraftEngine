@@ -22,6 +22,7 @@ public sealed class BackupPayload
     public List<BackupClause> Clauses { get; set; } = [];
     public List<BackupChatMessage> ChatMessages { get; set; } = [];
     public List<BackupContractVersion> ContractVersions { get; set; } = [];
+    public List<BackupContractAnalysis> ContractAnalyses { get; set; } = [];
     public List<BackupGeneratedDocument> GeneratedDocuments { get; set; } = [];
     public List<BackupWizardDraft> WizardDrafts { get; set; } = [];
     public List<BackupContractAnalysis> ContractAnalyses { get; set; } = [];
@@ -123,6 +124,21 @@ public sealed class BackupGeneratedDocument
     public int FileType { get; set; }
     public DateTime GeneratedAt { get; set; }
     public int Version { get; set; }
+}
+
+public sealed class BackupContractAnalysis
+{
+    public int Id { get; set; }
+
+    /// <summary>Null for a standalone imported document that is not linked to a contract.</summary>
+    public int? ContractId { get; set; }
+    public string FileName { get; set; } = string.Empty;
+    public string ContractType { get; set; } = string.Empty;
+    public string ResultJson { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; }
+    public DateTime UpdatedAt { get; set; }
+    public bool IsArchived { get; set; }
+    public DateTime? ArchivedAt { get; set; }
 }
 
 public sealed class BackupWizardDraft

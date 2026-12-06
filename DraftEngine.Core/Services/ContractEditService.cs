@@ -45,7 +45,9 @@ public class ContractEditService : IContractEditService
             VenueCity = source.VenueCity,
             TermMonths = source.TermMonths,
             Status = ContractStatus.Draft,
-            AssembledText = string.Empty,
+            // A duplicate keeps the source's generated text so the copy opens with the
+            // document the user already reviewed; only the export path is reset.
+            AssembledText = source.AssembledText,
             FinalFilePath = string.Empty
         };
         database.Set<Contract>().Add(copy);

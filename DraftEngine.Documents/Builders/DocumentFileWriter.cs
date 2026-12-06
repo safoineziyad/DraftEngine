@@ -60,7 +60,18 @@ internal static class DocumentFileWriter
     {
         using var stream = File.OpenRead(path);
         Span<byte> header = stackalloc byte[PdfHeader.Length];
-        if (stream.Read(header) != header.Length || !header.SequenceEqual(PdfHeader))
+        try
+        {
+            // ReadExactly: a single Read may legally return fewer bytes, which used to reject
+            // a perfectly valid PDF as invalid.
+            stream.ReadExactly(header);
+        }
+        catch (EndOfStreamException)
+        {
+            throw new InvalidDataException("The generated file is not a valid PDF document.");
+        }
+
+        if (!header.SequenceEqual(PdfHeader))
         {
             throw new InvalidDataException("The generated file is not a valid PDF document.");
         }
@@ -71,7 +82,16 @@ internal static class DocumentFileWriter
     {
         using var stream = File.OpenRead(path);
         Span<byte> header = stackalloc byte[ZipHeader.Length];
-        if (stream.Read(header) != header.Length || !header.SequenceEqual(ZipHeader))
+        try
+        {
+            stream.ReadExactly(header);
+        }
+        catch (EndOfStreamException)
+        {
+            throw new InvalidDataException("The generated file is not a valid DOCX package.");
+        }
+
+        if (!header.SequenceEqual(ZipHeader))
         {
             throw new InvalidDataException("The generated file is not a valid DOCX package.");
         }

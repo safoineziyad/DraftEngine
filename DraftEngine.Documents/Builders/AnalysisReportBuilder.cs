@@ -66,42 +66,68 @@ public sealed class AnalysisReportBuilder
     public Task<string> BuildPdfAsync(AnalysisResult result, string outputPath, CancellationToken cancellationToken = default) =>
         Task.Run(() =>
         {
-            QuestPdfConfiguration.EnsureInitialized();
-            QuestPDF.Fluent.Document.Create(container =>
+            ArgumentNullException.ThrowIfNull(result);
+            if (string.IsNullOrWhiteSpace(outputPath))
             {
-                container.Page(page =>
-                {
-                    page.Size(PageSizes.Letter);
-                    page.Margin(50);
-                    page.DefaultTextStyle(style => style.FontSize(10).FontFamily("Georgia"));
-                    page.Header().Text("Contract review report").SemiBold().FontSize(16);
-                    page.Content().PaddingVertical(10).Column(column =>
-                    {
-                        column.Spacing(6);
-                        column.Item().Text(result.Document.FileName).Italic();
-                        column.Item().Text($"Playbook: {result.Playbook.DisplayName}").FontSize(9);
-                        column.Item().Background(Colors.Red.Lighten4).Padding(6)
-                            .Text(AnalysisResult.Disclaimer).SemiBold().FontColor(Colors.Red.Darken2);
-                        column.Item().Text($"{result.Findings.Count} findings across {result.Clauses.Count} clauses.");
-                        foreach (var finding in result.Findings)
-                        {
-                            column.Item().PaddingTop(6).Text($"[{finding.Severity}] {finding.Title}").SemiBold();
-                            column.Item().Text($"Category: {finding.Category}").FontSize(9);
-                            if (!string.IsNullOrWhiteSpace(finding.Quote))
-                            {
-                                column.Item().Text($"\"{finding.Quote}\"").Italic().FontSize(9);
-                            }
+                throw new ArgumentException("Output path must not be empty.", nameof(outputPath));
+            }
 
-                            column.Item().Text(finding.Explanation);
-                            if (!string.IsNullOrWhiteSpace(finding.SuggestedFix))
+            try
+            {
+                QuestPdfConfiguration.EnsureInitialized();
+
+                // Write through a temporary file, then validate and swap it in atomically: a
+                // failed or interrupted export never truncates an existing report and never
+                // leaves a half-written PDF behind.
+                DocumentFileWriter.WriteAtomically(outputPath, tempPath =>
+                {
+                    QuestPDF.Fluent.Document.Create(container =>
+                    {
+                        container.Page(page =>
+                        {
+                            page.Size(PageSizes.Letter);
+                            page.Margin(50);
+                            page.DefaultTextStyle(style => style.FontSize(10).FontFamily("Georgia"));
+                            page.Header().Text("Contract review report").SemiBold().FontSize(16);
+                            page.Content().PaddingVertical(10).Column(column =>
                             {
-                                column.Item().Text($"Suggested fix: {finding.SuggestedFix}").FontSize(9);
-                            }
-                        }
-                    });
-                    page.Footer().AlignCenter().Text(AnalysisResult.Disclaimer).FontSize(8);
+                                column.Spacing(6);
+                                column.Item().Text(result.Document.FileName).Italic();
+                                column.Item().Text($"Playbook: {result.Playbook.DisplayName}").FontSize(9);
+                                column.Item().Background(Colors.Red.Lighten4).Padding(6)
+                                    .Text(AnalysisResult.Disclaimer).SemiBold().FontColor(Colors.Red.Darken2);
+                                column.Item().Text($"{result.Findings.Count} findings across {result.Clauses.Count} clauses.");
+                                foreach (var finding in result.Findings)
+                                {
+                                    column.Item().PaddingTop(6).Text($"[{finding.Severity}] {finding.Title}").SemiBold();
+                                    column.Item().Text($"Category: {finding.Category}").FontSize(9);
+                                    if (!string.IsNullOrWhiteSpace(finding.Quote))
+                                    {
+                                        column.Item().Text($"\"{finding.Quote}\"").Italic().FontSize(9);
+                                    }
+
+                                    column.Item().Text(finding.Explanation);
+                                    if (!string.IsNullOrWhiteSpace(finding.SuggestedFix))
+                                    {
+                                        column.Item().Text($"Suggested fix: {finding.SuggestedFix}").FontSize(9);
+                                    }
+                                }
+                            });
+                            page.Footer().AlignCenter().Text(AnalysisResult.Disclaimer).FontSize(8);
+                        });
+                    }).GeneratePdf(tempPath);
+
+                    DocumentFileWriter.ValidatePdf(tempPath);
                 });
-            }).GeneratePdf(outputPath);
+            }
+            catch (Exception ex)
+            {
+                // Never surface a raw rendering/licensing exception to the user; the VM shows a
+                // friendly sentence and the log keeps the technical detail.
+                throw new InvalidOperationException(
+                    $"Failed to generate the PDF review report at '{outputPath}'. No existing file was modified.",
+                    ex);
+            }
 
             return outputPath;
         }, cancellationToken);

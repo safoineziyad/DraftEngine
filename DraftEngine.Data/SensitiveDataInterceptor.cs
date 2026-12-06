@@ -155,8 +155,16 @@ public sealed class SensitiveDataInterceptor : SaveChangesInterceptor, IMaterial
 
         foreach (var propertyName in propertyNames)
         {
+            var propertyInfo = GetCachedProperty(entityType, propertyName);
+            if (propertyInfo?.GetValue(entity) is not string value ||
+                !value.StartsWith(MarkerPrefix, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             try
             {
+                propertyInfo.SetValue(entity, Unprotect(value));
                 var propertyInfo = GetCachedProperty(entityType, propertyName);
                 if (propertyInfo?.GetValue(entity) is string value &&
                     value.StartsWith(MarkerPrefix, StringComparison.Ordinal))
@@ -188,9 +196,18 @@ public sealed class SensitiveDataInterceptor : SaveChangesInterceptor, IMaterial
                     }
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Continue to other properties
+                // Never replace unreadable ciphertext with a blank value: that would look like
+                // an empty contract and the next save would persist the loss. Fail loudly so
+                // the caller can warn the user that the database belongs to another profile.
+                _logger?.LogError(ex,
+                    "Decrypting sensitive column '{PropertyName}' on entity '{EntityType}' failed during materialization.",
+                    propertyName,
+                    entityType.Name);
+                throw new InvalidOperationException(
+                    "Unable to decrypt contract data. The database may have been moved to a different Windows user account.",
+                    ex);
             }
         }
 

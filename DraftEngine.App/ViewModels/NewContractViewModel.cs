@@ -131,6 +131,10 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     public string NextAutomationName => _localization.GetString("Wizard.NextAutomation");
     public string AiPolishAutomationName => _localization.GetString("Wizard.AiPolishAutomation");
 
+    /// <summary>Navigates to Settings to manage default country and jurisdiction preferences.</summary>
+    [RelayCommand]
+    private void GoToSettings() => _navigation.Navigate("settings");
+
     /// <summary>Creates the wizard view model and prepares a fresh wizard state.</summary>
     public NewContractViewModel(
         IContractService contractService,

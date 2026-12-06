@@ -293,6 +293,12 @@
                                                          Text="{Binding SubdivisionText, UpdateSourceTrigger=PropertyChanged}"
                                                          Visibility="{Binding UsesFreeTextSubdivision, Converter={StaticResource BoolToVis}}"
                                                          AutomationProperties.Name="{Binding Label}" />
+                                                <Button Content="Manage Countries in Settings"
+                                                        Command="{Binding DataContext.GoToSettingsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        Style="{StaticResource QuietButtonStyle}"
+                                                        HorizontalAlignment="Left"
+                                                        Padding="8,4"
+                                                        Margin="0,6,0,0" />
                                             </StackPanel>
                                             <ComboBox Margin="0,8,0,0" IsEditable="True" IsTextSearchEnabled="True"
                                                       ItemsSource="{Binding FilteredCountries}"
@@ -301,6 +307,13 @@
                                                       Text="{Binding CountrySearch, UpdateSourceTrigger=PropertyChanged}"
                                                       Visibility="{Binding IsCountryInput, Converter={StaticResource BoolToVis}}"
                                                       AutomationProperties.Name="{Binding Label}" />
+                                            <Button Content="Manage Countries in Settings"
+                                                    Command="{Binding DataContext.GoToSettingsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    Style="{StaticResource QuietButtonStyle}"
+                                                    Visibility="{Binding IsCountryInput, Converter={StaticResource BoolToVis}}"
+                                                    HorizontalAlignment="Left"
+                                                    Padding="8,4"
+                                                    Margin="0,6,0,0" />
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>

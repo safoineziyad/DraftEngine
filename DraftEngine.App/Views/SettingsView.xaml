@@ -134,18 +134,8 @@
                         <PasswordBox Grid.Column="0"
                                      settings:PasswordBoxHelper.BoundPassword="{Binding OpenAiApiKey, UpdateSourceTrigger=PropertyChanged}"
                                      AutomationProperties.Name="{loc:T Settings.ApiKeyTooltip}"
-                                     ToolTip="{loc:T Settings.ApiKeyTooltip}">
-                            <PasswordBox.Style>
-                                <Style TargetType="PasswordBox" BasedOn="{StaticResource {x:Type PasswordBox}}">
-                                    <Setter Property="Visibility" Value="Visible" />
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsKeyVisible}" Value="True">
-                                            <Setter Property="Visibility" Value="Collapsed" />
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </PasswordBox.Style>
-                        </PasswordBox>
+                                     ToolTip="{loc:T Settings.ApiKeyTooltip}"
+                                     Visibility="{Binding IsKeyHidden, Converter={StaticResource BoolToVis}}" />
                         <!-- Plain-text entry (Show mode) -->
                         <TextBox Grid.Column="0"
                                  Text="{Binding OpenAiApiKey, UpdateSourceTrigger=PropertyChanged}"

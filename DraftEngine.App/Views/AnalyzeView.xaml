@@ -55,7 +55,6 @@
                                         AutomationProperties.Name="{loc:T Analyze.ChooseFileAutomation}" />
                                 <Button Content="{loc:T Analyze.Analyze}" Padding="12,0" Height="30" Margin="8,0,0,0"
                                         Command="{Binding AnalyzeCommand}"
-                                        IsEnabled="{Binding HasResult}"
                                         AutomationProperties.Name="{loc:T Analyze.AnalyzeAutomation}" />
                             </WrapPanel>
 
@@ -123,7 +122,7 @@
                                            Foreground="{DynamicResource TextPrimaryBrush}" />
                                 <Button Content="{loc:T Analyze.Refresh}" Margin="10,0,0,0" Height="24" Padding="8,0"
                                         Style="{StaticResource QuietButtonStyle}"
-                                        Command="{Binding ReloadRecentCommand}" />
+                                        Command="{Binding RefreshRecentCommand}" />
                                 <Button Content="{loc:T Analyze.ArchiveSelected}" Margin="6,0,0,0" Height="24" Padding="8,0"
                                         Style="{StaticResource QuietButtonStyle}"
                                         Command="{Binding ArchiveCurrentCommand}" />

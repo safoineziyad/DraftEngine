@@ -1035,10 +1035,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
                 ? await _pdfBuilder.BuildPdfAsync(Contract!, DocumentText, targetPath)
                 : await _docxBuilder.BuildDocxAsync(Contract!, DocumentText, targetPath);
 
-            // The document is the user's deliverable: once it is on disk the export has
-            // succeeded. Recording it in the database is bookkeeping, and treating that as
-            // part of the export turned a written PDF into "export failed" whenever the
-            // history write could not reach the database (QA round 2).
+            // The file is the deliverable: once it is on disk the export succeeded. Recording it
+            // is bookkeeping, so a database failure must not be reported as a failed export.
             var recorded = await TryRecordExportAsync(Contract!.Id, finalPath, fileType);
             SetInfo(
                 recorded ? "ContractDetail.ExportedTo" : "ContractDetail.ExportedToHistoryFailed",
@@ -1070,9 +1068,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     }
 
     /// <summary>
-    /// Records a written export in the export history and refreshes the page from the database.
-    /// Never throws: the file already exists, so a database/history failure must not be reported
-    /// as an export failure. Returns false when the history could not be updated.
+    /// Records a written export and refreshes the page; returns false instead of throwing when
+    /// the database cannot be reached, because the file itself was already written.
     /// </summary>
     private async Task<bool> TryRecordExportAsync(int contractId, string finalPath, FileType fileType)
     {

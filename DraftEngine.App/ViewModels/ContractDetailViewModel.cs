@@ -1035,16 +1035,14 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
                 ? await _pdfBuilder.BuildPdfAsync(Contract!, DocumentText, targetPath)
                 : await _docxBuilder.BuildDocxAsync(Contract!, DocumentText, targetPath);
 
-            await _exportService.RecordExportAsync(Contract!.Id, finalPath, fileType);
-            await ReloadExportHistoryAsync(Contract!.Id);
-
-            var refreshed = await _contractService.GetByIdAsync(Contract.Id);
-            if (refreshed is not null)
-            {
-                Contract = refreshed;
-            }
-
-            SetInfo("ContractDetail.ExportedTo", finalPath);
+            // The document is the user's deliverable: once it is on disk the export has
+            // succeeded. Recording it in the database is bookkeeping, and treating that as
+            // part of the export turned a written PDF into "export failed" whenever the
+            // history write could not reach the database (QA round 2).
+            var recorded = await TryRecordExportAsync(Contract!.Id, finalPath, fileType);
+            SetInfo(
+                recorded ? "ContractDetail.ExportedTo" : "ContractDetail.ExportedToHistoryFailed",
+                finalPath);
 
             // Offer to open the exported file right away (audit Finding #20); declining or
             // a failing shell open must never turn a successful export into an error.
@@ -1068,6 +1066,37 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    /// <summary>
+    /// Records a written export in the export history and refreshes the page from the database.
+    /// Never throws: the file already exists, so a database/history failure must not be reported
+    /// as an export failure. Returns false when the history could not be updated.
+    /// </summary>
+    private async Task<bool> TryRecordExportAsync(int contractId, string finalPath, FileType fileType)
+    {
+        try
+        {
+            await _exportService.RecordExportAsync(contractId, finalPath, fileType);
+            await ReloadExportHistoryAsync(contractId);
+
+            var refreshed = await _contractService.GetByIdAsync(contractId);
+            if (refreshed is not null)
+            {
+                Contract = refreshed;
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(
+                ex,
+                "Exported {FileType} to {Path} but could not record it in the export history.",
+                fileType,
+                finalPath);
+            return false;
         }
     }
 

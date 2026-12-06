@@ -571,4 +571,5 @@
   <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>تمت حماية هذه البيانات تحت حساب Windows آخر ولا يمكن فتحها هنا. استعدها من نسخة احتياطية محمولة.</value></data>
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>تجاهل</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
+  <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>تم التصدير إلى {0}. تعذّر تحديث سجل التصدير.</value></data>
 </root>

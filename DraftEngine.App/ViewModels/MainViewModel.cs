@@ -8,6 +8,7 @@ using DraftEngine.App.Services;
 using DraftEngine.App.Services.Localization;
 using DraftEngine.App.Services.Profiles;
 using DraftEngine.App.Services.Updates;
+using DraftEngine.Data;
 using Serilog;
 
 namespace DraftEngine.App.ViewModels;
@@ -22,10 +23,12 @@ public partial class MainViewModel : ObservableObject
     private readonly UpdateFlowViewModel? _updateFlow;
     private readonly ILocalizationService? _localization;
     private readonly IProfileService? _profileService;
+    private readonly SensitiveDataInterceptor? _sensitiveData;
+    private string? _protectedDataWarning;
+    private readonly NavigationItemViewModel? _aboutItem;
     private readonly NavigationItemViewModel[] _workspaceMaster;
     private readonly NavigationItemViewModel[] _toolsMaster;
     private readonly NavigationItemViewModel[] _bottomMaster;
-    private UpdateInfo? _availableUpdate;
 
     /// <summary>Segoe Fluent Icons glyphs with a Segoe MDL2 Assets fallback for older Windows.</summary>
     private const string IconHome = "\uE80F";
@@ -116,8 +119,9 @@ public partial class MainViewModel : ObservableObject
     public MainViewModel(
         INavigationService navigation,
         AppOptions? appOptions = null,
-        IUpdateService? updateService = null,
+        UpdateFlowViewModel? updateFlow = null,
         ILocalizationService? localization = null,
+        SensitiveDataInterceptor? sensitiveData = null,
         IProfileService? profileService = null)
     {
         _navigation = navigation;

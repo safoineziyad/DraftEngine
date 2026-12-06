@@ -172,7 +172,6 @@ public class DpapiRoundtripIntegrationTests
     }
 
     [Fact]
-    public async Task DecryptFailure_WithCorruptedCiphertext_ThrowsInsteadOfScrubbingValue()
     public async Task DecryptFailure_WithCorruptedCiphertext_PreservesTheStoredValueAndFlagsIt()
     {
         var dbPath = Path.Combine(Path.GetTempPath(), $"draftengine_dpapi_{Guid.NewGuid():N}.db");
@@ -232,16 +231,12 @@ public class DpapiRoundtripIntegrationTests
                 Assert.Equal(corruptValue, reader.GetString(1));
             }
 
-            // A failed decryption must surface as an actionable error instead of silently
-            // replacing the user's contract text with an empty string, which the next save
-            // would persist as real data loss.
-            var failure = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+            // A failed decryption must not be silently replaced with an empty string (the next
+            // save would persist that as real data loss). The value stays as ciphertext and the
+            // interceptor reports it through the typed flag.
+            Contract loaded;
+            using (var context = new DraftEngineDbContext(options))
             {
-                using var context = new DraftEngineDbContext(options);
-                await context.Contracts.AsNoTracking().SingleAsync();
-            });
-            Assert.Contains("Unable to decrypt contract data", failure.Message);
-            Assert.IsType<FormatException>(failure.InnerException);
                 loaded = await context.Contracts.AsNoTracking().SingleAsync();
             }
 

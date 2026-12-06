@@ -568,4 +568,7 @@
   <data name="Settings.Profile.Business" xml:space="preserve"><value>أعمال</value></data>
   <data name="Settings.Profile.Mediator" xml:space="preserve"><value>وسيط</value></data>
   <data name="Settings.ProfileChanged" xml:space="preserve"><value>تم تحديث الملف الشخصي. تعرض الشريط الجانبي الآن صفحات {0}.</value></data>
+  <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>تمت حماية هذه البيانات تحت حساب Windows آخر ولا يمكن فتحها هنا. استعدها من نسخة احتياطية محمولة.</value></data>
+  <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>تجاهل</value></data>
+  <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
 </root>

@@ -216,7 +216,6 @@ public sealed class PortableBackupService : IPortableBackupService
         // FileName and ResultJson are encrypted columns, so load entities (not projections)
         // and let the materialization interceptor hand back plaintext for the DTO.
         var contractAnalyses = await context.Set<ContractAnalysis>().AsNoTracking().ToListAsync(cancellationToken);
-        var analyses = await context.Set<ContractAnalysis>().AsNoTracking().ToListAsync(cancellationToken);
         var wizardDrafts = await context.Set<WizardDraft>().AsNoTracking().ToListAsync(cancellationToken);
 
         var payload = new BackupPayload
@@ -317,18 +316,6 @@ public sealed class PortableBackupService : IPortableBackupService
                 GeneratedAt = document.GeneratedAt,
                 Version = document.Version
             }).ToListAsync(cancellationToken),
-            ContractAnalyses = analyses.Select(analysis => new BackupContractAnalysis
-            {
-                Id = analysis.Id,
-                ContractId = analysis.ContractId,
-                FileName = analysis.FileName,
-                ContractType = analysis.ContractType,
-                ResultJson = analysis.ResultJson,
-                CreatedAt = analysis.CreatedAt,
-                UpdatedAt = analysis.UpdatedAt,
-                IsArchived = analysis.IsArchived,
-                ArchivedAt = analysis.ArchivedAt
-            }).ToList(),
             WizardDrafts = CollectWizardDrafts(wizardDrafts, out var skippedDrafts)
         };
         payload.SkippedWizardDrafts = skippedDrafts;
@@ -379,7 +366,6 @@ public sealed class PortableBackupService : IPortableBackupService
         await context.Set<ChatMessage>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<ContractVersion>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<GeneratedDocument>().ExecuteDeleteAsync(cancellationToken);
-        await context.Set<ContractAnalysis>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<Contract>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<Clause>().ExecuteDeleteAsync(cancellationToken);
         await context.Set<WizardDraft>().ExecuteDeleteAsync(cancellationToken);
@@ -497,19 +483,6 @@ public sealed class PortableBackupService : IPortableBackupService
                 : FileType.Docx,
             GeneratedAt = document.GeneratedAt,
             Version = document.Version
-        }));
-
-        context.AddRange(payload.ContractAnalyses.Select(analysis => new ContractAnalysis
-        {
-            Id = analysis.Id,
-            ContractId = analysis.ContractId,
-            FileName = analysis.FileName,
-            ContractType = analysis.ContractType,
-            ResultJson = analysis.ResultJson,
-            CreatedAt = analysis.CreatedAt,
-            UpdatedAt = analysis.UpdatedAt,
-            IsArchived = analysis.IsArchived,
-            ArchivedAt = analysis.ArchivedAt
         }));
 
         context.AddRange(payload.WizardDrafts.Select(draft => new WizardDraft

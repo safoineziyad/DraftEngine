@@ -568,4 +568,7 @@
   <data name="Settings.Profile.Business" xml:space="preserve"><value>Business</value></data>
   <data name="Settings.Profile.Mediator" xml:space="preserve"><value>Mediator</value></data>
   <data name="Settings.ProfileChanged" xml:space="preserve"><value>Profile updated. The sidebar now shows the pages for {0}.</value></data>
+  <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>This data was protected under a different Windows account and cannot be opened here. Restore it from a portable backup.</value></data>
+  <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
 </root>

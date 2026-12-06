@@ -198,7 +198,9 @@ public sealed class AppSettingsService : IAppSettingsService
                 Language = string.IsNullOrWhiteSpace(stored.Language) ? "system" : stored.Language,
                 Theme = string.IsNullOrWhiteSpace(stored.Theme) ? "System" : stored.Theme,
                 Profile = stored.Profile,
-            };
+                AiProfiles = LoadProfiles(stored),
+                ActiveAiProfileId = stored.ActiveAiProfileId ?? string.Empty,
+            }.MirrorActiveProfile();
         }
         catch (Exception ex)
         {

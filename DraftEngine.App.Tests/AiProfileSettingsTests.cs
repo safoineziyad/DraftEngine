@@ -2,6 +2,7 @@ using System.IO;
 using System.Net.Http;
 using System.Text;
 using DraftEngine.App.Services.Settings;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Models;
 
 namespace DraftEngine.App.Tests;
@@ -114,6 +115,52 @@ public sealed class AiProfileSettingsTests : IDisposable
         Assert.Single(service.Current.AiProfiles);
         Assert.Equal("m1", service.Current.ActiveAiProfile!.Model);
         Assert.Equal("Dark", service.Current.Theme);
+    }
+
+    [Theory]
+    [InlineData("MA", false, AiDataMode.Disabled)]
+    [InlineData("US", true, AiDataMode.Disabled)]
+    [InlineData("FR", false, AiDataMode.CloudWithConsent)]
+    public void DefaultMode_UsesMoroccoRegionOrExplicitPreference(
+        string regionCode,
+        bool useMoroccoDefaults,
+        AiDataMode expected)
+    {
+        Assert.Equal(expected, AiDataModeDefaults.GetDefault(regionCode, useMoroccoDefaults));
+    }
+
+    [Fact]
+    public async Task AiDataModeAndConsentMetadata_RoundTrip()
+    {
+        var consentAt = new DateTimeOffset(2026, 11, 15, 19, 0, 0, TimeSpan.Zero);
+        var service = CreateService();
+
+        await service.SaveAsync(new AppSettings
+        {
+            AiDataMode = AiDataMode.LocalOnly,
+            UseMoroccoDataProtectionDefaults = true,
+            AiDataConsentAccepted = true,
+            AiDataConsentAcceptedAtUtc = consentAt,
+            AiDataConsentMode = AiDataMode.CloudWithConsent,
+        });
+
+        var reloaded = CreateService();
+        Assert.Equal(AiDataMode.LocalOnly, reloaded.Current.AiDataMode);
+        Assert.True(reloaded.Current.UseMoroccoDataProtectionDefaults);
+        Assert.True(reloaded.Current.HasCloudAiConsent);
+        Assert.Equal(consentAt, reloaded.Current.AiDataConsentAcceptedAtUtc);
+        Assert.Equal(AiDataMode.CloudWithConsent, reloaded.Current.AiDataConsentMode);
+    }
+
+    [Fact]
+    public void LegacyConsentWithoutTimestamp_IsNotTreatedAsCurrentCloudConsent()
+    {
+        File.WriteAllText(_path, """{"AiDataConsentAccepted":true}""", Encoding.UTF8);
+
+        var service = CreateService();
+
+        Assert.False(service.Current.AiDataConsentAccepted);
+        Assert.False(service.Current.HasCloudAiConsent);
     }
 
     private AppSettingsService CreateService() => new(new EncodingProtector(), new NullHttpClientFactory(), _path);

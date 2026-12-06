@@ -65,8 +65,8 @@ public sealed class AnalysisService : IAnalysisService
         CancellationToken cancellationToken = default)
     {
         var document = await DocumentImporter.ImportAsync(path, cancellationToken);
-        var consent = _settings.Current.AiDataConsentAccepted;
-        var analyzer = useAi && consent && _aiReviewer is not null
+        var canUseAi = _settings.Current.CanUseAi;
+        var analyzer = useAi && canUseAi && _aiReviewer is not null
             ? new ContractAnalyzer(_aiReviewer)
             : _deterministicAnalyzer;
 
@@ -74,7 +74,7 @@ public sealed class AnalysisService : IAnalysisService
         {
             ContractType = contractType,
             UseAi = useAi,
-            AiConsentGranted = consent
+            AiConsentGranted = canUseAi
         }, cancellationToken);
     }
 

@@ -1288,7 +1288,13 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     /// </summary>
     private async Task<bool> EnsureAiDataConsentAsync()
     {
-        if (_settingsService.Current.AiDataConsentAccepted)
+        var settings = _settingsService.Current;
+        if (settings.AiDataMode == AiDataMode.Disabled)
+        {
+            return false;
+        }
+
+        if (settings.AiDataMode == AiDataMode.LocalOnly || settings.HasCloudAiConsent)
         {
             return true;
         }
@@ -1303,8 +1309,10 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
             return false;
         }
 
-        _settingsService.Current.AiDataConsentAccepted = true;
-        await _settingsService.SaveAsync(_settingsService.Current);
+        settings.AiDataConsentAccepted = true;
+        settings.AiDataConsentAcceptedAtUtc = DateTimeOffset.UtcNow;
+        settings.AiDataConsentMode = settings.AiDataMode;
+        await _settingsService.SaveAsync(settings);
         return true;
     }
 

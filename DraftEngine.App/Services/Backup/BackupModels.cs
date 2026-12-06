@@ -168,6 +168,10 @@ public sealed class BackupSettings
     public string DefaultGoverningLawSubdivision { get; set; } = "California";
     public int DefaultTermMonths { get; set; } = 12;
     public bool AiDataConsentAccepted { get; set; }
+    public DraftEngine.Core.Enums.AiDataMode? AiDataMode { get; set; }
+    public bool? UseMoroccoDataProtectionDefaults { get; set; }
+    public DateTimeOffset? AiDataConsentAcceptedAtUtc { get; set; }
+    public DraftEngine.Core.Enums.AiDataMode? AiDataConsentMode { get; set; }
 
     /// <summary>Provider profiles without API keys; keys are never exported by this backup.</summary>
     public List<BackupAiProfile>? AiProfiles { get; set; }

@@ -331,7 +331,11 @@ public sealed class PortableBackupService : IPortableBackupService
                 DefaultGoverningLawCountry = current.DefaultGoverningLawCountry,
                 DefaultGoverningLawSubdivision = current.DefaultGoverningLawSubdivision,
                 DefaultTermMonths = current.DefaultTermMonths,
-                AiDataConsentAccepted = current.AiDataConsentAccepted,
+                AiDataConsentAccepted = current.HasCloudAiConsent,
+                AiDataMode = current.AiDataMode,
+                UseMoroccoDataProtectionDefaults = current.UseMoroccoDataProtectionDefaults,
+                AiDataConsentAcceptedAtUtc = current.AiDataConsentAcceptedAtUtc,
+                AiDataConsentMode = current.AiDataConsentMode,
                 AiProfiles = current.AiProfiles.Select(profile => new BackupAiProfile
                 {
                     Id = profile.Id,
@@ -558,7 +562,15 @@ public sealed class PortableBackupService : IPortableBackupService
             DefaultGoverningLawCountry = backup.DefaultGoverningLawCountry,
             DefaultGoverningLawSubdivision = backup.DefaultGoverningLawSubdivision,
             DefaultTermMonths = backup.DefaultTermMonths,
-            AiDataConsentAccepted = backup.AiDataConsentAccepted,
+            AiDataConsentAccepted =
+                backup.AiDataConsentAccepted &&
+                backup.AiDataConsentAcceptedAtUtc.HasValue &&
+                backup.AiDataConsentMode == DraftEngine.Core.Enums.AiDataMode.CloudWithConsent,
+            AiDataMode = backup.AiDataMode ?? current.AiDataMode,
+            UseMoroccoDataProtectionDefaults = backup.UseMoroccoDataProtectionDefaults ??
+                current.UseMoroccoDataProtectionDefaults,
+            AiDataConsentAcceptedAtUtc = backup.AiDataConsentAcceptedAtUtc,
+            AiDataConsentMode = backup.AiDataConsentMode,
             AiProfiles = MergeProfiles(backup, current),
             ActiveAiProfileId = backup.ActiveAiProfileId ?? current.ActiveAiProfileId,
             OnboardingCompleted = backup.OnboardingCompleted,

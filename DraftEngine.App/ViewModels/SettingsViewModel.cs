@@ -66,7 +66,14 @@ public partial class SettingsViewModel : ObservableObject
     /// Model ids offered in the picker: whatever the provider published plus the current manual
     /// id. Nothing is hardcoded and no pricing is attached.
     /// </summary>
-    public ObservableCollection<string> ModelOptions { get; } = new();
+    public ObservableCollection<string> ModelOptions { get; } = new()
+    {
+        "gpt-4o",
+        "gpt-4o-mini",
+        "o1-mini",
+        "o3-mini",
+        "gpt-4-turbo"
+    };
 
     /// <summary>Configured providers; the active one is used for drafting.</summary>
     public ObservableCollection<AiProfile> Profiles { get; } = new();

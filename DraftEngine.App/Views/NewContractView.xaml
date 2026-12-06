@@ -301,7 +301,7 @@
                                                          Text="{Binding SubdivisionText, UpdateSourceTrigger=PropertyChanged}"
                                                          Visibility="{Binding UsesFreeTextSubdivision, Converter={StaticResource BoolToVis}}"
                                                          AutomationProperties.Name="{Binding Label}" />
-                                                <Button Content="Manage Countries in Settings"
+                                                <Button Content="{loc:T Wizard.ManageCountriesInSettings}"
                                                         Command="{Binding DataContext.GoToSettingsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         Style="{StaticResource QuietButtonStyle}"
                                                         HorizontalAlignment="Left"
@@ -315,7 +315,7 @@
                                                       Text="{Binding CountrySearch, UpdateSourceTrigger=PropertyChanged}"
                                                       Visibility="{Binding IsCountryInput, Converter={StaticResource BoolToVis}}"
                                                       AutomationProperties.Name="{Binding Label}" />
-                                            <Button Content="Manage Countries in Settings"
+                                            <Button Content="{loc:T Wizard.ManageCountriesInSettings}"
                                                     Command="{Binding DataContext.GoToSettingsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     Style="{StaticResource QuietButtonStyle}"
                                                     Visibility="{Binding IsCountryInput, Converter={StaticResource BoolToVis}}"

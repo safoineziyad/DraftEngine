@@ -571,4 +571,5 @@
   <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>Ces données ont été protégées sous un autre compte Windows et ne peuvent pas être ouvertes ici. Restaurez-les depuis une sauvegarde portable.</value></data>
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>Ignorer</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
+  <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Gérer les pays dans les paramètres</value></data>
 </root>

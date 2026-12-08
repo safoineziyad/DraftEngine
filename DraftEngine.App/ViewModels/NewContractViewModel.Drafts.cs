@@ -146,7 +146,7 @@ public partial class NewContractViewModel
                             ?? DraftEngine.Core.Data.CountryCatalog.Find(DraftEngine.Core.Data.CountryCatalog.DefaultCode());
                         field.SubdivisionText = subdivision;
                     }
-                    else
+                    else if (!field.TrySelectCountry(value))
                     {
                         field.SubdivisionText = value;
                     }

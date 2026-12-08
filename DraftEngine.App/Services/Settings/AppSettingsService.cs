@@ -220,6 +220,7 @@ public sealed class AppSettingsService : IAppSettingsService
                 Profile = stored.Profile,
                 AiProfiles = LoadProfiles(stored),
                 ActiveAiProfileId = stored.ActiveAiProfileId ?? string.Empty,
+                Profile = stored.Profile,
             }.MirrorActiveProfile();
         }
         catch (Exception ex)

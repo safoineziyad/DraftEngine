@@ -83,7 +83,7 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>Preset choices with localized display names.</summary>
     public IReadOnlyList<AiPresetChoice> PresetOptions { get; }
 
-    /// <summary>Profile currently being edited.</summary>
+    /// <summary>AI provider profile currently being edited (distinct from the user profile).</summary>
     [ObservableProperty]
     private AiProfile? selectedAiProfile;
 
@@ -710,6 +710,9 @@ public partial class SettingsViewModel : ObservableObject
                 UpdateIncludeBeta = _settingsService.Current.UpdateIncludeBeta,
                 SkippedUpdateVersion = _settingsService.Current.SkippedUpdateVersion,
                 LastUpdateCheckUtc = _settingsService.Current.LastUpdateCheckUtc,
+                // The profile choice is owned by IProfileService on the shared settings object;
+                // saving AI/provider settings must not silently reset it.
+                Profile = _settingsService.Current.Profile,
                 // Persisted elsewhere (theme service / language store); preserve them so a
                 // manual Save never resets the user's language or theme choice.
                 Theme = _settingsService.Current.Theme,

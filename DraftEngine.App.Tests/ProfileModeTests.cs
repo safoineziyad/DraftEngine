@@ -99,6 +99,7 @@ public sealed class ProfileModeTests : IDisposable
         var viewModel = new MainViewModel(
             navigation,
             new AppOptions(),
+            updateService: null,
             updateFlow: null,
             localization: localization,
             profileService: profiles);

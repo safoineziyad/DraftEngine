@@ -581,5 +581,4 @@
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exported to {0}. The export history could not be updated.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Manage Countries in Settings</value></data>
-  <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic</value></data>
 </root>

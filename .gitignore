@@ -80,3 +80,6 @@ DraftEngine-data-backup/
 update-signing-key*
 .release/
 dist/
+artifacts/
+bin/
+obj/

@@ -80,3 +80,6 @@ DraftEngine-data-backup/
 update-signing-key*
 .release/
 dist/
+
+# Build staging and test output (never commit DLLs)
+artifacts/

@@ -20,9 +20,6 @@ public enum AiProviderPreset
     /// <summary>LM Studio, usually http://localhost:1234/v1/ — no key required.</summary>
     LmStudio,
 
-    /// <summary>Anthropic (Claude): <c>x-api-key</c> plus the <c>anthropic-version</c> header.</summary>
-    Anthropic,
-
     /// <summary>Custom endpoint; behaves like <see cref="OpenAiCompatible"/> but has no default URL.</summary>
     Custom,
 }

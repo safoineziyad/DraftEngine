@@ -61,6 +61,32 @@ public sealed class SettingsPickerTests : IDisposable
         Assert.Equal("Clair", viewModel.ThemeOptions[1].DisplayName);
     }
 
+    [Fact]
+    public async Task GoverningLawPicker_MergesUserAddedCountries_WithoutDuplicates()
+    {
+        var service = new FakeSettingsService();
+        service.Current.CustomCountries.Add("Atlantis");
+        service.Current.CustomCountries.Add("Germany");
+        var localization = new LocalizationService(
+            new MemoryLanguageStore(), () => CultureInfo.GetCultureInfo("en-US"));
+        await localization.InitializeAsync();
+
+        var viewModel = new SettingsViewModel(service, localization: localization);
+
+        var custom = Assert.Single(viewModel.GoverningLawOptions, country => country.Code == "Atlantis");
+        Assert.Equal("Atlantis", custom.DisplayName);
+
+        // "Germany" already exists in the bundled catalog, so it must not be listed twice.
+        Assert.Single(viewModel.GoverningLawOptions, country =>
+            string.Equals(country.DisplayName, "Germany", StringComparison.OrdinalIgnoreCase));
+
+        viewModel.NewCountryName = "Wakanda";
+        viewModel.AddCountryCommand.Execute(null);
+
+        Assert.Contains(viewModel.GoverningLawOptions, country => country.Code == "Wakanda");
+        Assert.True(viewModel.IsDirty);
+    }
+
     private static (SettingsViewModel ViewModel, LocalizationService Localization, MemoryLanguageStore Store) Create()
     {
         var store = new MemoryLanguageStore();

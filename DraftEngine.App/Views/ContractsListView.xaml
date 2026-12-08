@@ -82,7 +82,7 @@
                               SelectedValuePath="Id"
                               SelectedValue="{Binding SelectedSortModeId}"
                               AutomationProperties.Name="{loc:T Contracts.SortAutomation}" />
-                    <Button Content="{loc:T Contracts.ClearFilters}" Margin="12,0,0,0" Padding="12,0" Height="34"
+                    <Button Content="{loc:T Contracts.ClearFilters}" Margin="12,0,0,0" Padding="12,0" Height="32"
                             AutomationProperties.Name="{loc:T Contracts.ClearFiltersAutomation}"
                             ToolTip="{loc:T Contracts.ClearFiltersTooltip}"
                             Command="{Binding ClearFiltersCommand}">
@@ -218,18 +218,18 @@
 
                                         <!-- Row actions -->
                                         <StackPanel Grid.Column="6" Orientation="Horizontal" VerticalAlignment="Center">
-                                            <Button Content="{loc:T Common.Open}" Padding="12,0" Height="30" FontSize="12"
+                                            <Button Content="{loc:T Common.Open}" Padding="12,0" Height="32" FontSize="12"
                                                     AutomationProperties.Name="{Binding OpenAutomationName}"
                                                     Command="{Binding DataContext.OpenContractCommand,
                                                                 RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding Contract}" />
-                                            <Button Content="{loc:T Common.Duplicate}" Padding="10,0" Height="30" FontSize="12"
+                                            <Button Content="{loc:T Common.Duplicate}" Padding="10,0" Height="32" FontSize="12"
                                                     Margin="6,0,0,0"
                                                     AutomationProperties.Name="{Binding DuplicateAutomationName}"
                                                     Command="{Binding DataContext.DuplicateCommand,
                                                                 RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                                                     CommandParameter="{Binding Contract}" />
-                                            <Button Content="{loc:T Common.Delete}" Padding="12,0" Height="30" FontSize="12"
+                                            <Button Content="{loc:T Common.Delete}" Padding="12,0" Height="32" FontSize="12"
                                                     Margin="6,0,0,0"
                                                     Foreground="{DynamicResource DangerBrush}"
                                                     AutomationProperties.Name="{Binding DeleteAutomationName}"
@@ -255,7 +255,7 @@
                 <!-- Error banner -->
                 <StackPanel VerticalAlignment="Top" Margin="16"
                             Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
-                    <Border Background="{DynamicResource DangerBrush}" CornerRadius="6" Padding="12">
+                    <Border Background="{DynamicResource DangerBrush}" CornerRadius="2" Padding="12">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerForegroundBrush}"
                                        VerticalAlignment="Center" />

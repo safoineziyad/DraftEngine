@@ -142,7 +142,7 @@
                                     <TextBlock Text="{Binding SortOrder}" VerticalAlignment="Center"
                                                Style="{StaticResource SecondaryTextStyle}" FontSize="11" />
                                     <!-- Badge instead of "True optional" / "False optional". -->
-                                    <Border Margin="8,0,0,0" Padding="8,1" CornerRadius="9"
+                                    <Border Margin="8,0,0,0" Padding="8,1" CornerRadius="2"
                                             VerticalAlignment="Center"
                                             Visibility="{Binding IsOptional, Converter={StaticResource BoolToVis}}">
                                         <Border.Style>
@@ -234,7 +234,7 @@
 
         <!-- Error banner -->
         <StackPanel Grid.Row="3" Margin="16" Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
-            <Border Background="{DynamicResource DangerBrush}" CornerRadius="6" Padding="12">
+            <Border Background="{DynamicResource DangerBrush}" CornerRadius="2" Padding="12">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerForegroundBrush}"
                                VerticalAlignment="Center" />

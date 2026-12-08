@@ -113,7 +113,7 @@ public sealed class DropdownAuditTests : IClassFixture<StartupFixture>
         };
 
         // Locate DraftEngine.App XAML files
-        var viewsDir = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "DraftEngine.App"));
+        var viewsDir = RepositoryPaths.AppProject;
         var xamlFiles = Directory.GetFiles(viewsDir, "*.xaml", SearchOption.AllDirectories)
             .Where(f => !f.Contains("\\obj\\") && !f.Contains("\\bin\\"))
             .ToList();

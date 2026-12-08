@@ -35,6 +35,9 @@ public class AppSettings
     /// <summary>Recently used country codes, most recent first (max 5), for picker ordering.</summary>
     public List<string> RecentCountryCodes { get; set; } = new();
 
+    /// <summary>User-defined countries added from Settings → Manage countries.</summary>
+    public List<string> CustomCountries { get; set; } = new();
+
     /// <summary>The default contract term length in months.</summary>
     public int DefaultTermMonths { get; set; } = 12;
 

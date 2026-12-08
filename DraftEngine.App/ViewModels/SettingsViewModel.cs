@@ -72,7 +72,9 @@ public partial class SettingsViewModel : ObservableObject
         "gpt-4o-mini",
         "o1-mini",
         "o3-mini",
-        "gpt-4-turbo"
+        "gpt-4-turbo",
+        "claude-3-5-sonnet-20241022",
+        "claude-3-haiku-20240307"
     };
 
     /// <summary>Configured providers; the active one is used for drafting.</summary>
@@ -135,6 +137,13 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The default governing-law subdivision (free text when the country has no list).</summary>
     [ObservableProperty]
     private string selectedGoverningLawSubdivision = string.Empty;
+
+    /// <summary>Countries the user added in Settings → Manage countries.</summary>
+    public System.Collections.ObjectModel.ObservableCollection<string> CustomCountries { get; } = new();
+
+    /// <summary>Text of the "new country" field in the Manage countries section.</summary>
+    [ObservableProperty]
+    private string newCountryName = string.Empty;
 
     /// <summary>True when the selected country has a built-in subdivision list.</summary>
     public bool HasGoverningLawSubdivisions => GoverningLawSubdivisions.Count > 0;
@@ -240,6 +249,7 @@ public partial class SettingsViewModel : ObservableObject
             new AiPresetChoice(AiProviderPreset.AzureOpenAi, "Settings.PresetAzure", _localization),
             new AiPresetChoice(AiProviderPreset.Ollama, "Settings.PresetOllama", _localization),
             new AiPresetChoice(AiProviderPreset.LmStudio, "Settings.PresetLmStudio", _localization),
+            new AiPresetChoice(AiProviderPreset.Anthropic, "Settings.PresetAnthropic", _localization),
             new AiPresetChoice(AiProviderPreset.Custom, "Settings.PresetCustom", _localization),
         ];
         ThemeOptions =
@@ -672,6 +682,7 @@ public partial class SettingsViewModel : ObservableObject
                 DefaultGoverningLawCountry = SelectedGoverningLawCountry?.Code ?? string.Empty,
                 DefaultGoverningLawSubdivision = SelectedGoverningLawSubdivision?.Trim() ?? string.Empty,
                 DefaultTermMonths = termMonths,
+                CustomCountries = CustomCountries.ToList(),
                 AiProfiles = Profiles.Select(profile => profile.Clone()).ToList(),
                 ActiveAiProfileId = SelectedAiProfile?.Id ?? string.Empty,
                 // Preserve the AI data-sharing acknowledgement — editing settings must not
@@ -986,6 +997,36 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnSaveStatusMessageChanged(string? value) => OnPropertyChanged(nameof(HasSaveStatus));
 
+    /// <summary>Adds the typed country to the user-managed list.</summary>
+    [RelayCommand]
+    private void AddCountry()
+    {
+        var name = NewCountryName?.Trim();
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return;
+        }
+
+        if (!CustomCountries.Any(existing =>
+                string.Equals(existing, name, StringComparison.OrdinalIgnoreCase)))
+        {
+            CustomCountries.Add(name);
+            MarkDirty();
+        }
+
+        NewCountryName = string.Empty;
+    }
+
+    /// <summary>Removes one country from the user-managed list.</summary>
+    [RelayCommand]
+    private void DeleteCountry(string? name)
+    {
+        if (name is not null && CustomCountries.Remove(name))
+        {
+            MarkDirty();
+        }
+    }
+
     private void MarkDirty()
     {
         if (!_isLoading)
@@ -1027,6 +1068,12 @@ public partial class SettingsViewModel : ObservableObject
             _isApplyingTheme = true;
             SelectedTheme = ThemeResolver.Parse(saved.Theme);
             _isApplyingTheme = false;
+            CustomCountries.Clear();
+            foreach (var country in saved.CustomCountries)
+            {
+                CustomCountries.Add(country);
+            }
+
             DefaultTermMonths = saved.DefaultTermMonths;
             ValidateTermMonths(saved.DefaultTermMonths);
             UseCustomOpenAiEndpoint = saved.UseCustomOpenAiEndpoint;

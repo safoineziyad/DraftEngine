@@ -29,11 +29,11 @@
                 <TextBlock Text="{loc:T Archived.Subtitle}"
                            Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
             </StackPanel>
-            <Button Grid.Column="1" Content="{loc:T Common.Refresh}" Padding="14,0" Height="34"
+            <Button Grid.Column="1" Content="{loc:T Common.Refresh}" Padding="14,0" Height="32"
                     Command="{Binding LoadCommand}" VerticalAlignment="Center" />
         </Grid>
 
-        <Border Grid.Row="1" Background="{DynamicResource DangerBrush}" CornerRadius="6"
+        <Border Grid.Row="1" Background="{DynamicResource DangerBrush}" CornerRadius="2"
                 Padding="12" Margin="0,0,0,12"
                 Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
             <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerForegroundBrush}" TextWrapping="Wrap" />

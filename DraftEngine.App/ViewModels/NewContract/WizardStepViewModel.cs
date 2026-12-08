@@ -10,11 +10,17 @@ public partial class WizardStepViewModel : ObservableObject
 {
     [ObservableProperty] private bool _isCurrent;
     [ObservableProperty] private bool _isCompleted;
+
+    /// <summary>True for every step before the active one; colors the connector leading into it.</summary>
+    [ObservableProperty] private bool _isBeforeCurrent;
     private readonly string _labelKey;
     private readonly ILocalizationService _localization;
 
     /// <summary>The 1-based step number.</summary>
     public int Index { get; }
+
+    /// <summary>True for the first step, which has no leading connector.</summary>
+    public bool IsFirst => Index == 1;
 
     /// <summary>The short step label shown in the indicator.</summary>
     public string Label => _localization.GetString(_labelKey);

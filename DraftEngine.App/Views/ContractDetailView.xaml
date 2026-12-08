@@ -38,7 +38,7 @@
                 </StackPanel>
             </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Content="{loc:T ContractDetail.SaveRegenerate}" Padding="14,0" Height="34" Margin="8,0,0,0"
+                <Button Content="{loc:T ContractDetail.SaveRegenerate}" Padding="14,0" Height="32" Margin="8,0,0,0"
                         AutomationProperties.Name="{loc:T ContractDetail.SaveRegenerateAutomation}"
                         AutomationProperties.HelpText="{loc:T ContractDetail.SaveRegenerateHelp}"
                         Command="{Binding RegenerateCommand}"
@@ -49,11 +49,11 @@
                           IsEnabled="{Binding CanEditContract}"
                           AutomationProperties.Name="{loc:T ContractDetail.AiPolishAutomation}"
                           Foreground="{DynamicResource TextPrimaryBrush}" />
-                <Button Content="{loc:T ContractDetail.ExportDocx}" Padding="14,0" Height="34" Margin="8,0,0,0"
+                <Button Content="{loc:T ContractDetail.ExportDocx}" Padding="14,0" Height="32" Margin="8,0,0,0"
                         AutomationProperties.Name="{loc:T ContractDetail.ExportDocxAutomation}"
                         Command="{Binding ExportDocxCommand}"
                         IsEnabled="{Binding HasDocument}" />
-                <Button Content="{loc:T ContractDetail.ExportPdf}" Padding="14,0" Height="34" Margin="8,0,0,0"
+                <Button Content="{loc:T ContractDetail.ExportPdf}" Padding="14,0" Height="32" Margin="8,0,0,0"
                         Style="{StaticResource PrimaryButtonStyle}"
                         AutomationProperties.Name="{loc:T ContractDetail.ExportPdfAutomation}"
                         Command="{Binding ExportPdfCommand}"
@@ -62,14 +62,14 @@
         </Grid>
 
         <!-- Error banner -->
-        <Border Grid.Row="1" Background="{DynamicResource DangerBrush}" CornerRadius="6"
+        <Border Grid.Row="1" Background="{DynamicResource DangerBrush}" CornerRadius="2"
                 Padding="12" Margin="0,0,0,12"
                 Visibility="{Binding HasError, Converter={StaticResource BoolToVis}}">
             <TextBlock Text="{Binding ErrorMessage}" Foreground="{DynamicResource DangerForegroundBrush}" TextWrapping="Wrap" />
         </Border>
 
         <!-- Success banner -->
-        <Border Grid.Row="2" Background="{DynamicResource SuccessBrush}" CornerRadius="6"
+        <Border Grid.Row="2" Background="{DynamicResource SuccessBrush}" CornerRadius="2"
                 Padding="12" Margin="0,0,0,12"
                 Visibility="{Binding HasInfo, Converter={StaticResource BoolToVis}}">
             <TextBlock Text="{Binding InfoMessage}" Foreground="{DynamicResource SuccessForegroundBrush}" TextWrapping="Wrap" />
@@ -111,7 +111,7 @@
                                 <TextBlock Text="{loc:T ContractDetail.ContractTitle}" FontWeight="SemiBold" Margin="0,0,0,4" />
                                 <TextBox Text="{Binding EditTitle, UpdateSourceTrigger=PropertyChanged}"
                                          AutomationProperties.Name="{loc:T ContractDetail.ContractTitle}" Margin="0,0,0,10" />
-                                <Button Content="{loc:T ContractDetail.Duplicate}" Padding="12,0" Height="30"
+                                <Button Content="{loc:T ContractDetail.Duplicate}" Padding="12,0" Height="32"
                                         HorizontalAlignment="Left" Margin="0,0,0,12"
                                         AutomationProperties.Name="{loc:T ContractDetail.DuplicateAutomation}"
                                         Command="{Binding DuplicateContractCommand}" />
@@ -353,7 +353,7 @@
                     </ScrollViewer>
 
                     <!-- AI edit diff: Accept/Reject before anything is stored -->
-                    <Border Grid.Row="2" Margin="0,8,0,8" Padding="10" CornerRadius="6"
+                    <Border Grid.Row="2" Margin="0,8,0,8" Padding="10" CornerRadius="2"
                             Background="{DynamicResource PanelBrush}"
                             BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
                             Visibility="{Binding HasPendingAiEdit, Converter={StaticResource BoolToVis}}">
@@ -404,7 +404,7 @@
 
                     <!-- API key warning -->
                     <Border Grid.Row="3" Margin="0,8,0,8" Padding="10,8"
-                            Background="{DynamicResource WarningBackgroundBrush}" CornerRadius="6" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
+                            Background="{DynamicResource WarningBackgroundBrush}" CornerRadius="2" BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
                             Visibility="{Binding ShowApiKeyWarning, Converter={StaticResource BoolToVis}}">
                         <StackPanel>
                             <TextBlock Text="{loc:T ContractDetail.ApiKeyWarning}"

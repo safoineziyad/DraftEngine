@@ -128,6 +128,14 @@
   <data name="Settings.Subtitle" xml:space="preserve"><value>اربط DraftEngine بـ OpenAI واختر الإعدادات الافتراضية المستخدمة للعقود الجديدة.</value></data>
   <data name="Settings.OpenAiSection" xml:space="preserve"><value>OpenAI</value></data>
   <data name="Settings.EncryptionWarning" xml:space="preserve"><value>تُشفَّر بيانات العقود باستخدام ملف تعريف مستخدم Windows الخاص بك. لا تُعِد تعيين كلمة مرور Windows ولا تنسخ قاعدة البيانات إلى حساب Windows آخر — ستصبح البيانات غير قابلة للقراءة. إذا كنت تخطط لتغيير مستخدم Windows، فصدّر جميع العقود إلى DOCX/PDF أولًا.</value></data>
+  <data name="Settings.PrivacyAndDataHandling" xml:space="preserve"><value>الخصوصية ومعالجة البيانات</value></data>
+  <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic (Claude)</value></data>
+  <data name="Settings.ManageCountries" xml:space="preserve"><value>إدارة البلدان</value></data>
+  <data name="Settings.ManageCountriesDescription" xml:space="preserve"><value>أضف البلدان غير الموجودة في القائمة المدمجة. تُحفظ مع إعداداتك.</value></data>
+  <data name="Settings.CountryName" xml:space="preserve"><value>اسم البلد</value></data>
+  <data name="Settings.AddCountry" xml:space="preserve"><value>إضافة</value></data>
+  <data name="Settings.DeleteCountry" xml:space="preserve"><value>حذف</value></data>
+  <data name="Wizard.ArabicEnglishNotice" xml:space="preserve"><value>ملاحظة: قوالب العقود متاحة حاليًا باللغة الإنجليزية فقط. سيتم إنشاء المستند باللغة الإنجليزية.</value></data>
   <data name="Settings.DataHandling" xml:space="preserve"><value>كيفية معالجة بياناتك: عند استخدام ميزات الذكاء الاصطناعي (تعديلات المحادثة والتحسين بالذكاء الاصطناعي)، يُرسَل نص العقد وتعليماتك وإجابات الاستبيان إلى OpenAI للمعالجة. يُخزَّن محتوى العقد وسجل المحادثة مشفَّرين على هذا الكمبيوتر. لا تستخدم ميزات الذكاء الاصطناعي لمواد عملاء محمية أو سرية غير مسموح لك بمشاركتها مع خدمة طرف ثالث.</value></data>
   <data name="Settings.ApiKey" xml:space="preserve"><value>مفتاح API</value></data>
   <data name="Settings.ApiKeyTooltip" xml:space="preserve"><value>مفتاح OpenAI API</value></data>

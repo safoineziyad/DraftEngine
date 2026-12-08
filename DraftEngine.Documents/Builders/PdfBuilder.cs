@@ -96,7 +96,8 @@ public class PdfBuilder : IPdfBuilder
         string title,
         IReadOnlyList<ContractSegment> segments,
         string parties,
-        SignatureNames signatures)
+        SignatureNames signatures,
+        bool isArabic)
     {
         container.Page(page =>
         {
@@ -105,12 +106,17 @@ public class PdfBuilder : IPdfBuilder
             page.MarginBottom(PageMarginPoints);
             page.MarginLeft(PageMarginPoints);
             page.MarginRight(PageMarginPoints);
-            page.DefaultTextStyle(text => text
-                .FontFamily("Georgia")
-                .FontSize(BodyFontSize)
-                .LineHeight(BodyLineHeight));
+            page.DefaultTextStyle(text =>
+            {
+                var style = text
+                    .FontFamily(isArabic ? ArabicFont : LatinFont)
+                    .FontSize(BodyFontSize)
+                    .LineHeight(BodyLineHeight);
+                return isArabic ? style.DirectionFromRightToLeft() : style;
+            });
 
-            page.Content().Column(column =>
+            var content = isArabic ? page.ContentFromRightToLeft() : page.Content();
+            content.Column(column =>
             {
                 column.Item().PaddingTop(TitleTopPadding).AlignCenter().Text(title).FontSize(TitleFontSize).Bold();
                 column.Item().PaddingTop(24).AlignCenter().Text(parties).FontSize(PartiesFontSize);
@@ -119,10 +125,22 @@ public class PdfBuilder : IPdfBuilder
                 {
                     AppendDetail(details, "Client", contract.ClientName);
                     AppendDetail(details, "Email", contract.ClientEmail);
-                    AppendDetail(details, "Effective Date", DocumentDefaults.FormatEffectiveDate(contract.EffectiveDate));
-                    AppendDetail(details, "Governing Law", DocumentDefaults.OrNotApplicable(contract.GoverningLaw));
-                    AppendDetail(details, "Term", DocumentDefaults.FormatTerm(contract.TermMonths));
-                    AppendDetail(details, "Contract Type", DocumentDefaults.FormatContractType(contract.ContractType));
+                    AppendDetail(
+                        details,
+                        "Effective Date",
+                        DocumentDefaults.FormatEffectiveDate(contract.EffectiveDate, isArabic));
+                    AppendDetail(
+                        details,
+                        "Governing Law",
+                        DocumentDefaults.OrNotApplicable(contract.GoverningLaw, isArabic));
+                    AppendDetail(
+                        details,
+                        "Term",
+                        DocumentDefaults.FormatTerm(contract.TermMonths, isArabic));
+                    AppendDetail(
+                        details,
+                        "Contract Type",
+                        DocumentDefaults.FormatContractType(contract.ContractType, isArabic));
                 });
 
                 column.Item().PageBreak();
@@ -139,7 +157,8 @@ public class PdfBuilder : IPdfBuilder
                     }
                 }
 
-                column.Item().PaddingTop(36).Text(DocumentDefaults.WitnessClause);
+                column.Item().PaddingTop(36).Text(
+                    isArabic ? DocumentDefaults.ArabicWitnessClause : DocumentDefaults.WitnessClause);
                 column.Item().PaddingTop(24).Row(row =>
                 {
                     row.RelativeItem().Column(left =>

@@ -10,10 +10,12 @@ namespace DraftEngine.Documents.Builders;
 /// <summary>
 /// DOCX document builder using the Open XML SDK. Renders a title page, numbered clause
 /// headings, justified Georgia body text, a signature block, and a "page X of Y" footer.
+/// Arabic contracts are rendered right-to-left with an Arabic-capable font.
 /// </summary>
 public class DocxBuilder : IDocxBuilder
 {
     private const string BodyFont = "Georgia";
+    private const string ArabicBodyFont = "Arial";
     private const int BodyFontSizeHalfPoints = 22; // 11pt.
     private const int HeadingFontSizeHalfPoints = 24; // 12pt.
     private const int TitleFontSizeHalfPoints = 56; // 28pt.
@@ -39,6 +41,7 @@ public class DocxBuilder : IDocxBuilder
         var segments = ContractTextParser.ParseBody(fullContractText);
         var parties = ContractParties.ToDisplayText(contract.PartiesJson);
         var signatures = ContractParties.GetSignatureNames(contract);
+        var isArabic = DocumentDefaults.IsArabicDocument(fullContractText);
 
         if (string.IsNullOrWhiteSpace(fullContractText))
         {
@@ -52,7 +55,7 @@ public class DocxBuilder : IDocxBuilder
             await Task.Run(() =>
                 DocumentFileWriter.WriteAtomically(outputPath, tempPath =>
                 {
-                    WriteDocument(contract, title, segments, parties, signatures, tempPath);
+                    WriteDocument(contract, title, segments, parties, signatures, isArabic, tempPath);
                     DocumentFileWriter.ValidateDocx(tempPath);
                 }));
         }
@@ -73,6 +76,7 @@ public class DocxBuilder : IDocxBuilder
         IReadOnlyList<ContractSegment> segments,
         string parties,
         SignatureNames signatures,
+        bool isArabic,
         string outputPath)
     {
         using var document = WordprocessingDocument.Create(outputPath, WordprocessingDocumentType.Document);
@@ -80,87 +84,181 @@ public class DocxBuilder : IDocxBuilder
         mainPart.Document = new Document(new Body());
         var body = mainPart.Document.Body!;
 
-        AppendTitlePage(body, contract, title, parties);
+        AppendTitlePage(body, contract, title, parties, isArabic);
         body.AppendChild(new Paragraph(new Run(new Break { Type = BreakValues.Page })));
 
-        AppendContractBody(body, segments);
-        AppendSignatureBlock(body, signatures);
+        AppendContractBody(body, segments, isArabic);
+        AppendSignatureBlock(body, signatures, isArabic);
 
         AppendFooter(mainPart, body);
         mainPart.Document.Save();
     }
 
-    private static void AppendTitlePage(Body body, Contract contract, string title, string parties)
+    private static void AppendTitlePage(
+        Body body,
+        Contract contract,
+        string title,
+        string parties,
+        bool isArabic)
     {
         var titleParagraph = new Paragraph(
-            new ParagraphProperties(
-                new Justification { Val = JustificationValues.Center },
-                new SpacingBetweenLines { After = "600" }),
-            NewRun(title, TitleFontSizeHalfPoints, bold: true));
+            NewParagraphProperties(isArabic, JustificationValues.Center, spacingAfter: "600"),
+            NewRun(title, TitleFontSizeHalfPoints, isArabic, bold: true));
         body.AppendChild(titleParagraph);
 
-        AppendDetail(body, "Parties", parties);
-        AppendDetail(body, "Client", contract.ClientName);
-        AppendDetail(body, "Email", contract.ClientEmail);
-        AppendDetail(body, "Effective Date", DocumentDefaults.FormatEffectiveDate(contract.EffectiveDate));
-        AppendDetail(body, "Governing Law", DocumentDefaults.OrNotApplicable(contract.GoverningLaw));
-        AppendDetail(body, "Term", DocumentDefaults.FormatTerm(contract.TermMonths));
-        AppendDetail(body, "Contract Type", DocumentDefaults.FormatContractType(contract.ContractType));
+        AppendDetail(body, "Parties", parties, isArabic);
+        AppendDetail(body, "Client", contract.ClientName, isArabic);
+        AppendDetail(body, "Email", contract.ClientEmail, isArabic);
+        AppendDetail(
+            body,
+            "Effective Date",
+            DocumentDefaults.FormatEffectiveDate(contract.EffectiveDate, isArabic),
+            isArabic);
+        AppendDetail(
+            body,
+            "Governing Law",
+            DocumentDefaults.OrNotApplicable(contract.GoverningLaw, isArabic),
+            isArabic);
+        AppendDetail(body, "Term", DocumentDefaults.FormatTerm(contract.TermMonths, isArabic), isArabic);
+        AppendDetail(
+            body,
+            "Contract Type",
+            DocumentDefaults.FormatContractType(contract.ContractType, isArabic),
+            isArabic);
     }
 
-    private static void AppendDetail(Body body, string label, string value)
+    private static void AppendDetail(Body body, string label, string value, bool isArabic)
     {
         body.AppendChild(new Paragraph(
-            new ParagraphProperties(new SpacingBetweenLines { After = "120" }),
-            NewRun($"{label}: ", BodyFontSizeHalfPoints, bold: true),
-            NewRun(value, BodyFontSizeHalfPoints)));
+            NewParagraphProperties(
+                isArabic,
+                isArabic ? JustificationValues.Right : null,
+                spacingAfter: "120"),
+            NewRun($"{label}: ", BodyFontSizeHalfPoints, isArabic, bold: true),
+            NewRun(value, BodyFontSizeHalfPoints, isArabic)));
     }
 
-    private static void AppendContractBody(Body body, IReadOnlyList<ContractSegment> segments)
+    private static void AppendContractBody(
+        Body body,
+        IReadOnlyList<ContractSegment> segments,
+        bool isArabic)
     {
         foreach (var segment in segments)
         {
             if (segment.IsHeading)
             {
                 body.AppendChild(new Paragraph(
-                    new ParagraphProperties(
-                        new SpacingBetweenLines { Before = "280", After = "120" },
-                        new KeepNext()),
-                    NewRun(segment.Text, HeadingFontSizeHalfPoints, bold: true)));
+                    NewParagraphProperties(
+                        isArabic,
+                        isArabic ? JustificationValues.Right : null,
+                        spacingBefore: "280",
+                        spacingAfter: "120",
+                        keepNext: true),
+                    NewRun(segment.Text, HeadingFontSizeHalfPoints, isArabic, bold: true)));
             }
             else
             {
                 body.AppendChild(new Paragraph(
-                    new ParagraphProperties(
-                        new Justification { Val = JustificationValues.Both },
-                        new SpacingBetweenLines { After = "120", Line = "276", LineRule = LineSpacingRuleValues.Auto }),
-                    NewRun(segment.Text, BodyFontSizeHalfPoints)));
+                    NewParagraphProperties(
+                        isArabic,
+                        isArabic ? JustificationValues.Right : JustificationValues.Both,
+                        spacingAfter: "120",
+                        lineSpacing: "276"),
+                    NewRun(segment.Text, BodyFontSizeHalfPoints, isArabic)));
             }
         }
     }
 
-    private static void AppendSignatureBlock(Body body, SignatureNames signatures)
+    private static void AppendSignatureBlock(Body body, SignatureNames signatures, bool isArabic)
     {
         body.AppendChild(new Paragraph(
-            new ParagraphProperties(new SpacingBetweenLines { Before = "600" }),
-            NewRun(DocumentDefaults.WitnessClause, BodyFontSizeHalfPoints)));
+            NewParagraphProperties(
+                isArabic,
+                isArabic ? JustificationValues.Right : null,
+                spacingBefore: "600"),
+            NewRun(
+                isArabic ? DocumentDefaults.ArabicWitnessClause : DocumentDefaults.WitnessClause,
+                BodyFontSizeHalfPoints,
+                isArabic)));
 
-        AppendSignatureLine(body, signatures.LeftName, signatures.RightName);
-        AppendSignatureLine(body, "Date", "Date");
+        AppendSignatureLine(body, signatures.LeftName, signatures.RightName, isArabic);
+        AppendSignatureLine(body, "Date", "Date", isArabic);
     }
 
-    private static void AppendSignatureLine(Body body, string leftLabel, string rightLabel)
+    private static void AppendSignatureLine(
+        Body body,
+        string leftLabel,
+        string rightLabel,
+        bool isArabic)
     {
         body.AppendChild(new Paragraph(
-            new ParagraphProperties(new SpacingBetweenLines { Before = "480", After = "60" }),
-            NewRun("________________________________", BodyFontSizeHalfPoints),
-            NewRun(new string(' ', 12), BodyFontSizeHalfPoints),
-            NewRun("________________________________", BodyFontSizeHalfPoints)));
+            NewParagraphProperties(
+                isArabic,
+                isArabic ? JustificationValues.Right : null,
+                spacingBefore: "480",
+                spacingAfter: "60"),
+            NewRun("________________________________", BodyFontSizeHalfPoints, isArabic),
+            NewRun(new string(' ', 12), BodyFontSizeHalfPoints, isArabic),
+            NewRun("________________________________", BodyFontSizeHalfPoints, isArabic)));
         body.AppendChild(new Paragraph(
-            new ParagraphProperties(new SpacingBetweenLines { After = "120" }),
-            NewRun(leftLabel, BodyFontSizeHalfPoints),
-            NewRun(new string(' ', 12), BodyFontSizeHalfPoints),
-            NewRun(rightLabel, BodyFontSizeHalfPoints)));
+            NewParagraphProperties(
+                isArabic,
+                isArabic ? JustificationValues.Right : null,
+                spacingAfter: "120"),
+            NewRun(leftLabel, BodyFontSizeHalfPoints, isArabic),
+            NewRun(new string(' ', 12), BodyFontSizeHalfPoints, isArabic),
+            NewRun(rightLabel, BodyFontSizeHalfPoints, isArabic)));
+    }
+
+    private static ParagraphProperties NewParagraphProperties(
+        bool isArabic,
+        JustificationValues? alignment = null,
+        string? spacingBefore = null,
+        string? spacingAfter = null,
+        string? lineSpacing = null,
+        bool keepNext = false)
+    {
+        var properties = new ParagraphProperties();
+        if (keepNext)
+        {
+            properties.AppendChild(new KeepNext());
+        }
+
+        // w:bidi switches the paragraph's base direction to right-to-left. Child order follows
+        // the WordprocessingML schema: bidi, spacing, then jc.
+        if (isArabic)
+        {
+            properties.AppendChild(new BiDi());
+        }
+
+        if (spacingBefore is not null || spacingAfter is not null || lineSpacing is not null)
+        {
+            var spacing = new SpacingBetweenLines();
+            if (spacingBefore is not null)
+            {
+                spacing.Before = spacingBefore;
+            }
+
+            if (spacingAfter is not null)
+            {
+                spacing.After = spacingAfter;
+            }
+
+            if (lineSpacing is not null)
+            {
+                spacing.Line = lineSpacing;
+                spacing.LineRule = LineSpacingRuleValues.Auto;
+            }
+
+            properties.AppendChild(spacing);
+        }
+
+        if (alignment is not null)
+        {
+            properties.AppendChild(new Justification { Val = alignment.Value });
+        }
+
+        return properties;
     }
 
     private static void AppendFooter(MainDocumentPart mainPart, Body body)
@@ -169,9 +267,9 @@ public class DocxBuilder : IDocxBuilder
         var footerParagraph = new Paragraph(
             new ParagraphProperties(new Justification { Val = JustificationValues.Center }));
 
-        footerParagraph.Append(NewRun("Page ", FooterFontSizeHalfPoints));
+        footerParagraph.Append(NewRun("Page ", FooterFontSizeHalfPoints, isArabic: false));
         AppendField(footerParagraph, "PAGE", "1");
-        footerParagraph.Append(NewRun(" of ", FooterFontSizeHalfPoints));
+        footerParagraph.Append(NewRun(" of ", FooterFontSizeHalfPoints, isArabic: false));
         AppendField(footerParagraph, "NUMPAGES", "1");
 
         footerPart.Footer = new Footer(footerParagraph);
@@ -199,20 +297,26 @@ public class DocxBuilder : IDocxBuilder
         paragraph.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.Begin }));
         paragraph.Append(new Run(new FieldCode(fieldCode) { Space = SpaceProcessingModeValues.Preserve }));
         paragraph.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.Separate }));
-        paragraph.Append(NewRun(placeholder, FooterFontSizeHalfPoints));
+        paragraph.Append(NewRun(placeholder, FooterFontSizeHalfPoints, isArabic: false));
         paragraph.Append(new Run(new FieldChar { FieldCharType = FieldCharValues.End }));
     }
 
-    private static Run NewRun(string text, int fontSizeHalfPoints, bool bold = false)
+    private static Run NewRun(string text, int fontSizeHalfPoints, bool isArabic, bool bold = false)
     {
+        var font = isArabic ? ArabicBodyFont : BodyFont;
         var runProperties = new RunProperties(
-            new RunFonts { Ascii = BodyFont, HighAnsi = BodyFont, EastAsia = BodyFont, ComplexScript = BodyFont },
-            new FontSize { Val = fontSizeHalfPoints.ToString() },
-            new FontSizeComplexScript { Val = fontSizeHalfPoints.ToString() });
+            new RunFonts { Ascii = font, HighAnsi = font, EastAsia = font, ComplexScript = font });
         if (bold)
         {
-            runProperties.Append(new Bold());
-            runProperties.Append(new BoldComplexScript());
+            runProperties.AppendChild(new Bold());
+            runProperties.AppendChild(new BoldComplexScript());
+        }
+
+        runProperties.AppendChild(new FontSize { Val = fontSizeHalfPoints.ToString() });
+        runProperties.AppendChild(new FontSizeComplexScript { Val = fontSizeHalfPoints.ToString() });
+        if (isArabic)
+        {
+            runProperties.AppendChild(new RightToLeftText());
         }
 
         return new Run(runProperties, new Text(text) { Space = SpaceProcessingModeValues.Preserve });

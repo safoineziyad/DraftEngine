@@ -83,7 +83,9 @@ internal static class ContractTextParser
         var end = normalized.Length;
         foreach (var rawLine in normalized.Split('\n'))
         {
-            if (rawLine.TrimStart().StartsWith("IN WITNESS WHEREOF", StringComparison.OrdinalIgnoreCase))
+            var trimmed = rawLine.TrimStart();
+            if (trimmed.StartsWith("IN WITNESS WHEREOF", StringComparison.OrdinalIgnoreCase) ||
+                trimmed.StartsWith("وإشهاداً على ذلك", StringComparison.Ordinal))
             {
                 end = normalized.IndexOf(rawLine, StringComparison.Ordinal);
                 break;

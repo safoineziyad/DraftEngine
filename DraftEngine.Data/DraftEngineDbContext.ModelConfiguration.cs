@@ -88,6 +88,7 @@ public partial class DraftEngineDbContext
             entity.HasKey(clause => clause.Id);
 
             entity.Property(clause => clause.ContractType).HasMaxLength(100).IsRequired();
+            entity.Property(clause => clause.LanguageCode).HasMaxLength(10).IsRequired().HasDefaultValue("en");
             entity.Property(clause => clause.Category).HasMaxLength(150).IsRequired();
             entity.Property(clause => clause.Title).HasMaxLength(300).IsRequired();
             entity.Property(clause => clause.BodyTemplate).IsRequired();
@@ -98,6 +99,7 @@ public partial class DraftEngineDbContext
             // BodyTemplate: unbounded template text, deliberately no max length.
 
             entity.HasIndex(clause => clause.ContractType);
+            entity.HasIndex(clause => clause.LanguageCode);
             entity.HasIndex(clause => clause.SortOrder);
             entity.HasIndex(clause => clause.OwnerUserId);
 
@@ -210,6 +212,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 1,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Confidentiality",
                 Title = "Confidentiality",
                 BodyTemplate = "The parties agree to keep all {{ConfidentialInformation}} confidential and not disclose it to third parties except as permitted by this Agreement.",
@@ -221,6 +224,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 2,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Definitions",
                 Title = "Definition of Confidential Information",
                 BodyTemplate = "Confidential Information means any non-public information disclosed by {{Party1}} or {{Party2}} that is marked confidential or would reasonably be considered confidential.",
@@ -232,6 +236,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 3,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Exclusions",
                 Title = "Exclusions",
                 BodyTemplate = "Confidential Information does not include information that is public, already known, independently developed, or rightfully received from third parties.",
@@ -243,6 +248,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 4,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Term",
                 Title = "Term",
                 BodyTemplate = "This Agreement shall remain in effect for {{TermMonths}} months from the Effective Date ({{EffectiveDate}}).",
@@ -254,6 +260,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 5,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Governing Law",
                 Title = "Governing Law",
                 BodyTemplate = "This Agreement is governed by the laws of the following jurisdiction: {{GoverningLaw}}.",
@@ -266,6 +273,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 6,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Entire Agreement",
                 BodyTemplate = "This Agreement constitutes the entire agreement between the parties with respect to the subject matter hereof.",
@@ -277,6 +285,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 7,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Intellectual Property",
                 Title = "No License",
                 BodyTemplate = "Nothing in this Agreement grants any license or rights to the other party's intellectual property.",
@@ -288,6 +297,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 8,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Return of Materials",
                 Title = "Return of Materials",
                 BodyTemplate = "Upon termination, each party shall return or destroy all Confidential Information received from the other party.",
@@ -299,6 +309,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 9,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Remedies",
                 Title = "Remedies",
                 BodyTemplate = "Each party acknowledges that breach may cause irreparable harm and monetary damages may be inadequate.",
@@ -310,6 +321,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 10,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Assignment",
                 Title = "Assignment",
                 BodyTemplate = "Neither party may assign this Agreement without the prior written consent of the other party.",
@@ -321,6 +333,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 11,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Severability",
                 BodyTemplate = "If any provision is found invalid, the remainder shall remain in full force and effect.",
@@ -332,6 +345,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 12,
                 ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Counterparts",
                 BodyTemplate = "This Agreement may be executed in counterparts, each of which shall be deemed an original.",
@@ -345,6 +359,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 13,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Confidentiality",
                 Title = "Confidentiality",
                 BodyTemplate = "The Receiving Party agrees to keep all {{ConfidentialInformation}} confidential and not disclose it to third parties except as permitted by this Agreement.",
@@ -356,6 +371,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 14,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Definitions",
                 Title = "Definition of Confidential Information",
                 BodyTemplate = "Confidential Information means any non-public information disclosed by the Disclosing Party that is marked confidential or would reasonably be considered confidential.",
@@ -367,6 +383,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 15,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Exclusions",
                 Title = "Exclusions",
                 BodyTemplate = "Confidential Information does not include information that is public, already known, independently developed, or rightfully received from third parties.",
@@ -378,6 +395,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 16,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Obligations",
                 Title = "Obligations of Receiving Party",
                 BodyTemplate = "The Receiving Party shall use {{ConfidentialInformation}} solely for the purpose of evaluating the relationship between {{Party1}} and {{Party2}} and shall take reasonable precautions to protect it.",
@@ -389,6 +407,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 17,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Term",
                 Title = "Term / Duration",
                 BodyTemplate = "This Agreement shall remain in effect for {{TermMonths}} months from the Effective Date ({{EffectiveDate}}). The obligations of confidentiality shall survive termination.",
@@ -400,6 +419,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 18,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Return of Materials",
                 Title = "Return or Destruction of Information",
                 BodyTemplate = "Upon request or termination, the Receiving Party shall return or destroy all Confidential Information received from the Disclosing Party.",
@@ -411,6 +431,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 19,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Governing Law",
                 Title = "Governing Law",
                 BodyTemplate = "This Agreement is governed by the laws of the following jurisdiction: {{GoverningLaw}}.",
@@ -423,6 +444,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 20,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Remedies",
                 Title = "Remedies",
                 BodyTemplate = "The Disclosing Party acknowledges that breach may cause irreparable harm and monetary damages may be inadequate.",
@@ -434,6 +456,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 21,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Entire Agreement",
                 BodyTemplate = "This Agreement constitutes the entire agreement between the parties with respect to the subject matter hereof.",
@@ -445,6 +468,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 22,
                 ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Severability",
                 BodyTemplate = "If any provision is found invalid, the remainder shall remain in full force and effect.",
@@ -458,6 +482,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 23,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Engagement",
                 Title = "Engagement / Scope of Work",
                 BodyTemplate = "{{ClientName}} engages {{ContractorName}} as an independent contractor to perform the services described under the scope of {{Purpose}}.",
@@ -469,6 +494,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 24,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Status",
                 Title = "Independent Contractor Status",
                 BodyTemplate = "{{ContractorName}} is an independent contractor and not an employee of {{ClientName}}. {{ContractorName}} shall be responsible for taxes, insurance, and benefits.",
@@ -480,6 +506,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 25,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Compensation",
                 Title = "Fees and Payment",
                 BodyTemplate = "{{ClientName}} shall pay {{ContractorName}} for services rendered as agreed. Payment terms shall be as specified in the engagement details.",
@@ -491,6 +518,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 26,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Term",
                 Title = "Term and Termination",
                 BodyTemplate = "This Agreement shall commence on {{EffectiveDate}} and continue for {{TermMonths}} months unless terminated earlier by either party with written notice.",
@@ -502,6 +530,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 27,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Intellectual Property",
                 Title = "Intellectual Property Rights",
                 BodyTemplate = "All work product created by {{ContractorName}} under this Agreement shall be assigned to {{ClientName}} unless otherwise agreed in writing.",
@@ -513,6 +542,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 28,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Confidentiality",
                 Title = "Confidentiality",
                 BodyTemplate = "{{ContractorName}} agrees to keep all {{ConfidentialInformation}} of {{ClientName}} confidential and not disclose it to third parties.",
@@ -524,6 +554,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 29,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Liability",
                 Title = "Limitation of Liability",
                 BodyTemplate = "Neither party shall be liable for indirect, incidental, or consequential damages arising out of this Agreement.",
@@ -535,6 +566,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 30,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Indemnification",
                 Title = "Indemnification",
                 BodyTemplate = "{{ContractorName}} agrees to indemnify and hold harmless {{ClientName}} from claims arising from {{ContractorName}}'s negligence or willful misconduct.",
@@ -546,6 +578,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 31,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Governing Law",
                 Title = "Governing Law",
                 BodyTemplate = "This Agreement is governed by the laws of the following jurisdiction: {{GoverningLaw}}.",
@@ -558,6 +591,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 32,
                 ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Entire Agreement / Severability",
                 BodyTemplate = "This Agreement constitutes the entire agreement between the parties. If any provision is found invalid, the remainder shall remain in full force and effect.",
@@ -571,6 +605,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 33,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Services",
                 Title = "Services",
                 BodyTemplate = "{{ConsultantName}} agrees to provide consulting services to {{ClientName}} in connection with {{Purpose}} as described herein.",
@@ -582,6 +617,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 34,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Compensation",
                 Title = "Fees and Expenses",
                 BodyTemplate = "{{ClientName}} shall pay {{ConsultantName}} consulting fees as agreed. Reasonable expenses may be reimbursed with prior approval.",
@@ -593,6 +629,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 35,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Term",
                 Title = "Term and Termination",
                 BodyTemplate = "This Agreement shall commence on {{EffectiveDate}} and continue for {{TermMonths}} months unless terminated earlier by either party with written notice.",
@@ -604,6 +641,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 36,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Status",
                 Title = "Independent Contractor Relationship",
                 BodyTemplate = "{{ConsultantName}} is an independent contractor and not an employee of {{ClientName}}. {{ConsultantName}} shall have no authority to bind {{ClientName}}.",
@@ -615,6 +653,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 37,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Confidentiality",
                 Title = "Confidentiality",
                 BodyTemplate = "{{ConsultantName}} agrees to keep all {{ConfidentialInformation}} of {{ClientName}} confidential and not disclose it to third parties except as required by law.",
@@ -626,6 +665,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 38,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Intellectual Property",
                 Title = "Intellectual Property",
                 BodyTemplate = "All deliverables and work product created by {{ConsultantName}} under this Agreement shall be owned by {{ClientName}} upon full payment.",
@@ -637,6 +677,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 39,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Non-Solicitation",
                 Title = "Non-Solicitation",
                 BodyTemplate = "During the term and for one year thereafter, {{ConsultantName}} shall not solicit {{ClientName}}'s employees or clients.",
@@ -648,6 +689,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 40,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Liability",
                 Title = "Limitation of Liability",
                 BodyTemplate = "Neither party shall be liable for indirect, incidental, or consequential damages arising out of this Agreement.",
@@ -659,6 +701,7 @@ public partial class DraftEngineDbContext
             {
                 Id = 41,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Governing Law",
                 Title = "Governing Law",
                 BodyTemplate = "This Agreement is governed by the laws of the following jurisdiction: {{GoverningLaw}}.",
@@ -671,12 +714,160 @@ public partial class DraftEngineDbContext
             {
                 Id = 42,
                 ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "en",
                 Category = "Miscellaneous",
                 Title = "Miscellaneous",
                 BodyTemplate = "This Agreement constitutes the entire agreement between the parties. Any amendments must be in writing and signed by both parties.",
                 IsOptional = false,
                 IsDefaultSelected = true,
                 SortOrder = 10
+            },
+
+            // Seed Arabic Mutual NDA clauses.
+            new Clause
+            {
+                Id = 43,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Confidentiality",
+                Title = "السرية",
+                BodyTemplate = "يوافق الطرفان على الحفاظ على سرية جميع المعلومات غير العامة التي يتم الإفصاح عنها من قبل أي من الطرفين بموجب هذه الاتفاقية وعدم الإفصاح عنها لأطراف ثالثة باستثناء ما هو مسموح به بموجب هذه الاتفاقية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 1
+            },
+            new Clause
+            {
+                Id = 44,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Definitions",
+                Title = "تعريف المعلومات السرية",
+                BodyTemplate = "تعني المعلومات السرية أي معلومات غير عامة يفصح عنها {{Party1}} أو {{Party2}} وتكون موسومة بأنها سرية أو يُعدّها الشخص المعقول سرية بطبيعتها.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 2
+            },
+            new Clause
+            {
+                Id = 45,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Exclusions",
+                Title = "الاستثناءات",
+                BodyTemplate = "لا تشمل المعلومات السرية المعلومات المتاحة للجمهور، أو المعروفة مسبقاً، أو المطوّرة بشكل مستقل، أو المستلمة بصورة مشروعة من أطراف ثالثة.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 3
+            },
+            new Clause
+            {
+                Id = 46,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Term",
+                Title = "المدة",
+                BodyTemplate = "تظل هذه الاتفاقية سارية المفعول لمدة {{TermMonths}} شهراً اعتباراً من تاريخ النفاذ ({{EffectiveDate}}).",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 4
+            },
+            new Clause
+            {
+                Id = 47,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Governing Law",
+                Title = "القانون الحاكم",
+                BodyTemplate = "تخضع هذه الاتفاقية وتُفسّر وفقاً لقوانين الاختصاص القضائي التالي: {{GoverningLaw}}.",
+                NeedsLegalReview = true,
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 5
+            },
+            new Clause
+            {
+                Id = 48,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "الاتفاقية الكاملة",
+                BodyTemplate = "تشكل هذه الاتفاقية مجمل الاتفاق بين الطرفين فيما يتعلق بموضوعها وتلغي ما عداها من تفاهمات سابقة.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 6
+            },
+            new Clause
+            {
+                Id = 49,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Intellectual Property",
+                Title = "عدم منح ترخيص",
+                BodyTemplate = "لا يمنح أي نص في هذه الاتفاقية أي ترخيص أو حقوق في الملكية الفكرية للطرف الآخر.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 7
+            },
+            new Clause
+            {
+                Id = 50,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Return of Materials",
+                Title = "إعادة المواد",
+                BodyTemplate = "عند إنهاء هذه الاتفاقية، يلتزم كل طرف بإعادة أو إتلاف جميع المعلومات السرية المستلمة من الطرف الآخر.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 8
+            },
+            new Clause
+            {
+                Id = 51,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Remedies",
+                Title = "سبل الانتصاف",
+                BodyTemplate = "يقر كل طرف بأن الإخلال بهذه الاتفاقية قد يُلحق ضرراً لا يمكن جبره، وأن التعويضات المالية وحدها قد لا تكون كافية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                SortOrder = 9
+            },
+            new Clause
+            {
+                Id = 52,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Assignment",
+                Title = "التنازل",
+                BodyTemplate = "لا يجوز لأي من الطرفين التنازل عن هذه الاتفاقية أو أي من حقوقه أو التزاماته بموجبها دون موافقة خطية مسبقة من الطرف الآخر.",
+                IsOptional = true,
+                IsDefaultSelected = true,
+                SortOrder = 10
+            },
+            new Clause
+            {
+                Id = 53,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "قابلية الفصل",
+                BodyTemplate = "إذا تبيّن بطلان أي حكم من أحكام هذه الاتفاقية أو عدم قابليته للتنفيذ، تبقى سائر الأحكام سارية المفعول بكامل أثرها.",
+                IsOptional = true,
+                IsDefaultSelected = true,
+                SortOrder = 11
+            },
+            new Clause
+            {
+                Id = 54,
+                ContractType = ContractTypeRegistry.MutualNdaId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "النسخ المتعددة",
+                BodyTemplate = "يجوز توقيع هذه الاتفاقية في عدة نسخ متطابقة، وتُعد كل نسخة منها أصلاً قائماً بذاته.",
+                IsOptional = true,
+                IsDefaultSelected = true,
+                SortOrder = 12
             }
         );
     }

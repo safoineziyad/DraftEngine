@@ -87,7 +87,11 @@ public partial class NewContractViewModel
                 .Where(option => option.IsSelected)
                 .Select(option => option.Id)
                 .ToList();
-            await _contractService.GenerateContractAsync(created.Id, selectedClauseIds, useAiPolish: UseAiPolish);
+            await _contractService.GenerateContractAsync(
+                created.Id,
+                selectedClauseIds,
+                useAiPolish: UseAiPolish,
+                languageCode: _localization.CurrentLanguage);
 
             if (!await DeleteSavedDraftAsync())
             {

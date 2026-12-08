@@ -102,9 +102,16 @@ public static class ContractContentBuilder
     /// the purpose). A neutral fallback is used only when a definition omits it, so a contract
     /// is never generated with an empty preamble.
     /// </summary>
-    public static string BuildPreambleTemplate(ContractTypeDefinition definition)
+    public static string BuildPreambleTemplate(ContractTypeDefinition definition, string languageCode = "en")
     {
         ArgumentNullException.ThrowIfNull(definition);
+
+        if (string.Equals(languageCode, "ar", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"أُبرمت هذه الاتفاقية (\"الاتفاقية\") بين كل من " +
+                   $"{{{{{definition.FirstPartyNameKey}}}}} و{{{{{definition.SecondPartyNameKey}}}}}، " +
+                   $"وتسري اعتباراً من تاريخ النفاذ المحدد أدناه.";
+        }
 
         if (!string.IsNullOrWhiteSpace(definition.PreambleTemplate))
         {
@@ -120,9 +127,16 @@ public static class ContractContentBuilder
     /// role labels (e.g. "Contractor", "Client"). A safe fallback is used only when a
     /// definition omits it.
     /// </summary>
-    public static string BuildSignatureBlockTemplate(ContractTypeDefinition definition)
+    public static string BuildSignatureBlockTemplate(ContractTypeDefinition definition, string languageCode = "en")
     {
         ArgumentNullException.ThrowIfNull(definition);
+
+        if (string.Equals(languageCode, "ar", StringComparison.OrdinalIgnoreCase))
+        {
+            return "وإشهاداً على ذلك، وقّع الطرفان على هذه الاتفاقية اعتباراً من تاريخ النفاذ.\n\n" +
+                   $"___________________________\n{{{{{definition.FirstPartyNameKey}}}}} ({definition.SignatureFirstPartyLabel})\n\n" +
+                   $"___________________________\n{{{{{definition.SecondPartyNameKey}}}}} ({definition.SignatureSecondPartyLabel})";
+        }
 
         if (!string.IsNullOrWhiteSpace(definition.SignatureBlockTemplate))
         {

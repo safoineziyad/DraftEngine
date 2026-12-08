@@ -11,6 +11,9 @@ public enum AiProviderPreset
     /// <summary>Any OpenAI-compatible endpoint (OpenAI itself, gateways, hosted proxies).</summary>
     OpenAiCompatible,
 
+    /// <summary>Anthropic Claude API (https://api.anthropic.com/v1/).</summary>
+    Anthropic,
+
     /// <summary>Azure OpenAI: <c>api-key</c> header and a per-deployment path in the base URL.</summary>
     AzureOpenAi,
 
@@ -82,6 +85,7 @@ public sealed class AiProfile
     public static string DefaultBaseUrl(AiProviderPreset preset) => preset switch
     {
         AiProviderPreset.OpenAiCompatible => "https://api.openai.com/v1/",
+        AiProviderPreset.Anthropic => "https://api.anthropic.com/v1/",
         AiProviderPreset.Ollama => "http://localhost:11434/v1/",
         AiProviderPreset.LmStudio => "http://localhost:1234/v1/",
         AiProviderPreset.Anthropic => "https://api.anthropic.com/v1/",

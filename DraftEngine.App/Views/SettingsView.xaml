@@ -159,11 +159,13 @@
 
                         <PasswordBox Grid.Column="0"
                                      settings:PasswordBoxHelper.BoundPassword="{Binding OpenAiApiKey, UpdateSourceTrigger=PropertyChanged}"
+                                     IsEnabled="{Binding IsApiKeyEnabled}"
                                      AutomationProperties.Name="{loc:T Settings.ApiKeyTooltip}"
                                      ToolTip="{loc:T Settings.ApiKeyTooltip}"
                                      Visibility="{Binding IsKeyHidden, Converter={StaticResource BoolToVis}}" />
                         <TextBox Grid.Column="0"
                                  Text="{Binding OpenAiApiKey, UpdateSourceTrigger=PropertyChanged}"
+                                 IsEnabled="{Binding IsApiKeyEnabled}"
                                  AutomationProperties.Name="{loc:T Settings.ApiKeyTooltip}"
                                  Visibility="{Binding IsKeyVisible, Converter={StaticResource BoolToVis}}"
                                  ToolTip="{loc:T Settings.ApiKeyTooltip}" />
@@ -218,6 +220,7 @@
                         </Grid.ColumnDefinitions>
                         <ComboBox Grid.Column="0"
                                   ItemsSource="{Binding ModelOptions}"
+                                  SelectedItem="{Binding SelectedModel, Mode=TwoWay}"
                                   IsEditable="True"
                                   Text="{Binding SelectedModel, UpdateSourceTrigger=PropertyChanged}"
                                   AutomationProperties.Name="{loc:T Settings.ModelAutomation}" />

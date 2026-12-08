@@ -10,7 +10,8 @@ namespace DraftEngine.Documents.Builders;
 /// <summary>
 /// PDF document builder using QuestPDF. Renders the same structure as <see cref="DocxBuilder"/>:
 /// title page, details block, numbered clause headings, justified Georgia body text,
-/// signature block, and a centered "page X of Y" footer.
+/// signature block, and a centered "page X of Y" footer. Arabic contracts use the bundled
+/// Amiri font and a right-to-left content direction.
 /// </summary>
 public class PdfBuilder : IPdfBuilder
 {
@@ -23,6 +24,8 @@ public class PdfBuilder : IPdfBuilder
     private const float FooterFontSize = 9;
     private const float TitleTopPadding = 140;
     private const float SignatureLineHeight = 24;
+    private const string LatinFont = "Georgia";
+    private const string ArabicFont = "Amiri";
 
     public async Task<string> BuildPdfAsync(Contract contract, string fullContractText, string outputPath)
     {
@@ -43,6 +46,7 @@ public class PdfBuilder : IPdfBuilder
         var segments = ContractTextParser.ParseBody(fullContractText);
         var parties = ContractParties.ToDisplayText(contract.PartiesJson);
         var signatures = ContractParties.GetSignatureNames(contract);
+        var isArabic = DocumentDefaults.IsArabicDocument(fullContractText);
 
         if (string.IsNullOrWhiteSpace(fullContractText))
         {
@@ -56,7 +60,14 @@ public class PdfBuilder : IPdfBuilder
             await Task.Run(() =>
                 DocumentFileWriter.WriteAtomically(outputPath, tempPath =>
                 {
-                    Document.Create(container => ComposeDocument(container, contract, title, segments, parties, signatures))
+                    Document.Create(container => ComposeDocument(
+                            container,
+                            contract,
+                            title,
+                            segments,
+                            parties,
+                            signatures,
+                            isArabic))
                         .WithMetadata(new DocumentMetadata
                         {
                             Title = title,

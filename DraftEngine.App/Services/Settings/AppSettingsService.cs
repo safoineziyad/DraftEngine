@@ -101,6 +101,7 @@ public sealed class AppSettingsService : IAppSettingsService
                 : settings.DefaultGoverningLawCountry,
             DefaultGoverningLawSubdivision = settings.DefaultGoverningLawSubdivision ?? string.Empty,
             RecentCountryCodes = settings.RecentCountryCodes ?? new List<string>(),
+            CustomCountries = settings.CustomCountries ?? new List<string>(),
             DefaultTermMonths = settings.DefaultTermMonths <= 0 ? 12 : settings.DefaultTermMonths,
             AiDataConsentAccepted = settings.AiDataConsentAccepted,
             AiDataMode = settings.AiDataMode,
@@ -196,6 +197,7 @@ public sealed class AppSettingsService : IAppSettingsService
                     : stored.DefaultGoverningLawCountry,
                 DefaultGoverningLawSubdivision = stored.DefaultGoverningLawSubdivision ?? string.Empty,
                 RecentCountryCodes = stored.RecentCountryCodes ?? new List<string>(),
+                CustomCountries = stored.CustomCountries ?? new List<string>(),
                 DefaultTermMonths = stored.DefaultTermMonths <= 0 ? 12 : stored.DefaultTermMonths,
                 AiDataConsentAccepted = hasCurrentCloudConsent,
                 AiDataMode = stored.AiDataMode ??
@@ -286,6 +288,7 @@ public sealed class AppSettingsService : IAppSettingsService
         public string DefaultGoverningLawCountry { get; set; } = DraftEngine.Core.Data.CountryCatalog.DefaultCode();
         public string DefaultGoverningLawSubdivision { get; set; } = string.Empty;
         public List<string>? RecentCountryCodes { get; set; } = new();
+        public List<string>? CustomCountries { get; set; } = new();
         public int DefaultTermMonths { get; set; } = 12;
         public bool AiDataConsentAccepted { get; set; }
         public AiDataMode? AiDataMode { get; set; }

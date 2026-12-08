@@ -116,6 +116,39 @@ public sealed class LocalizedFormatConverter : IValueConverter
 }
 
 /// <summary>
+/// Uppercases a localized string. WPF has no <c>TextTransform</c> equivalent, so the
+/// section-header style pairs with <c>{loc:T Key, Uppercase=True}</c> instead.
+/// </summary>
+public sealed class UpperCaseConverter : IValueConverter
+{
+    /// <summary>Shared stateless instance.</summary>
+    public static readonly UpperCaseConverter Instance = new();
+
+    /// <inheritdoc />
+    public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
+    {
+        var text = value as string ?? string.Empty;
+        if (parameter is string[] args && args.Length > 0)
+        {
+            try
+            {
+                text = string.Format(CultureInfo.CurrentCulture, text, args);
+            }
+            catch (FormatException)
+            {
+                // Keep the raw template when the arguments do not match it.
+            }
+        }
+
+        return text.ToUpper(CultureInfo.CurrentCulture);
+    }
+
+    /// <inheritdoc />
+    public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        Binding.DoNothing;
+}
+
+/// <summary>
 /// Markup extension <c>{loc:T Key}</c>. It returns a binding to
 /// <see cref="LocalizationSource"/> so the text refreshes live when the language
 /// changes. Optional format arguments: <c>{loc:T Key, Args='1,2'}</c>.
@@ -128,6 +161,9 @@ public class TExtension : MarkupExtension
 
     /// <summary>Optional format arguments for templates containing <c>{0}</c>, <c>{1}</c>, …</summary>
     public string[]? Args { get; set; }
+
+    /// <summary>Renders the text in uppercase (used by section headers).</summary>
+    public bool Uppercase { get; set; }
 
     /// <summary>Creates an empty extension (XAML sets <see cref="Key"/>).</summary>
     public TExtension()
@@ -151,7 +187,15 @@ public class TExtension : MarkupExtension
             Mode = BindingMode.OneWay
         };
 
-        if (Args is { Length: > 0 })
+        if (Uppercase)
+        {
+            binding.Converter = UpperCaseConverter.Instance;
+            if (Args is { Length: > 0 })
+            {
+                binding.ConverterParameter = Args;
+            }
+        }
+        else if (Args is { Length: > 0 })
         {
             binding.Converter = LocalizedFormatConverter.Instance;
             binding.ConverterParameter = Args;

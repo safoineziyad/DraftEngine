@@ -128,7 +128,7 @@
                             Margin="8,0,0,0" Padding="10,6"
                             AutomationProperties.Name="{loc:T Update.SkipAutomation}" />
                 </Grid>
-                <Border Margin="0,10,0,0" Padding="12,8" CornerRadius="6"
+                <Border Margin="0,10,0,0" Padding="12,8" CornerRadius="2"
                         Background="{DynamicResource PanelBrush}"
                         Visibility="{Binding UpdateFlow.ShowNotesPanel, Converter={StaticResource BoolToVis}}">
                     <TextBlock Text="{Binding UpdateFlow.ReleaseNotes}"
@@ -214,7 +214,7 @@
 
             <!-- Right content area -->
             <ContentControl Grid.Column="1"
-                            Margin="24"
+                            Margin="0"
                             Content="{Binding CurrentViewModel}" />
         </Grid>
     </DockPanel>

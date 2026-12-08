@@ -58,7 +58,7 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
 
     /// <summary>Warning text shown when the active UI culture is Arabic.</summary>
     public string ArabicEnglishOnlyNoticeText =>
-        "Notice: Contract templates are currently only available in English. The generated document will be in English.";
+        _localization.GetString("Wizard.ArabicEnglishNotice");
 
     private bool _clausesLoaded;
 
@@ -384,6 +384,7 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         {
             step.IsCurrent = step.Index == CurrentStep;
             step.IsCompleted = step.Index < CurrentStep;
+            step.IsBeforeCurrent = step.Index < CurrentStep;
         }
     }
 
@@ -431,6 +432,8 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         OnPropertyChanged(nameof(NextAutomationName));
         OnPropertyChanged(nameof(AiPolishAutomationName));
         OnPropertyChanged(nameof(ShowArabicEnglishOnlyNotice));
+        OnPropertyChanged(nameof(ArabicEnglishOnlyNoticeText));
+        OnPropertyChanged(nameof(NotLegalAdviceText));
 
         foreach (var step in Steps)
         {

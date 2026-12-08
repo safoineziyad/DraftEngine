@@ -1,7 +1,10 @@
 using System.IO;
 using System.Net.Http;
 using System.Text;
+using DraftEngine.App.Services.Localization;
 using DraftEngine.App.Services.Settings;
+using DraftEngine.App.ViewModels;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Models;
 
 namespace DraftEngine.App.Tests;
@@ -114,6 +117,108 @@ public sealed class AiProfileSettingsTests : IDisposable
         Assert.Single(service.Current.AiProfiles);
         Assert.Equal("m1", service.Current.ActiveAiProfile!.Model);
         Assert.Equal("Dark", service.Current.Theme);
+    }
+
+    [Theory]
+    [InlineData("MA", false, AiDataMode.Disabled)]
+    [InlineData("US", true, AiDataMode.Disabled)]
+    [InlineData("FR", false, AiDataMode.CloudWithConsent)]
+    public void DefaultMode_UsesMoroccoRegionOrExplicitPreference(
+        string regionCode,
+        bool useMoroccoDefaults,
+        AiDataMode expected)
+    {
+        Assert.Equal(expected, AiDataModeDefaults.GetDefault(regionCode, useMoroccoDefaults));
+    }
+
+    [Fact]
+    public async Task AiDataModeAndConsentMetadata_RoundTrip()
+    {
+        var consentAt = new DateTimeOffset(2026, 11, 15, 19, 0, 0, TimeSpan.Zero);
+        var service = CreateService();
+
+        await service.SaveAsync(new AppSettings
+        {
+            AiDataMode = AiDataMode.LocalOnly,
+            UseMoroccoDataProtectionDefaults = true,
+            AiDataConsentAccepted = true,
+            AiDataConsentAcceptedAtUtc = consentAt,
+            AiDataConsentMode = AiDataMode.CloudWithConsent,
+        });
+
+        var reloaded = CreateService();
+        Assert.Equal(AiDataMode.LocalOnly, reloaded.Current.AiDataMode);
+        Assert.True(reloaded.Current.UseMoroccoDataProtectionDefaults);
+        Assert.True(reloaded.Current.HasCloudAiConsent);
+        Assert.Equal(consentAt, reloaded.Current.AiDataConsentAcceptedAtUtc);
+        Assert.Equal(AiDataMode.CloudWithConsent, reloaded.Current.AiDataConsentMode);
+    }
+
+    [Fact]
+    public void LegacyConsentWithoutTimestamp_IsNotTreatedAsCurrentCloudConsent()
+    {
+        File.WriteAllText(_path, """{"AiDataConsentAccepted":true}""", Encoding.UTF8);
+
+        var service = CreateService();
+
+        Assert.False(service.Current.AiDataConsentAccepted);
+        Assert.False(service.Current.HasCloudAiConsent);
+    }
+
+    [Fact]
+    public async Task SavingCustomProviderProfile_PreservesNameAndBaseUrl()
+    {
+        var service = CreateService();
+        var customProfile = new AiProfile
+        {
+            Id = "custom-gw",
+            Name = "Corporate Gateway",
+            Preset = AiProviderPreset.Custom,
+            BaseUrl = "https://gateway.internal.example/v1/",
+            Model = "gpt-4o",
+            ApiKey = "sk-custom-123456",
+        };
+
+        await service.SaveAsync(new AppSettings
+        {
+            AiProfiles = { customProfile },
+            ActiveAiProfileId = "custom-gw",
+        });
+
+        var reloaded = CreateService();
+        var saved = Assert.Single(reloaded.Current.AiProfiles);
+        Assert.Equal("Corporate Gateway", saved.Name);
+        Assert.Equal("https://gateway.internal.example/v1/", saved.BaseUrl);
+        Assert.Equal(AiProviderPreset.Custom, saved.Preset);
+        Assert.Equal("sk-custom-123456", saved.ApiKey);
+    }
+
+    [Fact]
+    public async Task SettingsViewModel_PopulatesDefaultPresets_AndUpdatesModelsAndApiKeyState()
+    {
+        var service = CreateService();
+        var localization = new LocalizationService();
+        var vm = new SettingsViewModel(service, localization: localization);
+
+        Assert.Contains(vm.PresetOptions, p => p.Preset == AiProviderPreset.OpenAiCompatible);
+        Assert.Contains(vm.PresetOptions, p => p.Preset == AiProviderPreset.Anthropic);
+        Assert.Contains(vm.PresetOptions, p => p.Preset == AiProviderPreset.Ollama);
+
+        vm.SelectedPresetOption = vm.PresetOptions.First(p => p.Preset == AiProviderPreset.Anthropic);
+        Assert.Equal("https://api.anthropic.com/v1/", vm.OpenAiBaseUrl);
+        Assert.True(vm.IsApiKeyEnabled);
+        Assert.Contains("claude-3-5-sonnet-20241022", vm.ModelOptions);
+        Assert.Contains("claude-3-haiku-20240307", vm.ModelOptions);
+
+        vm.SelectedPresetOption = vm.PresetOptions.First(p => p.Preset == AiProviderPreset.Ollama);
+        Assert.Equal("http://localhost:11434/v1/", vm.OpenAiBaseUrl);
+        Assert.False(vm.IsApiKeyEnabled);
+
+        vm.SelectedPresetOption = vm.PresetOptions.First(p => p.Preset == AiProviderPreset.OpenAiCompatible);
+        vm.OpenAiApiKey = string.Empty;
+        await vm.FetchModelsCommand.ExecuteAsync(null);
+        Assert.Contains("gpt-4o", vm.ModelOptions);
+        Assert.Contains("gpt-4o-mini", vm.ModelOptions);
     }
 
     private AppSettingsService CreateService() => new(new EncodingProtector(), new NullHttpClientFactory(), _path);

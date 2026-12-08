@@ -22,9 +22,9 @@ public sealed class BackupPayload
     public List<BackupClause> Clauses { get; set; } = [];
     public List<BackupChatMessage> ChatMessages { get; set; } = [];
     public List<BackupContractVersion> ContractVersions { get; set; } = [];
+    public List<BackupContractAnalysis> ContractAnalyses { get; set; } = [];
     public List<BackupGeneratedDocument> GeneratedDocuments { get; set; } = [];
     public List<BackupWizardDraft> WizardDrafts { get; set; } = [];
-    public List<BackupContractAnalysis> ContractAnalyses { get; set; } = [];
 
     /// <summary>Count of drafts that could not be decrypted and were left out (content-free).</summary>
     [JsonIgnore]
@@ -168,6 +168,10 @@ public sealed class BackupSettings
     public string DefaultGoverningLawSubdivision { get; set; } = "California";
     public int DefaultTermMonths { get; set; } = 12;
     public bool AiDataConsentAccepted { get; set; }
+    public DraftEngine.Core.Enums.AiDataMode? AiDataMode { get; set; }
+    public bool? UseMoroccoDataProtectionDefaults { get; set; }
+    public DateTimeOffset? AiDataConsentAcceptedAtUtc { get; set; }
+    public DraftEngine.Core.Enums.AiDataMode? AiDataConsentMode { get; set; }
 
     /// <summary>Provider profiles without API keys; keys are never exported by this backup.</summary>
     public List<BackupAiProfile>? AiProfiles { get; set; }

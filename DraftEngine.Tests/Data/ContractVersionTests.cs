@@ -119,7 +119,7 @@ public class ContractVersionTests : IDisposable
     }
 
     [Fact]
-    public async Task DuplicateContractAsync_CopiesAnswersAndClauseSelectionAsAnUnassembledDraft()
+    public async Task DuplicateContractAsync_CopiesAnswersClauseSelectionAndAssembledText()
     {
         var source = await CreateContractAsync();
         source.AssembledText = "SOURCE DOCUMENT";
@@ -158,7 +158,7 @@ public class ContractVersionTests : IDisposable
 
         Assert.Equal("Copy of Test NDA", storedCopy.Title);
         Assert.Equal(ContractStatus.Draft, storedCopy.Status);
-        Assert.Empty(storedCopy.AssembledText);
+        Assert.Equal("SOURCE DOCUMENT", storedCopy.AssembledText);
         Assert.Empty(storedCopy.FinalFilePath);
         Assert.Contains(storedCopy.ContractFields, field =>
             field.Key == "Purpose" && field.Value == "Evaluate a partnership");

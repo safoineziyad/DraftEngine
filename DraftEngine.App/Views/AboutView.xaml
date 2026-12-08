@@ -29,10 +29,10 @@
                     <TextBlock Text="{loc:T About.Tagline}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
                     <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
-                        <Button Content="{loc:T About.OpenLogs}" Padding="12,0" Height="30"
+                        <Button Content="{loc:T About.OpenLogs}" Padding="12,0" Height="32"
                                 AutomationProperties.Name="{loc:T About.OpenLogs}"
                                 Command="{Binding OpenLogFolderCommand}" />
-                        <Button Content="{loc:T About.OpenData}" Padding="12,0" Height="30" Margin="8,0,0,0"
+                        <Button Content="{loc:T About.OpenData}" Padding="12,0" Height="32" Margin="8,0,0,0"
                                 AutomationProperties.Name="{loc:T About.OpenData}"
                                 Command="{Binding OpenDataFolderCommand}" />
                     </StackPanel>
@@ -74,7 +74,7 @@
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,4" />
                     <TextBlock Text="{Binding Updates.CurrentVersion, StringFormat={}{0}}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,10" />
-                    <Button Content="{loc:T About.CheckUpdates}" Padding="12,0" Height="30"
+                    <Button Content="{loc:T About.CheckUpdates}" Padding="12,0" Height="32"
                             HorizontalAlignment="Left"
                             AutomationProperties.Name="{loc:T About.CheckUpdates}"
                             Command="{Binding Updates.CheckNowCommand}" />
@@ -91,7 +91,7 @@
                     <TextBox Text="{Binding LicenseKey, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.Name="{loc:T About.LicenseKeyLabel}"
                              ToolTip="{loc:T About.LicenseKeyTooltip}" />
-                    <Button Content="{loc:T About.ActivateLicense}" Padding="12,0" Height="30" Margin="0,8,0,0"
+                    <Button Content="{loc:T About.ActivateLicense}" Padding="12,0" Height="32" Margin="0,8,0,0"
                             HorizontalAlignment="Left"
                             AutomationProperties.Name="{loc:T About.ActivateLicense}"
                             Command="{Binding ActivateLicenseCommand}" />

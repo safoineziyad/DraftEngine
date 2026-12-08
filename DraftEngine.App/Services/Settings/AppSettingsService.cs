@@ -1,9 +1,11 @@
 using System;
+using System.Globalization;
 using System.IO;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using DraftEngine.AI.Services;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
 using DraftEngine.Core.Models;
 using Serilog;
@@ -35,7 +37,6 @@ public sealed class AppSettingsService : IAppSettingsService
     public event Action? SettingsChanged;
 
     /// <summary>Creates the service and loads existing settings from %APPDATA%\DraftEngine\settings.json (defaults on any failure).</summary>
-    /// <param name="settingsPath">Optional override for the settings file (tests use a temp folder).</param>
     public AppSettingsService(ISecretProtector protector, IHttpClientFactory httpClientFactory, string? settingsPath = null)
     {
         _protector = protector ?? throw new ArgumentNullException(nameof(protector));
@@ -100,8 +101,13 @@ public sealed class AppSettingsService : IAppSettingsService
                 : settings.DefaultGoverningLawCountry,
             DefaultGoverningLawSubdivision = settings.DefaultGoverningLawSubdivision ?? string.Empty,
             RecentCountryCodes = settings.RecentCountryCodes ?? new List<string>(),
+            CustomCountries = settings.CustomCountries ?? new List<string>(),
             DefaultTermMonths = settings.DefaultTermMonths <= 0 ? 12 : settings.DefaultTermMonths,
             AiDataConsentAccepted = settings.AiDataConsentAccepted,
+            AiDataMode = settings.AiDataMode,
+            UseMoroccoDataProtectionDefaults = settings.UseMoroccoDataProtectionDefaults,
+            AiDataConsentAcceptedAtUtc = settings.AiDataConsentAcceptedAtUtc,
+            AiDataConsentMode = settings.AiDataConsentMode,
             OnboardingCompleted = settings.OnboardingCompleted,
             OpenAiBaseUrl = string.IsNullOrWhiteSpace(settings.OpenAiBaseUrl) ? null : settings.OpenAiBaseUrl,
             UseCustomOpenAiEndpoint = settings.UseCustomOpenAiEndpoint,
@@ -170,6 +176,11 @@ public sealed class AppSettingsService : IAppSettingsService
             if (stored is null)
                 return new AppSettings();
 
+            var hasCurrentCloudConsent =
+                stored.AiDataConsentAccepted &&
+                stored.AiDataConsentAcceptedAtUtc.HasValue &&
+                stored.AiDataConsentMode == AiDataMode.CloudWithConsent;
+
             return new AppSettings
             {
                 OpenAiApiKey = string.IsNullOrWhiteSpace(stored.OpenAiApiKeyProtected)
@@ -186,8 +197,16 @@ public sealed class AppSettingsService : IAppSettingsService
                     : stored.DefaultGoverningLawCountry,
                 DefaultGoverningLawSubdivision = stored.DefaultGoverningLawSubdivision ?? string.Empty,
                 RecentCountryCodes = stored.RecentCountryCodes ?? new List<string>(),
+                CustomCountries = stored.CustomCountries ?? new List<string>(),
                 DefaultTermMonths = stored.DefaultTermMonths <= 0 ? 12 : stored.DefaultTermMonths,
-                AiDataConsentAccepted = stored.AiDataConsentAccepted,
+                AiDataConsentAccepted = hasCurrentCloudConsent,
+                AiDataMode = stored.AiDataMode ??
+                    AiDataModeDefaults.GetDefault(
+                        RegionInfo.CurrentRegion.TwoLetterISORegionName,
+                        stored.UseMoroccoDataProtectionDefaults),
+                UseMoroccoDataProtectionDefaults = stored.UseMoroccoDataProtectionDefaults,
+                AiDataConsentAcceptedAtUtc = hasCurrentCloudConsent ? stored.AiDataConsentAcceptedAtUtc : null,
+                AiDataConsentMode = hasCurrentCloudConsent ? stored.AiDataConsentMode : null,
                 OnboardingCompleted = stored.OnboardingCompleted,
                 OpenAiBaseUrl = string.IsNullOrWhiteSpace(stored.OpenAiBaseUrl) ? null : stored.OpenAiBaseUrl,
                 UseCustomOpenAiEndpoint = stored.UseCustomOpenAiEndpoint,
@@ -198,6 +217,7 @@ public sealed class AppSettingsService : IAppSettingsService
                 LastUpdateCheckUtc = stored.LastUpdateCheckUtc,
                 Language = string.IsNullOrWhiteSpace(stored.Language) ? "system" : stored.Language,
                 Theme = string.IsNullOrWhiteSpace(stored.Theme) ? "System" : stored.Theme,
+                Profile = stored.Profile,
                 AiProfiles = LoadProfiles(stored),
                 ActiveAiProfileId = stored.ActiveAiProfileId ?? string.Empty,
                 Profile = stored.Profile,
@@ -269,8 +289,13 @@ public sealed class AppSettingsService : IAppSettingsService
         public string DefaultGoverningLawCountry { get; set; } = DraftEngine.Core.Data.CountryCatalog.DefaultCode();
         public string DefaultGoverningLawSubdivision { get; set; } = string.Empty;
         public List<string>? RecentCountryCodes { get; set; } = new();
+        public List<string>? CustomCountries { get; set; } = new();
         public int DefaultTermMonths { get; set; } = 12;
         public bool AiDataConsentAccepted { get; set; }
+        public AiDataMode? AiDataMode { get; set; }
+        public bool UseMoroccoDataProtectionDefaults { get; set; }
+        public DateTimeOffset? AiDataConsentAcceptedAtUtc { get; set; }
+        public AiDataMode? AiDataConsentMode { get; set; }
         public bool OnboardingCompleted { get; set; }
         public string? OpenAiBaseUrl { get; set; }
         public bool UseCustomOpenAiEndpoint { get; set; }

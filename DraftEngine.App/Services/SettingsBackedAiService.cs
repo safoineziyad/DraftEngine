@@ -1,6 +1,7 @@
 using DraftEngine.AI.Exceptions;
 using DraftEngine.App.Configuration;
 using DraftEngine.App.Services.Settings;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
 using DraftEngine.Core.Models;
 
@@ -35,7 +36,8 @@ public sealed class SettingsBackedAiService : IContractAiService
         var key = !string.IsNullOrWhiteSpace(current.OpenAiApiKey)
             ? current.OpenAiApiKey.Trim()
             : _options.OpenAi.ApiKey?.Trim() ?? string.Empty;
-        if (key.Length == 0)
+        var keylessLocal = key.Length == 0 && current.ActiveAiProfile is { AllowsMissingKey: true };
+        if (key.Length == 0 && !keylessLocal)
         {
             return null;
         }
@@ -59,9 +61,13 @@ public sealed class SettingsBackedAiService : IContractAiService
 
     private IContractAiService Require()
     {
-        // Consent is enforced here as the last line of defence: even a caller that forgot its own
-        // check cannot put contract text on the wire before the user has agreed.
-        if (!_settings.Current.AiDataConsentAccepted)
+        var current = _settings.Current;
+        if (current.AiDataMode == AiDataMode.Disabled)
+        {
+            throw new AiEndpointPolicyException(AiEndpointPolicyFailure.Disabled);
+        }
+
+        if (current.AiDataMode == AiDataMode.CloudWithConsent && !current.HasCloudAiConsent)
         {
             throw new OpenAiConsentRequiredException();
         }

@@ -155,42 +155,36 @@ public sealed class SensitiveDataInterceptor : SaveChangesInterceptor, IMaterial
 
         foreach (var propertyName in propertyNames)
         {
+            var propertyInfo = GetCachedProperty(entityType, propertyName);
+            if (propertyInfo?.GetValue(entity) is not string value ||
+                !value.StartsWith(MarkerPrefix, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
             try
             {
-                var propertyInfo = GetCachedProperty(entityType, propertyName);
-                if (propertyInfo?.GetValue(entity) is string value &&
-                    value.StartsWith(MarkerPrefix, StringComparison.Ordinal))
-                {
-                    try
-                    {
-                        var decrypted = Unprotect(value);
-                        propertyInfo.SetValue(entity, decrypted);
-                    }
-                    catch (Exception ex)
-                    {
-                        // Keep the original ciphertext on the entity. Clearing the value (the old
-                        // behaviour) let a later save mark the property modified and overwrite the
-                        // only copy of data that is still recoverable under the right Windows
-                        // account. EncryptChangedValues skips marker-prefixed values, so it is
-                        // written back unchanged.
-                        _logger?.LogWarning(ex,
-                            "Sensitive column '{PropertyName}' on entity '{EntityType}' could not be decrypted; preserving the stored ciphertext.",
-                            propertyName,
-                            entityType.Name);
-
-                        var unavailable = new ProtectedDataUnavailableException(entityType.Name, propertyName, ex);
-                        lock (_unavailableLock)
-                        {
-                            _unavailable.Add(unavailable);
-                        }
-
-                        ProtectedDataUnavailable?.Invoke(this, unavailable);
-                    }
-                }
+                propertyInfo.SetValue(entity, Unprotect(value));
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                // Continue to other properties
+                // Keep the original ciphertext on the entity. Clearing the value (the old
+                // behaviour) let a later save mark the property modified and overwrite the
+                // only copy of data that is still recoverable under the right Windows
+                // account. EncryptChangedValues skips marker-prefixed values, so it is
+                // written back unchanged.
+                _logger?.LogWarning(ex,
+                    "Sensitive column '{PropertyName}' on entity '{EntityType}' could not be decrypted; preserving the stored ciphertext.",
+                    propertyName,
+                    entityType.Name);
+
+                var unavailable = new ProtectedDataUnavailableException(entityType.Name, propertyName, ex);
+                lock (_unavailableLock)
+                {
+                    _unavailable.Add(unavailable);
+                }
+
+                ProtectedDataUnavailable?.Invoke(this, unavailable);
             }
         }
 

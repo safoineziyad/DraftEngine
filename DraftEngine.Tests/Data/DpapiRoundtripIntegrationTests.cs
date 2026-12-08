@@ -231,7 +231,9 @@ public class DpapiRoundtripIntegrationTests
                 Assert.Equal(corruptValue, reader.GetString(1));
             }
 
-            // A failed decryption may never break materialization: the load must not throw.
+            // A failed decryption must not be silently replaced with an empty string (the next
+            // save would persist that as real data loss). The value stays as ciphertext and the
+            // interceptor reports it through the typed flag.
             Contract loaded;
             using (var context = new DraftEngineDbContext(options))
             {

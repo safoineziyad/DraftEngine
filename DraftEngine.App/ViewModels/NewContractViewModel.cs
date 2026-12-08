@@ -52,6 +52,14 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     /// <summary>Localized Business notice.</summary>
     public string NotLegalAdviceText => _localization.GetString("Profile.Notice.NotLegalAdvice");
 
+    /// <summary>Warns Arabic UI users that generated contract templates are currently English-only.</summary>
+    public bool ShowArabicEnglishOnlyNotice =>
+        string.Equals(_localization.Culture.TwoLetterISOLanguageName, "ar", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Warning text shown when the active UI culture is Arabic.</summary>
+    public string ArabicEnglishOnlyNoticeText =>
+        _localization.GetString("Wizard.ArabicEnglishNotice");
+
     private bool _clausesLoaded;
 
     /// <summary>The page title shown in the view header.</summary>
@@ -130,6 +138,10 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     public string BackAutomationName => _localization.GetString("Wizard.BackAutomation");
     public string NextAutomationName => _localization.GetString("Wizard.NextAutomation");
     public string AiPolishAutomationName => _localization.GetString("Wizard.AiPolishAutomation");
+
+    /// <summary>Navigates to Settings to manage default country and jurisdiction preferences.</summary>
+    [RelayCommand]
+    private void GoToSettings() => _navigation.Navigate("settings");
 
     /// <summary>Creates the wizard view model and prepares a fresh wizard state.</summary>
     public NewContractViewModel(
@@ -372,6 +384,7 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         {
             step.IsCurrent = step.Index == CurrentStep;
             step.IsCompleted = step.Index < CurrentStep;
+            step.IsBeforeCurrent = step.Index < CurrentStep;
         }
     }
 
@@ -418,6 +431,9 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         OnPropertyChanged(nameof(BackAutomationName));
         OnPropertyChanged(nameof(NextAutomationName));
         OnPropertyChanged(nameof(AiPolishAutomationName));
+        OnPropertyChanged(nameof(ShowArabicEnglishOnlyNotice));
+        OnPropertyChanged(nameof(ArabicEnglishOnlyNoticeText));
+        OnPropertyChanged(nameof(NotLegalAdviceText));
 
         foreach (var step in Steps)
         {

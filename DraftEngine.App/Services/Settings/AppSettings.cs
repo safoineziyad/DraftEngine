@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DraftEngine.Core.Enums;
 using DraftEngine.Core.Models;
+using AiMode = DraftEngine.Core.Enums.AiDataMode;
 
 namespace DraftEngine.App.Services.Settings;
 
@@ -33,14 +35,43 @@ public class AppSettings
     /// <summary>Recently used country codes, most recent first (max 5), for picker ordering.</summary>
     public List<string> RecentCountryCodes { get; set; } = new();
 
+    /// <summary>User-defined countries added from Settings → Manage countries.</summary>
+    public List<string> CustomCountries { get; set; } = new();
+
     /// <summary>The default contract term length in months.</summary>
     public int DefaultTermMonths { get; set; } = 12;
 
     /// <summary>
     /// True once the user has acknowledged that AI edits send the contract text to OpenAI
-    /// (audit Finding #10). Persisted so the acknowledgement is only ever asked once.
+    /// through the current CloudWithConsent mode. A valid acceptance also has a timestamp and
+    /// the accepted mode recorded below.
     /// </summary>
     public bool AiDataConsentAccepted { get; set; }
+
+    /// <summary>The selected AI data-handling mode.</summary>
+    public AiMode AiDataMode { get; set; } = AiDataModeDefaults.ForCurrentWindowsRegion();
+
+    /// <summary>When enabled, new settings default to Disabled until the user chooses another mode.</summary>
+    public bool UseMoroccoDataProtectionDefaults { get; set; }
+
+    /// <summary>UTC time when the user accepted cloud AI data handling; contains no prompt or content.</summary>
+    public DateTimeOffset? AiDataConsentAcceptedAtUtc { get; set; }
+
+    /// <summary>The AI data mode shown when cloud consent was accepted.</summary>
+    public AiMode? AiDataConsentMode { get; set; }
+
+    public bool HasCloudAiConsent =>
+        AiDataConsentAccepted &&
+        AiDataConsentAcceptedAtUtc.HasValue &&
+        AiDataConsentMode == AiMode.CloudWithConsent;
+
+    public bool CanUseAi => AiDataMode switch
+    {
+        AiMode.Disabled => false,
+        AiMode.LocalOnly => true,
+        AiMode.CloudWithConsent => HasCloudAiConsent,
+        _ => false,
+    };
 
     /// <summary>
     /// True once the first-run onboarding dialog has been completed or skipped.

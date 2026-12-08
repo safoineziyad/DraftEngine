@@ -1035,16 +1035,12 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
                 ? await _pdfBuilder.BuildPdfAsync(Contract!, DocumentText, targetPath)
                 : await _docxBuilder.BuildDocxAsync(Contract!, DocumentText, targetPath);
 
-            await _exportService.RecordExportAsync(Contract!.Id, finalPath, fileType);
-            await ReloadExportHistoryAsync(Contract!.Id);
-
-            var refreshed = await _contractService.GetByIdAsync(Contract.Id);
-            if (refreshed is not null)
-            {
-                Contract = refreshed;
-            }
-
-            SetInfo("ContractDetail.ExportedTo", finalPath);
+            // The file is the deliverable: once it is on disk the export succeeded. Recording it
+            // is bookkeeping, so a database failure must not be reported as a failed export.
+            var recorded = await TryRecordExportAsync(Contract!.Id, finalPath, fileType);
+            SetInfo(
+                recorded ? "ContractDetail.ExportedTo" : "ContractDetail.ExportedToHistoryFailed",
+                finalPath);
 
             // Offer to open the exported file right away (audit Finding #20); declining or
             // a failing shell open must never turn a successful export into an error.
@@ -1068,6 +1064,36 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         finally
         {
             IsBusy = false;
+        }
+    }
+
+    /// <summary>
+    /// Records a written export and refreshes the page; returns false instead of throwing when
+    /// the database cannot be reached, because the file itself was already written.
+    /// </summary>
+    private async Task<bool> TryRecordExportAsync(int contractId, string finalPath, FileType fileType)
+    {
+        try
+        {
+            await _exportService.RecordExportAsync(contractId, finalPath, fileType);
+            await ReloadExportHistoryAsync(contractId);
+
+            var refreshed = await _contractService.GetByIdAsync(contractId);
+            if (refreshed is not null)
+            {
+                Contract = refreshed;
+            }
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(
+                ex,
+                "Exported {FileType} to {Path} but could not record it in the export history.",
+                fileType,
+                finalPath);
+            return false;
         }
     }
 
@@ -1288,7 +1314,13 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     /// </summary>
     private async Task<bool> EnsureAiDataConsentAsync()
     {
-        if (_settingsService.Current.AiDataConsentAccepted)
+        var settings = _settingsService.Current;
+        if (settings.AiDataMode == AiDataMode.Disabled)
+        {
+            return false;
+        }
+
+        if (settings.AiDataMode == AiDataMode.LocalOnly || settings.HasCloudAiConsent)
         {
             return true;
         }
@@ -1303,8 +1335,10 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
             return false;
         }
 
-        _settingsService.Current.AiDataConsentAccepted = true;
-        await _settingsService.SaveAsync(_settingsService.Current);
+        settings.AiDataConsentAccepted = true;
+        settings.AiDataConsentAcceptedAtUtc = DateTimeOffset.UtcNow;
+        settings.AiDataConsentMode = settings.AiDataMode;
+        await _settingsService.SaveAsync(settings);
         return true;
     }
 

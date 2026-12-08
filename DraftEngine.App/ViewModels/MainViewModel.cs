@@ -6,6 +6,8 @@ using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Configuration;
 using DraftEngine.App.Services;
 using DraftEngine.App.Services.Localization;
+using DraftEngine.App.Services.Profiles;
+using DraftEngine.App.Services.Updates;
 using DraftEngine.Data;
 using DraftEngine.App.Services.Profiles;
 using DraftEngine.App.Services.Updates;
@@ -22,10 +24,11 @@ public partial class MainViewModel : ObservableObject
     private readonly AppOptions? _appOptions;
     private readonly UpdateFlowViewModel? _updateFlow;
     private readonly ILocalizationService? _localization;
-    private readonly NavigationItemViewModel? _aboutItem;
+    private readonly IProfileService? _profileService;
     private readonly SensitiveDataInterceptor? _sensitiveData;
     private string? _protectedDataWarning;
     private readonly IProfileService? _profileService;
+    private readonly NavigationItemViewModel? _aboutItem;
     private readonly NavigationItemViewModel[] _workspaceMaster;
     private readonly NavigationItemViewModel[] _toolsMaster;
     private readonly NavigationItemViewModel[] _bottomMaster;
@@ -126,6 +129,7 @@ public partial class MainViewModel : ObservableObject
         // Legacy parameter kept for profile-mode callers: IUpdateService no longer exists after
         // the signed-update refactor, so the update flow is supplied through updateFlow instead.
         object? updateService = null)
+        IProfileService? profileService = null)
     {
         _navigation = navigation;
         _sensitiveData = sensitiveData;

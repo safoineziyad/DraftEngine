@@ -213,7 +213,9 @@ public sealed class PortableBackupService : IPortableBackupService
         var contractFields = await context.Set<ContractField>().AsNoTracking().ToListAsync(cancellationToken);
         var chatMessages = await context.Set<ChatMessage>().AsNoTracking().ToListAsync(cancellationToken);
         var contractVersions = await context.Set<ContractVersion>().AsNoTracking().ToListAsync(cancellationToken);
-        var analyses = await context.Set<ContractAnalysis>().AsNoTracking().ToListAsync(cancellationToken);
+        // FileName and ResultJson are encrypted columns, so load entities (not projections)
+        // and let the materialization interceptor hand back plaintext for the DTO.
+        var contractAnalyses = await context.Set<ContractAnalysis>().AsNoTracking().ToListAsync(cancellationToken);
         var wizardDrafts = await context.Set<WizardDraft>().AsNoTracking().ToListAsync(cancellationToken);
 
         var payload = new BackupPayload
@@ -293,16 +295,7 @@ public sealed class PortableBackupService : IPortableBackupService
                 Reason = version.Reason,
                 CreatedAt = version.CreatedAt
             }).ToList(),
-            GeneratedDocuments = await context.Set<GeneratedDocument>().AsNoTracking().Select(document => new BackupGeneratedDocument
-            {
-                Id = document.Id,
-                ContractId = document.ContractId,
-                FilePath = document.FilePath,
-                FileType = (int)document.FileType,
-                GeneratedAt = document.GeneratedAt,
-                Version = document.Version
-            }).ToListAsync(cancellationToken),
-            ContractAnalyses = analyses.Select(analysis => new BackupContractAnalysis
+            ContractAnalyses = contractAnalyses.Select(analysis => new BackupContractAnalysis
             {
                 Id = analysis.Id,
                 ContractId = analysis.ContractId,
@@ -314,6 +307,15 @@ public sealed class PortableBackupService : IPortableBackupService
                 IsArchived = analysis.IsArchived,
                 ArchivedAt = analysis.ArchivedAt
             }).ToList(),
+            GeneratedDocuments = await context.Set<GeneratedDocument>().AsNoTracking().Select(document => new BackupGeneratedDocument
+            {
+                Id = document.Id,
+                ContractId = document.ContractId,
+                FilePath = document.FilePath,
+                FileType = (int)document.FileType,
+                GeneratedAt = document.GeneratedAt,
+                Version = document.Version
+            }).ToListAsync(cancellationToken),
             WizardDrafts = CollectWizardDrafts(wizardDrafts, out var skippedDrafts)
         };
         payload.SkippedWizardDrafts = skippedDrafts;
@@ -329,7 +331,11 @@ public sealed class PortableBackupService : IPortableBackupService
                 DefaultGoverningLawCountry = current.DefaultGoverningLawCountry,
                 DefaultGoverningLawSubdivision = current.DefaultGoverningLawSubdivision,
                 DefaultTermMonths = current.DefaultTermMonths,
-                AiDataConsentAccepted = current.AiDataConsentAccepted,
+                AiDataConsentAccepted = current.HasCloudAiConsent,
+                AiDataMode = current.AiDataMode,
+                UseMoroccoDataProtectionDefaults = current.UseMoroccoDataProtectionDefaults,
+                AiDataConsentAcceptedAtUtc = current.AiDataConsentAcceptedAtUtc,
+                AiDataConsentMode = current.AiDataConsentMode,
                 AiProfiles = current.AiProfiles.Select(profile => new BackupAiProfile
                 {
                     Id = profile.Id,
@@ -448,6 +454,19 @@ public sealed class PortableBackupService : IPortableBackupService
             CreatedAt = message.CreatedAt
         }));
 
+        context.AddRange(payload.ContractAnalyses.Select(analysis => new ContractAnalysis
+        {
+            Id = analysis.Id,
+            ContractId = analysis.ContractId,
+            FileName = analysis.FileName,
+            ContractType = analysis.ContractType,
+            ResultJson = analysis.ResultJson,
+            CreatedAt = analysis.CreatedAt,
+            UpdatedAt = analysis.UpdatedAt,
+            IsArchived = analysis.IsArchived,
+            ArchivedAt = analysis.ArchivedAt
+        }));
+
         context.AddRange(payload.ContractVersions.Select(version => new ContractVersion
         {
             Id = version.Id,
@@ -468,19 +487,6 @@ public sealed class PortableBackupService : IPortableBackupService
                 : FileType.Docx,
             GeneratedAt = document.GeneratedAt,
             Version = document.Version
-        }));
-
-        context.AddRange(payload.ContractAnalyses.Select(analysis => new ContractAnalysis
-        {
-            Id = analysis.Id,
-            ContractId = analysis.ContractId,
-            FileName = analysis.FileName,
-            ContractType = analysis.ContractType,
-            ResultJson = analysis.ResultJson,
-            CreatedAt = analysis.CreatedAt,
-            UpdatedAt = analysis.UpdatedAt,
-            IsArchived = analysis.IsArchived,
-            ArchivedAt = analysis.ArchivedAt
         }));
 
         context.AddRange(payload.WizardDrafts.Select(draft => new WizardDraft
@@ -556,7 +562,15 @@ public sealed class PortableBackupService : IPortableBackupService
             DefaultGoverningLawCountry = backup.DefaultGoverningLawCountry,
             DefaultGoverningLawSubdivision = backup.DefaultGoverningLawSubdivision,
             DefaultTermMonths = backup.DefaultTermMonths,
-            AiDataConsentAccepted = backup.AiDataConsentAccepted,
+            AiDataConsentAccepted =
+                backup.AiDataConsentAccepted &&
+                backup.AiDataConsentAcceptedAtUtc.HasValue &&
+                backup.AiDataConsentMode == DraftEngine.Core.Enums.AiDataMode.CloudWithConsent,
+            AiDataMode = backup.AiDataMode ?? current.AiDataMode,
+            UseMoroccoDataProtectionDefaults = backup.UseMoroccoDataProtectionDefaults ??
+                current.UseMoroccoDataProtectionDefaults,
+            AiDataConsentAcceptedAtUtc = backup.AiDataConsentAcceptedAtUtc,
+            AiDataConsentMode = backup.AiDataConsentMode,
             AiProfiles = MergeProfiles(backup, current),
             ActiveAiProfileId = backup.ActiveAiProfileId ?? current.ActiveAiProfileId,
             OnboardingCompleted = backup.OnboardingCompleted,

@@ -5,8 +5,8 @@ public sealed class AppVersionTests
     [Fact]
     public void Display_UsesAssemblyInformationalVersionIncludingPrerelease()
     {
-        Assert.Equal("0.4.0-beta.1", AppVersion.Display);
-        Assert.Equal(new Version(0, 4, 0, 1), typeof(App).Assembly.GetName().Version);
+        Assert.Equal("0.4.0-beta.2", AppVersion.Display);
+        Assert.Equal(new Version(0, 4, 0, 2), typeof(App).Assembly.GetName().Version);
     }
 
     [Fact]

@@ -78,7 +78,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     [ObservableProperty] private AnalysisSummary? selectedRecent;
 
     public bool HasStatus => !string.IsNullOrEmpty(StatusMessage);
-    public bool CanUseAi => _settings.Current.AiDataConsentAccepted;
+    public bool CanUseAi => _settings.Current.CanUseAi;
     public bool HasApiKey => !string.IsNullOrWhiteSpace(_settings.Current.OpenAiApiKey);
     public string AiConsentHint => CanUseAi
         ? (HasApiKey ? "AI review uses the key and endpoint from Settings." : "Configure an API key in Settings to use AI review.")
@@ -344,8 +344,9 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         }
     }
 
+    /// <summary>Refresh button on the saved-analyses card: reloads the list from the database.</summary>
     [RelayCommand]
-    private async Task ReloadRecentCommandAsync() => await ReloadRecentAsync();
+    private async Task RefreshRecentAsync() => await ReloadRecentAsync();
 }
 
 public sealed record ContractTypeOption(string Id, string DisplayName);

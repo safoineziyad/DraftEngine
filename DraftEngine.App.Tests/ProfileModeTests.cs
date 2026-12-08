@@ -100,6 +100,7 @@ public sealed class ProfileModeTests : IDisposable
             navigation,
             new AppOptions(),
             updateService: null,
+            updateFlow: null,
             localization: localization,
             profileService: profiles);
         return (viewModel, navigation);

@@ -9,22 +9,10 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
 
-        <!-- Match the TextBox sizing of the theme. -->
-        <Style TargetType="DatePicker">
-            <Setter Property="MinHeight" Value="36" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="VerticalContentAlignment" Value="Center" />
-        </Style>
-        <Style TargetType="ComboBox">
-            <Setter Property="MinHeight" Value="36" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="Padding" Value="10,0" />
-        </Style>
-
         <!-- Step indicator dot. -->
         <Style x:Key="StepDotStyle" TargetType="Ellipse">
-            <Setter Property="Width" Value="10" />
-            <Setter Property="Height" Value="10" />
+            <Setter Property="Width" Value="24" />
+            <Setter Property="Height" Value="24" />
             <Setter Property="VerticalAlignment" Value="Center" />
             <Setter Property="Fill" Value="{DynamicResource BorderSubtleBrush}" />
             <Style.Triggers>
@@ -41,7 +29,7 @@
         <Style x:Key="StepLabelStyle" TargetType="TextBlock">
             <Setter Property="FontSize" Value="12" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="7,0,22,0" />
+            <Setter Property="Margin" Value="7,0,18,0" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsCurrent}" Value="True">
@@ -63,7 +51,7 @@
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
-                        <Border x:Name="ToggleRoot" Background="{TemplateBinding Background}" CornerRadius="6">
+                        <Border x:Name="ToggleRoot" Background="{TemplateBinding Background}" CornerRadius="2">
                             <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
                                               Margin="{TemplateBinding Padding}" />
                         </Border>
@@ -98,8 +86,8 @@
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{DynamicResource BorderSubtleBrush}"
                                 BorderThickness="1"
-                                CornerRadius="8"
-                                Padding="20">
+                                CornerRadius="2"
+                                Padding="12">
                             <ContentPresenter />
                         </Border>
                         <ControlTemplate.Triggers>
@@ -112,7 +100,7 @@
                             <DataTrigger Binding="{Binding IsSelected}" Value="True">
                                 <Setter TargetName="CardRoot" Property="BorderBrush" Value="{DynamicResource AccentBrush}" />
                                 <Setter TargetName="CardRoot" Property="BorderThickness" Value="2" />
-                                <Setter TargetName="CardRoot" Property="Padding" Value="19" />
+                                <Setter TargetName="CardRoot" Property="Padding" Value="11" />
                             </DataTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -145,12 +133,21 @@
                     <TextBlock Text="{loc:T Wizard.Subtitle}"
                                Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
                     <Border Background="{DynamicResource PanelBrush}" CornerRadius="6" Padding="10,8" Margin="0,10,0,0"
+                    <Border Background="{DynamicResource PanelBrush}" CornerRadius="2" Padding="10,8" Margin="0,10,0,0"
                             Visibility="{Binding ShowNotLegalAdviceNotice, Converter={StaticResource BoolToVis}}">
                         <TextBlock Text="{Binding NotLegalAdviceText}" TextWrapping="Wrap"
                                    Style="{StaticResource SecondaryTextStyle}" />
                     </Border>
+                    <Border Background="{DynamicResource WarningBackgroundBrush}"
+                            BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1"
+                            CornerRadius="2" Padding="10,8" Margin="0,10,0,0"
+                            Visibility="{Binding ShowArabicEnglishOnlyNotice, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="{Binding ArabicEnglishOnlyNoticeText}"
+                                   Foreground="{DynamicResource WarningForegroundBrush}"
+                                   TextWrapping="Wrap" />
+                    </Border>
                 </StackPanel>
-                <Button Grid.Column="1" Content="{loc:T Wizard.DiscardDraft}" Padding="14,0" Height="34"
+                <Button Grid.Column="1" Content="{loc:T Wizard.DiscardDraft}" Padding="14,0" Height="32"
                         Command="{Binding DiscardDraftCommand}" VerticalAlignment="Center" />
             </Grid>
             <ItemsControl Grid.Row="1" ItemsSource="{Binding Steps}" Margin="0,16,0,0">
@@ -162,6 +159,22 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal">
+                            <!-- Connector from the previous step: navy once that step is done, gray ahead. -->
+                            <Border Width="26" Height="2" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsFirst}" Value="True">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsBeforeCurrent}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                            </Border>
                             <Ellipse Style="{StaticResource StepDotStyle}" />
                             <TextBlock Text="{Binding Label}" Style="{StaticResource StepLabelStyle}" />
                         </StackPanel>
@@ -170,7 +183,7 @@
             </ItemsControl>
         </Grid>
 
-        <Border Grid.Row="1" Background="{DynamicResource DangerBrush}" CornerRadius="6"
+        <Border Grid.Row="1" Background="{DynamicResource DangerBrush}" CornerRadius="2"
                 Padding="12" Margin="0,0,0,12"
                 Visibility="{Binding HasDraftError, Converter={StaticResource BoolToVis}}">
             <TextBlock Text="{Binding DraftErrorMessage}" Foreground="{DynamicResource DangerForegroundBrush}" TextWrapping="Wrap" />
@@ -182,8 +195,8 @@
 
                 <!-- ======================= STEP 1: contract type ======================= -->
                 <StackPanel Visibility="{Binding IsStep1Visible, Converter={StaticResource BoolToVis}}">
-                    <TextBlock Text="{loc:T Wizard.TypeHeading}" FontSize="15" FontWeight="SemiBold"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Wizard.TypeHeading, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Wizard.TypeDescription}"
                                Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,16" TextWrapping="Wrap" />
                     <ItemsControl ItemsSource="{Binding ContractTypes}">
@@ -215,7 +228,7 @@
                                                        FontSize="14" FontWeight="SemiBold"
                                                        Foreground="{DynamicResource TextPrimaryBrush}"
                                                        TextWrapping="Wrap" VerticalAlignment="Center" />
-                                            <Border Grid.Column="1" CornerRadius="6" Padding="8,3"
+                                            <Border Grid.Column="1" CornerRadius="2" Padding="8,3"
                                                     Background="{DynamicResource PanelBrush}"
                                                     Margin="8,0,0,0" VerticalAlignment="Top"
                                                     Visibility="{Binding IsComingSoon, Converter={StaticResource BoolToVis}}">
@@ -237,8 +250,8 @@
                 <ScrollViewer Visibility="{Binding IsStep2Visible, Converter={StaticResource BoolToVis}}"
                               VerticalScrollBarVisibility="Auto" Background="Transparent">
                     <StackPanel Margin="0,0,8,0">
-                        <TextBlock Text="{loc:T Wizard.DetailsHeading}" FontSize="15" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{loc:T Wizard.DetailsHeading, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                         <TextBlock Text="{loc:T Wizard.DetailsDescription}"
                                    Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,16"
                                    TextWrapping="Wrap" />
@@ -293,6 +306,12 @@
                                                          Text="{Binding SubdivisionText, UpdateSourceTrigger=PropertyChanged}"
                                                          Visibility="{Binding UsesFreeTextSubdivision, Converter={StaticResource BoolToVis}}"
                                                          AutomationProperties.Name="{Binding Label}" />
+                                                <Button Content="{loc:T Wizard.ManageCountriesInSettings}"
+                                                        Command="{Binding DataContext.GoToSettingsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                        Style="{StaticResource QuietButtonStyle}"
+                                                        HorizontalAlignment="Left"
+                                                        Padding="8,4"
+                                                        Margin="0,6,0,0" />
                                             </StackPanel>
                                             <ComboBox Margin="0,8,0,0" IsEditable="True" IsTextSearchEnabled="True"
                                                       ItemsSource="{Binding FilteredCountries}"
@@ -301,6 +320,13 @@
                                                       Text="{Binding CountrySearch, UpdateSourceTrigger=PropertyChanged}"
                                                       Visibility="{Binding IsCountryInput, Converter={StaticResource BoolToVis}}"
                                                       AutomationProperties.Name="{Binding Label}" />
+                                            <Button Content="{loc:T Wizard.ManageCountriesInSettings}"
+                                                    Command="{Binding DataContext.GoToSettingsCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                    Style="{StaticResource QuietButtonStyle}"
+                                                    Visibility="{Binding IsCountryInput, Converter={StaticResource BoolToVis}}"
+                                                    HorizontalAlignment="Left"
+                                                    Padding="8,4"
+                                                    Margin="0,6,0,0" />
                                         </StackPanel>
                                     </Border>
                                 </DataTemplate>
@@ -314,8 +340,8 @@
                               VerticalScrollBarVisibility="Auto" Background="Transparent">
                     <StackPanel Margin="0,0,8,0">
                         <Grid>
-                            <TextBlock Text="{loc:T Wizard.ClausesHeading}" FontSize="15" FontWeight="SemiBold"
-                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                            <TextBlock Text="{loc:T Wizard.ClausesHeading, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                             <TextBlock Text="{Binding SelectedClauseCountText}" HorizontalAlignment="Right"
                                        VerticalAlignment="Center" Style="{StaticResource SecondaryTextStyle}" />
                         </Grid>
@@ -341,8 +367,9 @@
                                         <ItemsControl ItemsSource="{Binding Clauses}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border Style="{StaticResource Card}" Padding="16"
-                                                            Margin="0,0,0,8">
+                                                    <!-- Dense checklist row: no card chrome, just a checkbox and a title. -->
+                                                    <Border Background="Transparent" BorderThickness="0"
+                                                            Padding="4" Margin="0,0,0,2">
                                                         <Grid>
                                                             <Grid.RowDefinitions>
                                                                 <RowDefinition Height="Auto" />
@@ -361,9 +388,9 @@
                                                                 <StackPanel Grid.Column="1" Orientation="Horizontal"
                                                                             Margin="10,0,0,0"
                                                                             VerticalAlignment="Center">
-                                                                    <TextBlock Text="{Binding Title}" FontSize="14"
+                                                                    <TextBlock Text="{Binding Title}" FontSize="13"
                                                                                Foreground="{DynamicResource TextPrimaryBrush}" />
-                                                                    <Border CornerRadius="6" Padding="8,2"
+                                                                    <Border CornerRadius="2" Padding="8,2"
                                                                             Background="{DynamicResource PanelBrush}"
                                                                             Margin="8,0,0,0"
                                                                             Visibility="{Binding IsOptional, Converter={StaticResource BoolToVis}}">
@@ -380,7 +407,7 @@
                                                             <Border Grid.Row="1" Margin="0,12,0,0"
                                                                     Background="{DynamicResource PanelBrush}"
                                                                     BorderBrush="{DynamicResource BorderSubtleBrush}"
-                                                                    BorderThickness="1" CornerRadius="6" Padding="14"
+                                                                    BorderThickness="1" CornerRadius="2" Padding="14"
                                                                     Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVis}}">
                                                                 <TextBlock Text="{Binding PreviewText}"
                                                                            FontFamily="{StaticResource DocumentFontFamily}"
@@ -404,8 +431,8 @@
                 <ScrollViewer Visibility="{Binding IsStep4Visible, Converter={StaticResource BoolToVis}}"
                               VerticalScrollBarVisibility="Auto" Background="Transparent">
                     <StackPanel Margin="0,0,8,0">
-                        <TextBlock Text="{loc:T Wizard.ReviewHeading}" FontSize="15" FontWeight="SemiBold"
-                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{loc:T Wizard.ReviewHeading, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                         <TextBlock Text="{loc:T Wizard.ReviewDescription}"
                                    Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,16" />
                         <Border Style="{StaticResource Card}" Padding="0">
@@ -429,7 +456,7 @@
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
                         </Border>
-                        <Border Margin="0,12,0,0" Padding="12" CornerRadius="4"
+                        <Border Margin="0,12,0,0" Padding="12" CornerRadius="2"
                                 Background="{DynamicResource WarningBackgroundBrush}"
                                 BorderBrush="{DynamicResource WarningBorderBrush}" BorderThickness="1">
                             <TextBlock Text="{loc:T Wizard.JurisdictionDisclaimer}"

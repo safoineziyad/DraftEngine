@@ -13,8 +13,8 @@
       the AppVersion preprocessor define, so the installer name and the app always agree.
   -->
   <PropertyGroup>
-    <DraftEngineVersion>0.4.0-beta.1</DraftEngineVersion>
-    <DraftEngineFileVersion>0.4.0.1</DraftEngineFileVersion>
+    <DraftEngineVersion>0.4.0-beta.2</DraftEngineVersion>
+    <DraftEngineFileVersion>0.4.0.2</DraftEngineFileVersion>
     <Version>$(DraftEngineVersion)</Version>
     <AssemblyVersion>$(DraftEngineFileVersion)</AssemblyVersion>
     <FileVersion>$(DraftEngineFileVersion)</FileVersion>

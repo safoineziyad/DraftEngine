@@ -9,7 +9,7 @@
     <Color x:Key="DangerColor">#B91C1C</Color>
 
     <!-- Brushes -->
-    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F8FAFC" />
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1F2937" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#6B7280" />
     <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E5E7EB" />

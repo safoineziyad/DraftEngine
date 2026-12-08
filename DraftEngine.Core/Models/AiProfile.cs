@@ -11,6 +11,9 @@ public enum AiProviderPreset
     /// <summary>Any OpenAI-compatible endpoint (OpenAI itself, gateways, hosted proxies).</summary>
     OpenAiCompatible,
 
+    /// <summary>Anthropic Claude API (https://api.anthropic.com/v1/).</summary>
+    Anthropic,
+
     /// <summary>Azure OpenAI: <c>api-key</c> header and a per-deployment path in the base URL.</summary>
     AzureOpenAi,
 
@@ -19,6 +22,9 @@ public enum AiProviderPreset
 
     /// <summary>LM Studio, usually http://localhost:1234/v1/ — no key required.</summary>
     LmStudio,
+
+    /// <summary>Anthropic (Claude): <c>x-api-key</c> plus the <c>anthropic-version</c> header.</summary>
+    Anthropic,
 
     /// <summary>Custom endpoint; behaves like <see cref="OpenAiCompatible"/> but has no default URL.</summary>
     Custom,
@@ -67,15 +73,22 @@ public sealed class AiProfile
         }
     }
 
-    /// <summary>Name of the header carrying the key: Azure uses <c>api-key</c>, everyone else Bearer.</summary>
-    public string ApiKeyHeader => Preset == AiProviderPreset.AzureOpenAi ? "api-key" : "Authorization";
+    /// <summary>Name of the header carrying the key: Azure uses <c>api-key</c>, Anthropic <c>x-api-key</c>, everyone else Bearer.</summary>
+    public string ApiKeyHeader => Preset switch
+    {
+        AiProviderPreset.AzureOpenAi => "api-key",
+        AiProviderPreset.Anthropic => "x-api-key",
+        _ => "Authorization",
+    };
 
     /// <summary>Default base URL for a preset; empty for custom endpoints (the user must supply one).</summary>
     public static string DefaultBaseUrl(AiProviderPreset preset) => preset switch
     {
         AiProviderPreset.OpenAiCompatible => "https://api.openai.com/v1/",
+        AiProviderPreset.Anthropic => "https://api.anthropic.com/v1/",
         AiProviderPreset.Ollama => "http://localhost:11434/v1/",
         AiProviderPreset.LmStudio => "http://localhost:1234/v1/",
+        AiProviderPreset.Anthropic => "https://api.anthropic.com/v1/",
         _ => string.Empty,
     };
 

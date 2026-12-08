@@ -12,6 +12,7 @@
     <SolidColorBrush x:Key="SurfaceBrush" Color="#1E293B" />
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F9FAFB" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#D1D5DB" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#94A3B8" />
     <SolidColorBrush x:Key="BorderSubtleBrush" Color="#334155" />
     <SolidColorBrush x:Key="PanelBrush" Color="#0F172A" />
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />

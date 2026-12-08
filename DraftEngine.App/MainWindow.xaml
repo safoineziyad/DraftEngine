@@ -140,7 +140,7 @@
 
         <Grid>
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="240" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
@@ -177,11 +177,13 @@
                         <ItemsControl ItemsSource="{Binding BottomItems}"
                                       ItemTemplate="{StaticResource NavItemTemplate}" />
                         <StackPanel Margin="16,10,16,0">
-                            <TextBlock Style="{StaticResource SecondaryTextStyle}"
-                                       Text="{Binding VersionDisplay}"
+                            <TextBlock Text="{Binding VersionDisplay}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}"
                                        AutomationProperties.Name="{loc:T Main.VersionAutomation}" />
-                            <TextBlock Style="{StaticResource SecondaryTextStyle}"
-                                       Text="{Binding CommitDisplay}"
+                            <TextBlock Text="{Binding CommitDisplay}"
+                                       FontSize="11"
+                                       Foreground="{DynamicResource TextMutedBrush}"
                                        Visibility="{Binding HasCommit, Converter={StaticResource BoolToVis}}" />
                         </StackPanel>
                     </StackPanel>
@@ -195,6 +197,10 @@
                                        Style="{StaticResource NavGroupHeaderStyle}" />
                             <ItemsControl ItemsSource="{Binding WorkspaceItems}"
                                           ItemTemplate="{StaticResource NavItemTemplate}" />
+
+                            <Separator Margin="8,8,8,8"
+                                       Background="{DynamicResource BorderSubtleBrush}"
+                                       BorderBrush="{DynamicResource BorderSubtleBrush}" />
 
                             <TextBlock Text="{loc:T Nav.GroupTools}"
                                        Style="{StaticResource NavGroupHeaderStyle}" />

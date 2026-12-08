@@ -69,11 +69,6 @@
                 </StackPanel>
             </Border>
 
-            <!-- Profile: which pages are shown; hidden pages keep their data. -->
-            <views:ProfileSettingsCard />
-
-            <!-- OpenAI section -->
-            <Border Style="{StaticResource Card}" Margin="0,0,0,16">
             <!-- Left column: Profile (spans full width row 2) -->
             <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <views:ProfileSettingsCard />

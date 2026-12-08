@@ -579,22 +579,6 @@
   <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>تمت حماية هذه البيانات تحت حساب Windows آخر ولا يمكن فتحها هنا. استعدها من نسخة احتياطية محمولة.</value></data>
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>تجاهل</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
-  <data name="Onboarding.Profile.Title" xml:space="preserve"><value>كيف ستستخدم DraftEngine؟</value></data>
-  <data name="Onboarding.Profile.Description" xml:space="preserve"><value>اختر ملفًا شخصيًا لعرض الصفحات التي تحتاجها. يمكنك تغييره لاحقًا من الإعدادات.</value></data>
-  <data name="Onboarding.Profile.Lawyer.Title" xml:space="preserve"><value>محامٍ</value></data>
-  <data name="Onboarding.Profile.Lawyer.Description" xml:space="preserve"><value>مجموعة كاملة للصياغة والتحليل ومكتبة الشروط.</value></data>
-  <data name="Onboarding.Profile.Business.Title" xml:space="preserve"><value>أعمال</value></data>
-  <data name="Onboarding.Profile.Business.Description" xml:space="preserve"><value>صِغ الاتفاقيات وراجعها دون أدوات مكتبة الشروط، مع تنبيه بأن هذا ليس استشارة قانونية.</value></data>
-  <data name="Onboarding.Profile.Mediator.Title" xml:space="preserve"><value>وسيط</value></data>
-  <data name="Onboarding.Profile.Mediator.Description" xml:space="preserve"><value>صفحات صياغة مشتركة، مع مساحة وساطة مخطط لها.</value></data>
-  <data name="Profile.Notice.NotLegalAdvice" xml:space="preserve"><value>يقدم DraftEngine معلومات عامة ومساعدة في الصياغة، وليس استشارة قانونية. اطلب من محامٍ مؤهل مراجعة الاتفاقيات المهمة.</value></data>
-  <data name="Dashboard.MediationPlanned" xml:space="preserve"><value>مساحة وساطة مخصصة مخطط لها. تتوفر حاليًا صفحات الصياغة والتحليل المشتركة.</value></data>
-  <data name="Settings.Profile.Title" xml:space="preserve"><value>الملف الشخصي</value></data>
-  <data name="Settings.Profile.Description" xml:space="preserve"><value>اختر الصفحات التي يعرضها DraftEngine. إخفاء صفحة لا يحذف بياناتها أبدًا.</value></data>
-  <data name="Settings.Profile.Lawyer" xml:space="preserve"><value>محامٍ</value></data>
-  <data name="Settings.Profile.Business" xml:space="preserve"><value>أعمال</value></data>
-  <data name="Settings.Profile.Mediator" xml:space="preserve"><value>وسيط</value></data>
-  <data name="Settings.ProfileChanged" xml:space="preserve"><value>تم تحديث الملف الشخصي. تعرض الشريط الجانبي الآن صفحات {0}.</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>تم التصدير إلى {0}. تعذّر تحديث سجل التصدير.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>إدارة الدول في الإعدادات</value></data>
 </root>

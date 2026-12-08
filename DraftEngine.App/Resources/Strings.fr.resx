@@ -579,22 +579,6 @@
   <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>Ces données ont été protégées sous un autre compte Windows et ne peuvent pas être ouvertes ici. Restaurez-les depuis une sauvegarde portable.</value></data>
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>Ignorer</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
-  <data name="Onboarding.Profile.Title" xml:space="preserve"><value>Comment allez-vous utiliser DraftEngine ?</value></data>
-  <data name="Onboarding.Profile.Description" xml:space="preserve"><value>Choisissez un profil pour afficher les pages dont vous avez besoin. Vous pourrez le modifier dans les Paramètres.</value></data>
-  <data name="Onboarding.Profile.Lawyer.Title" xml:space="preserve"><value>Avocat</value></data>
-  <data name="Onboarding.Profile.Lawyer.Description" xml:space="preserve"><value>Boîte à outils complète de rédaction, analyse et bibliothèque de clauses.</value></data>
-  <data name="Onboarding.Profile.Business.Title" xml:space="preserve"><value>Entreprise</value></data>
-  <data name="Onboarding.Profile.Business.Description" xml:space="preserve"><value>Rédigez et révisez des accords sans la bibliothèque de clauses, avec un avis de non-conseil juridique.</value></data>
-  <data name="Onboarding.Profile.Mediator.Title" xml:space="preserve"><value>Médiateur</value></data>
-  <data name="Onboarding.Profile.Mediator.Description" xml:space="preserve"><value>Pages de rédaction partagées, avec un espace de médiation prévu.</value></data>
-  <data name="Profile.Notice.NotLegalAdvice" xml:space="preserve"><value>DraftEngine fournit des informations générales et une aide à la rédaction, pas un conseil juridique. Faites relire les accords importants par un avocat qualifié.</value></data>
-  <data name="Dashboard.MediationPlanned" xml:space="preserve"><value>Un espace de médiation dédié est prévu. Pour l’instant, les pages de rédaction et d’analyse partagées sont disponibles.</value></data>
-  <data name="Settings.Profile.Title" xml:space="preserve"><value>Profil</value></data>
-  <data name="Settings.Profile.Description" xml:space="preserve"><value>Choisissez les pages affichées par DraftEngine. Masquer une page ne supprime jamais ses données.</value></data>
-  <data name="Settings.Profile.Lawyer" xml:space="preserve"><value>Avocat</value></data>
-  <data name="Settings.Profile.Business" xml:space="preserve"><value>Entreprise</value></data>
-  <data name="Settings.Profile.Mediator" xml:space="preserve"><value>Médiateur</value></data>
-  <data name="Settings.ProfileChanged" xml:space="preserve"><value>Profil mis à jour. La barre latérale affiche désormais les pages de {0}.</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exporté vers {0}. L'historique des exportations n'a pas pu être mis à jour.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Gérer les pays dans les paramètres</value></data>
 </root>

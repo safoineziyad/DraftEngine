@@ -9,8 +9,6 @@ using DraftEngine.App.Services.Localization;
 using DraftEngine.App.Services.Profiles;
 using DraftEngine.App.Services.Updates;
 using DraftEngine.Data;
-using DraftEngine.App.Services.Profiles;
-using DraftEngine.App.Services.Updates;
 using Serilog;
 
 namespace DraftEngine.App.ViewModels;
@@ -27,7 +25,6 @@ public partial class MainViewModel : ObservableObject
     private readonly IProfileService? _profileService;
     private readonly SensitiveDataInterceptor? _sensitiveData;
     private string? _protectedDataWarning;
-    private readonly IProfileService? _profileService;
     private readonly NavigationItemViewModel? _aboutItem;
     private readonly NavigationItemViewModel[] _workspaceMaster;
     private readonly NavigationItemViewModel[] _toolsMaster;
@@ -129,7 +126,6 @@ public partial class MainViewModel : ObservableObject
         // Legacy parameter kept for profile-mode callers: IUpdateService no longer exists after
         // the signed-update refactor, so the update flow is supplied through updateFlow instead.
         object? updateService = null)
-        IProfileService? profileService = null)
     {
         _navigation = navigation;
         _sensitiveData = sensitiveData;

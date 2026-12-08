@@ -29,7 +29,7 @@ public class ClauseService : IClauseService
     }
 
     /// <inheritdoc />
-    public async Task<List<Clause>> GetClausesByContractTypeAsync(string contractType)
+    public async Task<List<Clause>> GetClausesByContractTypeAsync(string contractType, string languageCode = "en")
     {
         var definition = ContractTypeRegistry.TryGetByDisplayName(contractType);
         if (definition is null)
@@ -37,16 +37,27 @@ public class ClauseService : IClauseService
             return new List<Clause>();
         }
 
+        var normalizedLanguage = NormalizeLanguageCode(languageCode);
         using var database = _databaseFactory.CreateContext();
 
-        return await MatchingType(database.Set<Clause>(), definition)
-            .Where(clause => !clause.IsArchived)
+        var clauses = await MatchingType(database.Set<Clause>(), definition)
+            .Where(clause => !clause.IsArchived && clause.LanguageCode == normalizedLanguage)
             .OrderBy(clause => clause.SortOrder)
             .ToListAsync();
+
+        if (clauses.Count == 0 && !string.Equals(normalizedLanguage, "en", StringComparison.OrdinalIgnoreCase))
+        {
+            clauses = await MatchingType(database.Set<Clause>(), definition)
+                .Where(clause => !clause.IsArchived && clause.LanguageCode == "en")
+                .OrderBy(clause => clause.SortOrder)
+                .ToListAsync();
+        }
+
+        return clauses;
     }
 
     /// <inheritdoc />
-    public async Task<List<Clause>> GetDefaultSelectedClausesAsync(string contractType)
+    public async Task<List<Clause>> GetDefaultSelectedClausesAsync(string contractType, string languageCode = "en")
     {
         var definition = ContractTypeRegistry.TryGetByDisplayName(contractType);
         if (definition is null)
@@ -54,13 +65,27 @@ public class ClauseService : IClauseService
             return new List<Clause>();
         }
 
+        var normalizedLanguage = NormalizeLanguageCode(languageCode);
         using var database = _databaseFactory.CreateContext();
 
-        return await MatchingType(database.Set<Clause>(), definition)
-            .Where(clause => !clause.IsArchived && clause.IsDefaultSelected)
+        var clauses = await MatchingType(database.Set<Clause>(), definition)
+            .Where(clause => !clause.IsArchived && clause.IsDefaultSelected && clause.LanguageCode == normalizedLanguage)
             .OrderBy(clause => clause.SortOrder)
             .ToListAsync();
+
+        if (clauses.Count == 0 && !string.Equals(normalizedLanguage, "en", StringComparison.OrdinalIgnoreCase))
+        {
+            clauses = await MatchingType(database.Set<Clause>(), definition)
+                .Where(clause => !clause.IsArchived && clause.IsDefaultSelected && clause.LanguageCode == "en")
+                .OrderBy(clause => clause.SortOrder)
+                .ToListAsync();
+        }
+
+        return clauses;
     }
+
+    private static string NormalizeLanguageCode(string? languageCode) =>
+        string.IsNullOrWhiteSpace(languageCode) ? "en" : languageCode.Trim().ToLowerInvariant();
 
     /// <summary>
     /// Matches both the canonical id and the legacy display/lookup names so rows written by

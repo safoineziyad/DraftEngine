@@ -280,6 +280,13 @@ public sealed class AiProviderClient
         {
             request.Headers.TryAddWithoutValidation("api-key", key);
         }
+        else if (profile.Preset == AiProviderPreset.Anthropic)
+        {
+            // Anthropic authenticates with x-api-key and requires an API version header
+            // (a Bearer token is rejected).
+            request.Headers.TryAddWithoutValidation("x-api-key", key);
+            request.Headers.TryAddWithoutValidation("anthropic-version", "2023-06-01");
+        }
         else
         {
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", key);

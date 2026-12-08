@@ -164,6 +164,52 @@
         </Setter>
     </Style>
 
+    <!--
+        Footer disclosure used for secondary help text (e.g. the AI privacy note).
+        The header reads as a quiet hyperlink: no stock Windows expander triangle.
+    -->
+    <Style x:Key="FooterDisclosureStyle" TargetType="Expander">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <StackPanel>
+                        <ToggleButton x:Name="HeaderSite"
+                                      Content="{TemplateBinding Header}"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                      HorizontalAlignment="Left"
+                                      Cursor="Hand"
+                                      Focusable="True">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="Transparent" Padding="0,2">
+                                        <TextBlock x:Name="HeaderText"
+                                                   Text="{TemplateBinding Content}"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource AccentBrush}" />
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="HeaderText" Property="TextDecorations" Value="Underline" />
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="ExpandSite"
+                                          ContentSource="Content"
+                                          Margin="0,6,0,0"
+                                          Visibility="Collapsed" />
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True">
+                            <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- Sidebar group header ("Workspace", "Tools"). -->
     <Style x:Key="NavGroupHeaderStyle" TargetType="TextBlock">
         <Setter Property="FontSize" Value="11" />

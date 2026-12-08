@@ -1,0 +1,471 @@
+<UserControl x:Class="DraftEngine.App.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:settings="clr-namespace:DraftEngine.App.Services.Settings"
+             xmlns:views="clr-namespace:DraftEngine.App.Views"
+             xmlns:loc="clr-namespace:DraftEngine.App.Services.Localization"
+             mc:Ignorable="d"
+             d:DesignHeight="700" d:DesignWidth="1000">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <Grid MaxWidth="1040" HorizontalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header spans both columns -->
+            <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,12">
+                <TextBlock Text="{Binding PageTitle}" Style="{StaticResource PageTitleStyle}" />
+                <TextBlock Text="{loc:T Settings.Subtitle}"
+                           Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
+            </StackPanel>
+
+            <!-- Left column: Language -->
+            <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.Language, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.LanguageDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <ComboBox ItemsSource="{Binding SupportedLanguages}"
+                              DisplayMemberPath="NativeName"
+                              SelectedValuePath="Code"
+                              SelectedValue="{Binding SelectedLanguage, Mode=TwoWay}"
+                              AutomationProperties.Name="{loc:T Settings.Language}"
+                              HorizontalAlignment="Left"
+                              Width="240" />
+                </StackPanel>
+            </Border>
+
+            <!-- Right column: Theme -->
+            <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.Theme, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.ThemeDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <ComboBox ItemsSource="{Binding ThemeOptions}"
+                              DisplayMemberPath="DisplayName"
+                              SelectedValuePath="Mode"
+                              SelectedValue="{Binding SelectedTheme, Mode=TwoWay}"
+                              AutomationProperties.Name="{loc:T Settings.Theme}"
+                              HorizontalAlignment="Left"
+                              Width="240" />
+                </StackPanel>
+            </Border>
+
+            <!-- Left column: Profile (spans full width row 2) -->
+            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <views:ProfileSettingsCard />
+            </Border>
+
+            <!-- Left column: AI providers (row 3) -->
+            <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.OpenAiSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.EncryptionWarning}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,4" />
+                    <!-- Provider profiles -->
+                    <TextBlock Text="{loc:T Settings.Profiles}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding Profiles}"
+                                  DisplayMemberPath="Name"
+                                  SelectedItem="{Binding SelectedAiProfile}"
+                                  AutomationProperties.Name="{loc:T Settings.ProfilesAutomation}" />
+                        <Button Grid.Column="1" Content="{loc:T Settings.AddProfile}" Margin="8,0,0,0" Padding="10,0" Height="32"
+                                AutomationProperties.Name="{loc:T Settings.AddProfileAutomation}"
+                                Command="{Binding AddProfileCommand}" />
+                        <Button Grid.Column="2" Content="{loc:T Settings.RemoveProfile}" Margin="8,0,0,0" Padding="10,0" Height="32"
+                                AutomationProperties.Name="{loc:T Settings.RemoveProfileAutomation}"
+                                Command="{Binding RemoveProfileCommand}" />
+                    </Grid>
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{loc:T Settings.ProfileName}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:T Settings.ProfileNameAutomation}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{loc:T Settings.ProviderPreset}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding PresetOptions}" DisplayMemberPath="Name"
+                                      SelectedItem="{Binding SelectedPresetOption}"
+                                      AutomationProperties.Name="{loc:T Settings.ProviderPresetAutomation}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Base URL + API Key on the same row -->
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{loc:T Settings.BaseUrl}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                            <TextBox Text="{Binding OpenAiBaseUrl, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="{loc:T Settings.CustomBaseUrlTooltip}"
+                                     AutomationProperties.Name="{loc:T Settings.CustomBaseUrlAutomation}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{loc:T Settings.ApiKey}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                            <TextBlock Text="{Binding ApiKeyStatusText}" Margin="0,0,0,4">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock" BasedOn="{StaticResource SecondaryTextStyle}">
+                                        <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasApiKey}" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <PasswordBox Grid.Column="0"
+                                     settings:PasswordBoxHelper.BoundPassword="{Binding OpenAiApiKey, UpdateSourceTrigger=PropertyChanged}"
+                                     AutomationProperties.Name="{loc:T Settings.ApiKeyTooltip}"
+                                     ToolTip="{loc:T Settings.ApiKeyTooltip}"
+                                     Visibility="{Binding IsKeyHidden, Converter={StaticResource BoolToVis}}" />
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding OpenAiApiKey, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:T Settings.ApiKeyTooltip}"
+                                 Visibility="{Binding IsKeyVisible, Converter={StaticResource BoolToVis}}"
+                                 ToolTip="{loc:T Settings.ApiKeyTooltip}" />
+
+                        <Button Grid.Column="1" Content="{Binding ShowHideKeyText}" Margin="8,0"
+                                AutomationProperties.Name="{loc:T Settings.ApiKeyShowHideAutomation}"
+                                Command="{Binding ToggleKeyVisibilityCommand}" />
+                        <Button Grid.Column="2" Content="{loc:T Settings.TestConnection}" Margin="8,0"
+                                AutomationProperties.Name="{loc:T Settings.TestConnectionAutomation}"
+                                Command="{Binding TestConnectionCommand}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource QuietButtonStyle}">
+                                    <Setter Property="IsEnabled" Value="True" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsTestingConnection}" Value="True">
+                                            <Setter Property="IsEnabled" Value="False" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+
+                    <!-- Test status -->
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0"
+                                Visibility="{Binding HasTestStatus, Converter={StaticResource BoolToVis}}">
+                        <ProgressBar IsIndeterminate="True" Width="60" Height="4" VerticalAlignment="Center"
+                                     Visibility="{Binding IsTestingConnection, Converter={StaticResource BoolToVis}}" />
+                        <TextBlock Text="{Binding TestStatusMessage}" TextWrapping="Wrap" Margin="8,0,0,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{DynamicResource DangerBrush}" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsTestSuccessful}" Value="True">
+                                            <Setter Property="Foreground" Value="{DynamicResource SuccessBrush}" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+
+                    <Separator Margin="0,12,0,8" Background="{DynamicResource BorderSubtleBrush}"
+                               BorderBrush="{DynamicResource BorderSubtleBrush}" />
+
+                    <!-- Model selection -->
+                    <TextBlock Text="{loc:T Settings.Model}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
+                    <Grid HorizontalAlignment="Left">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox Grid.Column="0"
+                                  ItemsSource="{Binding ModelOptions}"
+                                  IsEditable="True"
+                                  Text="{Binding SelectedModel, UpdateSourceTrigger=PropertyChanged}"
+                                  AutomationProperties.Name="{loc:T Settings.ModelAutomation}" />
+                        <Button Grid.Column="1" Content="{loc:T Settings.FetchModels}" Margin="8,0,0,0" Padding="10,0" Height="32"
+                                Style="{StaticResource QuietButtonStyle}"
+                                AutomationProperties.Name="{loc:T Settings.FetchModelsAutomation}"
+                                Command="{Binding FetchModelsCommand}" />
+                    </Grid>
+                    <TextBlock Text="{loc:T Settings.ModelDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
+
+                    <!-- Secondary help text lives as a quiet footer link, not a stock expander. -->
+                    <Separator Margin="0,12,0,8" Background="{DynamicResource BorderSubtleBrush}"
+                               BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    <Expander Header="{loc:T Settings.PrivacyAndDataHandling}"
+                              Style="{StaticResource FooterDisclosureStyle}">
+                        <TextBlock Text="{loc:T Settings.DataHandling}"
+                                   Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                    </Expander>
+                </StackPanel>
+            </Border>
+
+            <!-- Right column: Updates (row 3) -->
+            <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.UpdatesSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <CheckBox Content="{loc:T Settings.AutomaticUpdateChecks}"
+                              IsChecked="{Binding Updates.AutomaticChecksEnabled, Mode=TwoWay}"
+                              AutomationProperties.Name="{loc:T Settings.AutomaticUpdateChecks}"
+                              Margin="0,8,0,4" />
+                    <TextBlock Text="{loc:T Settings.AutomaticUpdateChecksDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <CheckBox Content="{loc:T Settings.IncludeBetaVersions}"
+                              IsChecked="{Binding Updates.IncludeBeta, Mode=TwoWay}"
+                              AutomationProperties.Name="{loc:T Settings.IncludeBetaVersions}"
+                              Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding Updates.LastCheckedText}"
+                               Style="{StaticResource SecondaryTextStyle}" Margin="0,0,0,2" />
+                    <TextBlock Text="{Binding Updates.CurrentVersion}"
+                               Style="{StaticResource SecondaryTextStyle}" Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding Updates.StatusMessage}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Button Content="{loc:T Settings.CheckNow}" Padding="12,0" Height="32"
+                            HorizontalAlignment="Left"
+                            AutomationProperties.Name="{loc:T Settings.CheckNowAutomation}"
+                            Command="{Binding Updates.CheckNowCommand}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Row 4: Privacy (left) + Contract defaults (right) -->
+            <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.PrivacySection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.PrivacyDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <CheckBox Content="{loc:T Settings.HidePartyNames}"
+                              IsChecked="{Binding HidePartyNamesFromAi}"
+                              AutomationProperties.Name="{loc:T Settings.HidePartyNames}"
+                              Margin="0,0,0,4" />
+                    <TextBlock Text="{loc:T Settings.HidePartyNamesDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding AiConsentStatusText}"
+                               Style="{StaticResource SecondaryTextStyle}" Margin="0,0,0,6" />
+                    <Button Content="{loc:T Settings.RevokeConsent}" Padding="12,0" Height="32"
+                            HorizontalAlignment="Left"
+                            AutomationProperties.Name="{loc:T Settings.RevokeConsentAutomation}"
+                            Command="{Binding RevokeAiConsentCommand}"
+                            IsEnabled="{Binding AiConsentGranted}" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.ContractDefaults, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.ContractDefaultsDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,12" />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{loc:T Settings.DefaultGoverningLaw}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
+                            <ComboBox IsEditable="True" IsTextSearchEnabled="True"
+                                      ItemsSource="{Binding GoverningLawOptions}"
+                                      DisplayMemberPath="DisplayName"
+                                      SelectedItem="{Binding SelectedGoverningLawCountry}"
+                                      AutomationProperties.Name="{loc:T Settings.DefaultGoverningLawAutomation}" />
+                            <ComboBox Margin="0,6,0,0" IsEditable="True"
+                                      ItemsSource="{Binding GoverningLawSubdivisions}"
+                                      Text="{Binding SelectedGoverningLawSubdivision, UpdateSourceTrigger=PropertyChanged}"
+                                      Visibility="{Binding HasGoverningLawSubdivisions, Converter={StaticResource BoolToVis}}"
+                                      AutomationProperties.Name="{loc:T Settings.DefaultGoverningLawAutomation}" />
+                            <TextBox Margin="0,6,0,0"
+                                     Text="{Binding SelectedGoverningLawSubdivision, UpdateSourceTrigger=PropertyChanged}">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding HasGoverningLawSubdivisions}" Value="False">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="{loc:T Settings.DefaultTermMonths}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
+                            <TextBox Text="{Binding DefaultTermMonths, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                                     AutomationProperties.Name="{loc:T Settings.DefaultTermMonthsAutomation}"
+                                     ToolTip="{loc:T Settings.DefaultTermMonthsTooltip}" />
+                            <TextBlock Text="{Binding TermMonthsError}" Foreground="{DynamicResource DangerBrush}" Margin="0,4,0,0"
+                                       TextWrapping="Wrap"
+                                       Visibility="{Binding HasTermMonthsError, Converter={StaticResource BoolToVis}}" />
+                            <TextBlock Text="{loc:T Settings.DefaultTermMonthsDescription}"
+                                       Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Manage countries: user-defined entries, added and removed here. -->
+                    <Separator Margin="0,12,0,10" Background="{DynamicResource BorderSubtleBrush}"
+                               BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    <TextBlock Text="{loc:T Settings.ManageCountries, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.ManageCountriesDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding NewCountryName, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:T Settings.CountryName}"
+                                 ToolTip="{loc:T Settings.CountryName}" />
+                        <Button Grid.Column="1" Content="{loc:T Settings.AddCountry}"
+                                Margin="8,0,0,0" Padding="12,0"
+                                Command="{Binding AddCountryCommand}"
+                                AutomationProperties.Name="{loc:T Settings.AddCountry}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding CustomCountries}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center"
+                                               FontSize="13" TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <Button Grid.Column="1" Content="{loc:T Settings.DeleteCountry}"
+                                            Padding="10,0" FontSize="12"
+                                            Style="{StaticResource QuietButtonStyle}"
+                                            Command="{Binding DataContext.DeleteCountryCommand,
+                                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="{loc:T Settings.DeleteCountry}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Row 5: Backup/data safety spans both columns -->
+            <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.BackupSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.BackupDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
+
+                    <TextBlock Text="{loc:T Settings.BackupPassword}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
+                    <PasswordBox settings:PasswordBoxHelper.BoundPassword="{Binding BackupPassword, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:T Settings.BackupPasswordAutomation}"
+                                 ToolTip="{loc:T Settings.BackupPasswordTooltip}" />
+
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="{loc:T Settings.ExportBackup}" Padding="12,0" Height="32"
+                                AutomationProperties.Name="{loc:T Settings.ExportBackupAutomation}"
+                                Command="{Binding ExportBackupCommand}"
+                                IsEnabled="{Binding CanUseBackup}" />
+                        <Button Content="{loc:T Settings.RestoreBackup}" Padding="12,0" Height="32" Margin="8,0,0,0"
+                                Style="{StaticResource QuietButtonStyle}"
+                                AutomationProperties.Name="{loc:T Settings.RestoreBackupAutomation}"
+                                Command="{Binding RestoreBackupCommand}"
+                                IsEnabled="{Binding CanUseBackup}" />
+                    </WrapPanel>
+
+                    <Separator Margin="0,12,0,8" Background="{DynamicResource BorderSubtleBrush}"
+                               BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    <TextBlock Text="{loc:T Settings.ExportData}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
+                    <TextBlock Text="{loc:T Settings.ExportDataDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <WrapPanel>
+                        <Button Content="{loc:T Settings.ExportJson}" Padding="12,0" Height="32"
+                                Style="{StaticResource QuietButtonStyle}"
+                                AutomationProperties.Name="{loc:T Settings.ExportJsonAutomation}"
+                                Command="{Binding ExportDataCommand}" CommandParameter="json"
+                                IsEnabled="{Binding CanUseBackup}" />
+                        <Button Content="{loc:T Settings.ExportCsv}" Padding="12,0" Height="32" Margin="8,0,0,0"
+                                Style="{StaticResource QuietButtonStyle}"
+                                AutomationProperties.Name="{loc:T Settings.ExportCsvAutomation}"
+                                Command="{Binding ExportDataCommand}" CommandParameter="csv"
+                                IsEnabled="{Binding CanUseBackup}" />
+                    </WrapPanel>
+
+                    <TextBlock Text="{Binding BackupStatusMessage}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Style="{StaticResource SecondaryTextStyle}"
+                               Visibility="{Binding HasBackupStatus, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Row 6: Save bar spans both columns -->
+            <Border Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
+                                Visibility="{Binding IsDirty, Converter={StaticResource BoolToVis}}">
+                        <Border Width="8" Height="8" CornerRadius="2" Background="{DynamicResource AccentBrush}" />
+                        <TextBlock Text="{loc:T Settings.UnsavedChanges}" Style="{StaticResource SecondaryTextStyle}" Margin="8,0,0,0" />
+                    </StackPanel>
+
+                    <TextBlock Grid.Column="1" Text="{Binding SaveStatusMessage}"
+                               VerticalAlignment="Center" Margin="0,0,16,0"
+                               Style="{StaticResource SecondaryTextStyle}" />
+
+                    <Button Grid.Column="2" Content="{loc:T Settings.Save}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            AutomationProperties.Name="{loc:T Settings.SaveAutomation}"
+                            Command="{Binding SaveCommand}" VerticalAlignment="Center"
+                            IsEnabled="{Binding CanSave}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

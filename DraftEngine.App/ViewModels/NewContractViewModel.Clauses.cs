@@ -21,7 +21,9 @@ public partial class NewContractViewModel
         {
             // ClauseService resolves the canonical registry id and includes the user's own
             // (non-archived) clauses alongside the seeded system clauses.
-            var clauses = await _clauseService.GetClausesByContractTypeAsync(SelectedDefinition.Id);
+            var clauses = await _clauseService.GetClausesByContractTypeAsync(
+                SelectedDefinition.Id,
+                _localization.CurrentLanguage);
 
             ClauseGroups.Clear();
             var values = GetFieldValues();

@@ -433,7 +433,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
             var text = await _contractService.GenerateContractAsync(
                 contractId,
                 selectedClauseIds,
-                useAiPolish: useAiPolish);
+                useAiPolish: useAiPolish,
+                languageCode: _localization.CurrentLanguage);
             DocumentText = text;
 
             var refreshed = await _contractService.GetByIdAsync(contractId);
@@ -565,7 +566,9 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
             IntakeFields.Add(field);
         }
 
-        var clauses = await _clauseService.GetClausesByContractTypeAsync(definition.Id);
+        var clauses = await _clauseService.GetClausesByContractTypeAsync(
+            definition.Id,
+            _localization.CurrentLanguage);
         var storedSelections = contract.ContractClauses
             .GroupBy(selection => selection.ClauseId)
             .ToDictionary(group => group.Key, group => group.Last().Selected);

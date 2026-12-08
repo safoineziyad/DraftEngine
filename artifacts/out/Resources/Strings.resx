@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Nav.Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav.NewContract" xml:space="preserve"><value>New Contract</value></data>
+  <data name="Nav.Contracts" xml:space="preserve"><value>Contracts</value></data>
+  <data name="Nav.Analyze" xml:space="preserve"><value>Analyze</value></data>
+  <data name="Nav.Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav.ClauseManager" xml:space="preserve"><value>Clause Manager</value></data>
+  <data name="Nav.Archived" xml:space="preserve"><value>Archived Contracts</value></data>
+  <data name="Nav.About" xml:space="preserve"><value>About &amp; Help</value></data>
+  <data name="Common.Next" xml:space="preserve"><value>Next</value></data>
+  <data name="Common.Back" xml:space="preserve"><value>Back</value></data>
+  <data name="Common.Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Common.GetStarted" xml:space="preserve"><value>Get started</value></data>
+  <data name="Common.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Wizard.PageTitle" xml:space="preserve"><value>New Contract</value></data>
+  <data name="Wizard.Subtitle" xml:space="preserve"><value>Draft a new agreement in four steps.</value></data>
+  <data name="Wizard.DiscardDraft" xml:space="preserve"><value>Discard draft</value></data>
+  <data name="Wizard.DiscardDraftConfirm" xml:space="preserve"><value>Discard the saved contract draft and clear the wizard?</value></data>
+  <data name="Wizard.DiscardDraftConfirmTitle" xml:space="preserve"><value>Discard draft</value></data>
+  <data name="Wizard.Step.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Wizard.Step.Details" xml:space="preserve"><value>Details</value></data>
+  <data name="Wizard.Step.Clauses" xml:space="preserve"><value>Clauses</value></data>
+  <data name="Wizard.Step.Review" xml:space="preserve"><value>Review</value></data>
+  <data name="Wizard.TypeHeading" xml:space="preserve"><value>Choose a contract type</value></data>
+  <data name="Wizard.TypeDescription" xml:space="preserve"><value>All contract types are available. Select the agreement you want to draft.</value></data>
+  <data name="Wizard.SelectTypeAutomation" xml:space="preserve"><value>Select contract type {0}</value></data>
+  <data name="Wizard.ComingSoon" xml:space="preserve"><value>Coming soon</value></data>
+  <data name="Wizard.DetailsHeading" xml:space="preserve"><value>Contract details</value></data>
+  <data name="Wizard.DetailsDescription" xml:space="preserve"><value>Answer the questions below. These values fill the clauses and the final document.</value></data>
+  <data name="Wizard.ClausesHeading" xml:space="preserve"><value>Select clauses</value></data>
+  <data name="Wizard.SelectedClauses.One" xml:space="preserve"><value>{0} of {1} clause selected</value></data>
+  <data name="Wizard.SelectedClauses.Other" xml:space="preserve"><value>{0} of {1} clauses selected</value></data>
+  <data name="Wizard.StandardClauses" xml:space="preserve"><value>Standard clauses are pre-selected. Expand any clause to preview its text with your answers.</value></data>
+  <data name="Wizard.LoadingClauses" xml:space="preserve"><value>Loading clauses…</value></data>
+  <data name="Wizard.ClauseCount.One" xml:space="preserve"><value>{0} clause</value></data>
+  <data name="Wizard.ClauseCount.Other" xml:space="preserve"><value>{0} clauses</value></data>
+  <data name="Wizard.IncludeClauseAutomation" xml:space="preserve"><value>Include {0} in the contract</value></data>
+  <data name="Wizard.PreviewClauseAutomation" xml:space="preserve"><value>Show or hide the preview of {0}</value></data>
+  <data name="Wizard.Preview" xml:space="preserve"><value>Preview ▾</value></data>
+  <data name="Wizard.HidePreview" xml:space="preserve"><value>Hide preview</value></data>
+  <data name="Wizard.Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="Wizard.ReviewHeading" xml:space="preserve"><value>Review your contract</value></data>
+  <data name="Wizard.ReviewDescription" xml:space="preserve"><value>Confirm the details below, then generate the document.</value></data>
+  <data name="Wizard.SummaryContractType" xml:space="preserve"><value>Contract type</value></data>
+  <data name="Wizard.SummaryClausesSelected" xml:space="preserve"><value>Clauses selected: {0}</value></data>
+  <data name="Wizard.AiPolish" xml:space="preserve"><value>Apply AI polish (requires OpenAI API key)</value></data>
+  <data name="Wizard.AiPolishAutomation" xml:space="preserve"><value>Apply AI polish to the generated contract</value></data>
+  <data name="Wizard.BackAutomation" xml:space="preserve"><value>Go back to the previous step</value></data>
+  <data name="Wizard.NextAutomation" xml:space="preserve"><value>Continue to the next step</value></data>
+  <data name="Wizard.Generate" xml:space="preserve"><value>Generate Contract</value></data>
+  <data name="Wizard.Generating" xml:space="preserve"><value>Generating…</value></data>
+  <data name="Wizard.ErrorClearDraft" xml:space="preserve"><value>The saved draft could not be cleared. Please try again.</value></data>
+  <data name="Wizard.ErrorDraftSave" xml:space="preserve"><value>Your latest wizard changes could not be saved. Please keep DraftEngine open and try again.</value></data>
+  <data name="Wizard.ErrorDraftSaveLeaving" xml:space="preserve"><value>Your wizard draft could not be saved.</value></data>
+  <data name="Wizard.ErrorClauseLoad" xml:space="preserve"><value>The clause library could not be loaded. Please go back and try again, or restart DraftEngine.</value></data>
+  <data name="Wizard.ErrorCreatedDraftClear" xml:space="preserve"><value>The contract was created, but the saved wizard draft could not be cleared.</value></data>
+  <data name="Wizard.ErrorGenerate" xml:space="preserve"><value>Contract generation failed. Please try again. If the problem persists, check your API key in Settings.</value></data>
+  <data name="Wizard.Type.MutualNda.Name" xml:space="preserve"><value>Mutual NDA</value></data>
+  <data name="Wizard.Type.MutualNda.Description" xml:space="preserve"><value>Mutual confidentiality agreement protecting both parties.</value></data>
+  <data name="Wizard.Type.OneWayNda.Name" xml:space="preserve"><value>One-Way NDA</value></data>
+  <data name="Wizard.Type.OneWayNda.Description" xml:space="preserve"><value>One-way confidentiality agreement protecting information disclosed by a single party.</value></data>
+  <data name="Wizard.Type.IndependentContractorAgreement.Name" xml:space="preserve"><value>Independent Contractor Agreement</value></data>
+  <data name="Wizard.Type.IndependentContractorAgreement.Description" xml:space="preserve"><value>Defines scope, fees, deliverables and ownership for contract work.</value></data>
+  <data name="Wizard.Type.ConsultingAgreement.Name" xml:space="preserve"><value>Consulting Agreement</value></data>
+  <data name="Wizard.Type.ConsultingAgreement.Description" xml:space="preserve"><value>Sets the terms of an ongoing advisory engagement.</value></data>
+  <data name="Wizard.Field.Party1" xml:space="preserve"><value>Party 1 name</value></data>
+  <data name="Wizard.Field.Party1Address" xml:space="preserve"><value>Party 1 address</value></data>
+  <data name="Wizard.Field.Party2" xml:space="preserve"><value>Party 2 name</value></data>
+  <data name="Wizard.Field.Party2Address" xml:space="preserve"><value>Party 2 address</value></data>
+  <data name="Wizard.Field.EffectiveDate" xml:space="preserve"><value>Effective date</value></data>
+  <data name="Wizard.Field.GoverningLaw" xml:space="preserve"><value>Governing law</value></data>
+  <data name="Wizard.Field.TermMonths" xml:space="preserve"><value>Term (months)</value></data>
+  <data name="Wizard.Field.Purpose" xml:space="preserve"><value>Purpose of disclosure / scope of work</value></data>
+  <data name="Wizard.Field.ClientEmail" xml:space="preserve"><value>Client email</value></data>
+  <data name="Wizard.Field.ContractorName" xml:space="preserve"><value>Contractor name</value></data>
+  <data name="Wizard.Field.ContractorAddress" xml:space="preserve"><value>Contractor address</value></data>
+  <data name="Wizard.Field.ClientName" xml:space="preserve"><value>Client name</value></data>
+  <data name="Wizard.Field.ClientAddress" xml:space="preserve"><value>Client address</value></data>
+  <data name="Wizard.Field.ConsultantName" xml:space="preserve"><value>Consultant name</value></data>
+  <data name="Wizard.Field.ConsultantAddress" xml:space="preserve"><value>Consultant address</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings.Appearance" xml:space="preserve"><value>Appearance and language</value></data>
+  <data name="Settings.AppearanceDescription" xml:space="preserve"><value>Changes apply immediately. Arabic switches the interface to right-to-left.</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Theme</value></data>
+  <data name="Theme.Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme.Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme.System" xml:space="preserve"><value>Follow Windows</value></data>
+  <data name="Language.System" xml:space="preserve"><value>System</value></data>
+  <data name="Analyze.Title" xml:space="preserve"><value>Analyze</value></data>
+  <data name="Analyze.Subtitle" xml:space="preserve"><value>Review a contract against a playbook. Deterministic checks work offline; AI review is optional and consent-gated.</value></data>
+  <data name="Analyze.Disclaimer" xml:space="preserve"><value>Not legal advice. Review by a licensed attorney required.</value></data>
+  <data name="Analyze.ChooseFile" xml:space="preserve"><value>Choose file...</value></data>
+  <data name="Settings.PageTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings.LanguageDescription" xml:space="preserve"><value>Choose the language used throughout DraftEngine. Changes apply immediately.</value></data>
+  <data name="Settings.ThemeDescription" xml:space="preserve"><value>Choose Light, Dark or follow the Windows theme. Changes apply immediately.</value></data>
+  <data name="Onboarding.WindowTitle" xml:space="preserve"><value>Welcome to DraftEngine</value></data>
+  <data name="Onboarding.LanguagePrompt" xml:space="preserve"><value>Choose your language</value></data>
+  <data name="Common.Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Common.VersionLabel" xml:space="preserve"><value>Version </value></data>
+  <data name="Main.VersionAutomation" xml:space="preserve"><value>Application version</value></data>
+  <data name="Main.CommitLabel" xml:space="preserve"><value>Commit</value></data>
+  <data name="Nav.GroupWorkspace" xml:space="preserve"><value>Workspace</value></data>
+  <data name="Nav.GroupTools" xml:space="preserve"><value>Tools</value></data>
+  <data name="Nav.DashboardAutomation" xml:space="preserve"><value>Go to Dashboard</value></data>
+  <data name="Nav.NewContractAutomation" xml:space="preserve"><value>Start a new contract</value></data>
+  <data name="Nav.ContractsAutomation" xml:space="preserve"><value>Go to Contracts list</value></data>
+  <data name="Nav.SettingsAutomation" xml:space="preserve"><value>Go to Settings</value></data>
+  <data name="Nav.AnalyzeAutomation" xml:space="preserve"><value>Analyze a contract</value></data>
+  <data name="Nav.ClauseManagerAutomation" xml:space="preserve"><value>Go to Clause Manager</value></data>
+  <data name="Nav.ArchivedAutomation" xml:space="preserve"><value>Go to Archived Contracts</value></data>
+  <data name="Archived.Subtitle" xml:space="preserve"><value>Restore an archived contract or permanently delete it and its history.</value></data>
+  <data name="Archived.Empty" xml:space="preserve"><value>No archived contracts.</value></data>
+  <data name="Archived.Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="Archived.DeletePermanently" xml:space="preserve"><value>Permanently delete</value></data>
+  <data name="Archived.ErrorLoad" xml:space="preserve"><value>We couldn't load archived contracts. Please try again.</value></data>
+  <data name="Archived.ErrorRestore" xml:space="preserve"><value>We couldn't restore this contract. Please try again.</value></data>
+  <data name="Archived.ErrorDelete" xml:space="preserve"><value>We couldn't permanently delete this contract. Please try again.</value></data>
+  <data name="Archived.DeleteConfirm" xml:space="preserve"><value>Permanently delete "{0}" and its history? This cannot be undone.</value></data>
+  <data name="Archived.DeleteConfirmTitle" xml:space="preserve"><value>Permanently delete contract</value></data>
+  <data name="Nav.AboutAutomation" xml:space="preserve"><value>Go to About and Help</value></data>
+  <data name="Nav.OpenSettingsAutomation" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="Settings.Subtitle" xml:space="preserve"><value>Connect DraftEngine to OpenAI and choose the defaults used for new contracts.</value></data>
+  <data name="Settings.OpenAiSection" xml:space="preserve"><value>OpenAI</value></data>
+  <data name="Settings.EncryptionWarning" xml:space="preserve"><value>Contract data is encrypted with your Windows user profile. Do not reset your Windows password or copy the database to another Windows account — the data will be unreadable. If you plan to change Windows users, export all contracts to DOCX/PDF first.</value></data>
+  <data name="Settings.PrivacyAndDataHandling" xml:space="preserve"><value>Privacy and data handling</value></data>
+  <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic (Claude)</value></data>
+  <data name="Settings.ManageCountries" xml:space="preserve"><value>Manage countries</value></data>
+  <data name="Settings.ManageCountriesDescription" xml:space="preserve"><value>Add countries that are missing from the built-in list. They are saved with your settings.</value></data>
+  <data name="Settings.CountryName" xml:space="preserve"><value>Country name</value></data>
+  <data name="Settings.AddCountry" xml:space="preserve"><value>Add</value></data>
+  <data name="Settings.DeleteCountry" xml:space="preserve"><value>Delete</value></data>
+  <data name="Wizard.ArabicEnglishNotice" xml:space="preserve"><value>Notice: contract templates are currently only available in English. The generated document will be in English.</value></data>
+  <data name="Settings.DataHandling" xml:space="preserve"><value>How your data is handled: when you use AI features (chat edits and AI polish), the contract text, your instructions and the intake answers are transmitted to OpenAI for processing. Contract content and chat history are stored encrypted on this computer. Do not use AI features for privileged or confidential client material you are not permitted to share with a third-party service.</value></data>
+  <data name="Settings.ApiKey" xml:space="preserve"><value>API key</value></data>
+  <data name="Settings.ApiKeyTooltip" xml:space="preserve"><value>OpenAI API key</value></data>
+  <data name="Settings.ApiKeyShowHideAutomation" xml:space="preserve"><value>Show or hide the API key</value></data>
+  <data name="Settings.TestConnection" xml:space="preserve"><value>Test Connection</value></data>
+  <data name="Settings.TestConnectionAutomation" xml:space="preserve"><value>Test the OpenAI connection</value></data>
+  <data name="Settings.Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Settings.ModelAutomation" xml:space="preserve"><value>OpenAI model</value></data>
+  <data name="Settings.ModelDescription" xml:space="preserve"><value>gpt-4o-mini is faster and cheaper; gpt-4o is more capable.</value></data>
+  <data name="Settings.PrivacySection" xml:space="preserve"><value>Privacy and AI endpoint</value></data>
+  <data name="Settings.PrivacyDescription" xml:space="preserve"><value>Stays on this computer: contracts, intake answers, clause selections, chat history, settings and the API key (all encrypted with your Windows user profile). Sent to the AI provider only when you use an AI feature: the current contract text, your instruction, and the model name. No telemetry is collected. Update checks are on by default: one plain HTTPS request with the app version, no identifiers, and they can be turned off here.</value></data>
+  <data name="Settings.HidePartyNames" xml:space="preserve"><value>Hide party names and addresses from AI</value></data>
+  <data name="Settings.HidePartyNamesDescription" xml:space="preserve"><value>When on, real party names, addresses and e-mail addresses are replaced with tokens before every AI request and restored in the reply.</value></data>
+  <data name="Settings.CustomEndpoint" xml:space="preserve"><value>Use a custom OpenAI-compatible endpoint</value></data>
+  <data name="Settings.CustomEndpointAutomation" xml:space="preserve"><value>Use a custom AI endpoint</value></data>
+  <data name="Settings.CustomEndpointDescription" xml:space="preserve"><value>Base URL, e.g. https://your-resource.openai.azure.com/openai/deployments/… , a gateway, or http://localhost:11434/v1/ for Ollama or LM Studio.</value></data>
+  <data name="Settings.CustomBaseUrlAutomation" xml:space="preserve"><value>Custom AI base URL</value></data>
+  <data name="Settings.CustomBaseUrlTooltip" xml:space="preserve"><value>Custom OpenAI-compatible base URL</value></data>
+  <data name="Settings.AiConsentGranted" xml:space="preserve"><value>AI data-sharing consent: granted</value></data>
+  <data name="Settings.AiConsentNotGranted" xml:space="preserve"><value>AI data-sharing consent: not granted</value></data>
+  <data name="Settings.RevokeConsent" xml:space="preserve"><value>Revoke AI consent</value></data>
+  <data name="Settings.RevokeConsentAutomation" xml:space="preserve"><value>Revoke AI data-sharing consent</value></data>
+  <data name="Settings.ContractDefaults" xml:space="preserve"><value>Contract defaults</value></data>
+  <data name="Settings.ContractDefaultsDescription" xml:space="preserve"><value>These values pre-fill the new contract form. You can still change them per contract.</value></data>
+  <data name="Settings.DefaultGoverningLaw" xml:space="preserve"><value>Default governing law</value></data>
+  <data name="Settings.DefaultGoverningLawAutomation" xml:space="preserve"><value>Default governing law</value></data>
+  <data name="Settings.DefaultTermMonths" xml:space="preserve"><value>Default term (months)</value></data>
+  <data name="Settings.DefaultTermMonthsAutomation" xml:space="preserve"><value>Default contract term in months</value></data>
+  <data name="Settings.DefaultTermMonthsTooltip" xml:space="preserve"><value>Contract term in months (1–120)</value></data>
+  <data name="Settings.DefaultTermMonthsDescription" xml:space="preserve"><value>Whole number of months, between 1 and 120.</value></data>
+  <data name="Settings.BackupSection" xml:space="preserve"><value>Backup and data export</value></data>
+  <data name="Settings.BackupDescription" xml:space="preserve"><value>A portable backup contains contracts, intake answers, clauses, versions, chat history and non-secret settings in one password-encrypted file (AES-256-GCM). It can be restored on another Windows PC. The password is never stored; if you lose it the backup cannot be opened. The OpenAI API key is not included.</value></data>
+  <data name="Settings.BackupPassword" xml:space="preserve"><value>Backup password (at least 8 characters)</value></data>
+  <data name="Settings.BackupPasswordAutomation" xml:space="preserve"><value>Backup password</value></data>
+  <data name="Settings.BackupPasswordTooltip" xml:space="preserve"><value>Used only for this export or restore</value></data>
+  <data name="Settings.ExportBackup" xml:space="preserve"><value>Export encrypted backup</value></data>
+  <data name="Settings.ExportBackupAutomation" xml:space="preserve"><value>Export encrypted backup</value></data>
+  <data name="Settings.RestoreBackup" xml:space="preserve"><value>Restore backup...</value></data>
+  <data name="Settings.RestoreBackupAutomation" xml:space="preserve"><value>Restore encrypted backup</value></data>
+  <data name="Settings.ExportData" xml:space="preserve"><value>Export my data</value></data>
+  <data name="Settings.ExportDataDescription" xml:space="preserve"><value>A readable, UNENCRYPTED copy for your own records or another tool. It includes contract text and intake answers; store it somewhere protected. The API key is never included.</value></data>
+  <data name="Settings.ExportJson" xml:space="preserve"><value>Export JSON...</value></data>
+  <data name="Settings.ExportJsonAutomation" xml:space="preserve"><value>Export data as JSON</value></data>
+  <data name="Settings.ExportCsv" xml:space="preserve"><value>Export CSV...</value></data>
+  <data name="Settings.ExportCsvAutomation" xml:space="preserve"><value>Export data as CSV</value></data>
+  <data name="Settings.UnsavedChanges" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="Settings.Save" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Settings.SaveAutomation" xml:space="preserve"><value>Save settings</value></data>
+  <data name="Settings.ApiKeyNotConfigured" xml:space="preserve"><value>No API key configured</value></data>
+  <data name="Settings.ApiKeyConfigured" xml:space="preserve"><value>API key configured</value></data>
+  <data name="Settings.ApiKeyConfiguredMasked" xml:space="preserve"><value>API key configured ({0}...{1})</value></data>
+  <data name="Settings.Show" xml:space="preserve"><value>Show</value></data>
+  <data name="Settings.Hide" xml:space="preserve"><value>Hide</value></data>
+  <data name="Settings.ErrorBackupPasswordShort" xml:space="preserve"><value>Choose a backup password of at least 8 characters.</value></data>
+  <data name="Settings.ExportBackupTitle" xml:space="preserve"><value>Export encrypted backup</value></data>
+  <data name="Settings.BackupFilter" xml:space="preserve"><value>DraftEngine backup (*.debk)|*.debk</value></data>
+  <data name="Settings.BackupSaved" xml:space="preserve"><value>Encrypted backup saved: {0} contracts, {1} clauses. Keep the password safe; it cannot be recovered.</value></data>
+  <data name="Settings.ErrorBackupWrite" xml:space="preserve"><value>The backup could not be written. Check the destination and try again.</value></data>
+  <data name="Settings.RestoreBackupTitle" xml:space="preserve"><value>Restore encrypted backup</value></data>
+  <data name="Settings.BackupOpenFilter" xml:space="preserve"><value>DraftEngine backup (*.debk)|*.debk|All files (*.*)|*.*</value></data>
+  <data name="Settings.RestoreConfirm" xml:space="preserve"><value>Restoring replaces all current contracts, clauses, intake answers, chat history and versions on this computer. A pre-import backup is written first. Continue?</value></data>
+  <data name="Settings.RestoreConfirmTitle" xml:space="preserve"><value>Restore backup</value></data>
+  <data name="Settings.ErrorRestorePassword" xml:space="preserve"><value>Enter the password used when the backup was created.</value></data>
+  <data name="Settings.RestoreDone" xml:space="preserve"><value>Backup restored: {0} contracts, {1} clauses. Restart the app if a page still shows old data.</value></data>
+  <data name="Settings.ErrorWrongPassword" xml:space="preserve"><value>Wrong password, or the backup file was modified. Nothing was changed.</value></data>
+  <data name="Settings.ErrorRestore" xml:space="preserve"><value>The backup could not be restored. Nothing was changed.</value></data>
+  <data name="Settings.CsvWarning" xml:space="preserve"><value>This CSV export is NOT encrypted and includes contract titles, parties and intake answers. Store it somewhere protected. Continue?</value></data>
+  <data name="Settings.JsonWarning" xml:space="preserve"><value>This JSON export is NOT encrypted and includes contract text, intake answers and chat history. Store it somewhere protected. Continue?</value></data>
+  <data name="Settings.ExportDataTitle" xml:space="preserve"><value>Export my data</value></data>
+  <data name="Settings.CsvFilter" xml:space="preserve"><value>CSV (*.csv)|*.csv</value></data>
+  <data name="Settings.JsonFilter" xml:space="preserve"><value>JSON (*.json)|*.json</value></data>
+  <data name="Settings.ExportDone" xml:space="preserve"><value>Data exported. The file is unencrypted; protect it or delete it when done.</value></data>
+  <data name="Settings.ErrorExport" xml:space="preserve"><value>The export could not be written.</value></data>
+  <data name="Settings.ConsentRevoked" xml:space="preserve"><value>AI consent revoked. AI editing is now blocked.</value></data>
+  <data name="Settings.ErrorConsentRevoke" xml:space="preserve"><value>We couldn&apos;t update the AI consent setting. Please try again.</value></data>
+  <data name="Settings.ErrorApiKeyMissing" xml:space="preserve"><value>Please paste your OpenAI API key first.</value></data>
+  <data name="Settings.Connecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Settings.Connected" xml:space="preserve"><value>Connected to OpenAI successfully.</value></data>
+  <data name="Settings.ErrorConnect" xml:space="preserve"><value>Could not connect to OpenAI. Please try again.</value></data>
+  <data name="Settings.ErrorConnectionTest" xml:space="preserve"><value>Something went wrong while testing the connection. Please try again.</value></data>
+  <data name="Settings.ErrorTermRange" xml:space="preserve"><value>Term must be between 1 and 120 months.</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Settings saved.</value></data>
+  <data name="Settings.ErrorSave" xml:space="preserve"><value>We couldn&apos;t save your settings. Please try again.</value></data>
+  <data name="Onboarding.StepLabel" xml:space="preserve"><value>Step {0} of {1}</value></data>
+  <data name="Onboarding.Step1.Title" xml:space="preserve"><value>Welcome to DraftEngine</value></data>
+  <data name="Onboarding.Step1.Description" xml:space="preserve"><value>Draft polished contracts from a guided intake instead of starting from a blank page.</value></data>
+  <data name="Onboarding.Step1.Bullet1" xml:space="preserve"><value>Choose a contract type and answer a short set of questions.</value></data>
+  <data name="Onboarding.Step1.Bullet2" xml:space="preserve"><value>Review the suggested clauses before anything is generated.</value></data>
+  <data name="Onboarding.Step1.Bullet3" xml:space="preserve"><value>Export the finished contract as DOCX or PDF.</value></data>
+  <data name="Onboarding.Step2.Title" xml:space="preserve"><value>How a contract comes together</value></data>
+  <data name="Onboarding.Step2.Description" xml:space="preserve"><value>The wizard walks you through the same steps every time, so nothing important is skipped.</value></data>
+  <data name="Onboarding.Step2.Bullet1" xml:space="preserve"><value>Pick the contract type that matches the deal.</value></data>
+  <data name="Onboarding.Step2.Bullet2" xml:space="preserve"><value>Fill in the parties, dates and commercial terms.</value></data>
+  <data name="Onboarding.Step2.Bullet3" xml:space="preserve"><value>Deselect optional clauses, then generate and export.</value></data>
+  <data name="Onboarding.Step3.Title" xml:space="preserve"><value>Your data stays local</value></data>
+  <data name="Onboarding.Step3.Description" xml:space="preserve"><value>Contracts, intake answers and chat history are stored on this computer, encrypted with your Windows user profile.</value></data>
+  <data name="Onboarding.Step3.Bullet1" xml:space="preserve"><value>AI editing only sends text to your configured AI provider when you use it.</value></data>
+  <data name="Onboarding.Step3.Bullet2" xml:space="preserve"><value>There is no telemetry, account sync or background upload.</value></data>
+  <data name="Onboarding.Step3.Bullet3" xml:space="preserve"><value>Export important contracts before changing Windows users or computers.</value></data>
+  <data name="Onboarding.SkipAutomation" xml:space="preserve"><value>Skip onboarding</value></data>
+  <data name="Onboarding.BackAutomation" xml:space="preserve"><value>Go back</value></data>
+  <data name="Onboarding.ContinueAutomation" xml:space="preserve"><value>Continue onboarding</value></data>
+  <data name="Dashboard.Subtitle" xml:space="preserve"><value>Your agreements and drafting activity at a glance.</value></data>
+  <data name="Dashboard.ContractsCreated" xml:space="preserve"><value>Contracts created</value></data>
+  <data name="Dashboard.EstimatedTimeSaved" xml:space="preserve"><value>Estimated time saved</value></data>
+  <data name="Common.HoursShort" xml:space="preserve"><value>h</value></data>
+  <data name="Dashboard.RecentContracts" xml:space="preserve"><value>Recent contracts</value></data>
+  <data name="Dashboard.Total" xml:space="preserve"><value>total</value></data>
+  <data name="Dashboard.OpenContractAutomation" xml:space="preserve"><value>Open contract {0}</value></data>
+  <data name="Dashboard.NoContracts" xml:space="preserve"><value>No contracts yet.</value></data>
+  <data name="Dashboard.EmptyStateDescription" xml:space="preserve"><value>Create your first agreement with the New Contract button above — it only takes a few minutes.</value></data>
+  <data name="Dashboard.Loading" xml:space="preserve"><value>Loading contracts…</value></data>
+  <data name="Dashboard.ErrorLoad" xml:space="preserve"><value>We couldn&apos;t load your contracts. Please try again.</value></data>
+  <data name="Contract.Untitled" xml:space="preserve"><value>Untitled contract</value></data>
+  <data name="Status.Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Status.Generated" xml:space="preserve"><value>Generated</value></data>
+  <data name="Status.Exported" xml:space="preserve"><value>Exported</value></data>
+  <data name="Common.DateTimeFormat" xml:space="preserve"><value>MMM d, yyyy &apos;at&apos; HH:mm</value></data>
+  <data name="Common.ChevronRight" xml:space="preserve"><value>&#x203A;</value></data>
+  <data name="Contracts.Subtitle" xml:space="preserve"><value>Search, review and manage your saved contracts.</value></data>
+  <data name="Contracts.NewContractPlus" xml:space="preserve"><value>+ New Contract</value></data>
+  <data name="Contracts.SearchAutomation" xml:space="preserve"><value>Search contracts by title or client</value></data>
+  <data name="Contracts.SearchPlaceholder" xml:space="preserve"><value>Search by title or client…</value></data>
+  <data name="Contracts.Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Contracts.FilterTypeAutomation" xml:space="preserve"><value>Filter by contract type</value></data>
+  <data name="Contracts.Sort" xml:space="preserve"><value>Sort</value></data>
+  <data name="Contracts.SortAutomation" xml:space="preserve"><value>Sort contracts</value></data>
+  <data name="Contracts.ClearFilters" xml:space="preserve"><value>Clear filters</value></data>
+  <data name="Contracts.ClearFiltersAutomation" xml:space="preserve"><value>Clear all filters and sorting</value></data>
+  <data name="Contracts.ClearFiltersTooltip" xml:space="preserve"><value>Reset search, type filter and sort to defaults</value></data>
+  <data name="Contracts.ColumnTitle" xml:space="preserve"><value>Title</value></data>
+  <data name="Contracts.ColumnType" xml:space="preserve"><value>Contract type</value></data>
+  <data name="Contracts.ColumnStatus" xml:space="preserve"><value>Status</value></data>
+  <data name="Contracts.ColumnEffective" xml:space="preserve"><value>Effective date</value></data>
+  <data name="Contracts.ColumnTerm" xml:space="preserve"><value>Term</value></data>
+  <data name="Contracts.ColumnUpdated" xml:space="preserve"><value>Updated</value></data>
+  <data name="Contracts.Loading" xml:space="preserve"><value>Loading contracts…</value></data>
+  <data name="Contracts.TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="Contracts.RetryAutomation" xml:space="preserve"><value>Retry loading contracts</value></data>
+  <data name="Contracts.Empty" xml:space="preserve"><value>No contracts yet — create your first one.</value></data>
+  <data name="Contracts.NoMatch" xml:space="preserve"><value>No contracts match your search.</value></data>
+  <data name="Contracts.NoMatchHint" xml:space="preserve"><value>Try a different search term or select another contract type.</value></data>
+  <data name="Contracts.AllTypes" xml:space="preserve"><value>All</value></data>
+  <data name="Contracts.SortUpdated" xml:space="preserve"><value>Recently updated</value></data>
+  <data name="Contracts.SortCreated" xml:space="preserve"><value>Date created</value></data>
+  <data name="Contracts.DuplicateTitle" xml:space="preserve"><value>Copy of {0}</value></data>
+  <data name="Contracts.DeleteConfirm" xml:space="preserve"><value>Delete "{0}"?`n`nThis cannot be undone.</value></data>
+  <data name="Contracts.DeleteConfirmTitle" xml:space="preserve"><value>Delete contract</value></data>
+  <data name="Contracts.ErrorLoad" xml:space="preserve"><value>We couldn&apos;t load your contracts. Please try again.</value></data>
+  <data name="Contracts.ErrorDuplicateMissing" xml:space="preserve"><value>We couldn&apos;t duplicate this contract because it no longer exists.</value></data>
+  <data name="Contracts.ErrorDuplicate" xml:space="preserve"><value>We couldn&apos;t duplicate the contract. Please try again.</value></data>
+  <data name="Contracts.ErrorDelete" xml:space="preserve"><value>We couldn&apos;t delete the contract. Please try again.</value></data>
+  <data name="Contracts.OpenAutomation" xml:space="preserve"><value>Open contract {0}</value></data>
+  <data name="Contracts.DuplicateAutomation" xml:space="preserve"><value>Duplicate contract {0}</value></data>
+  <data name="Contracts.DeleteAutomation" xml:space="preserve"><value>Delete contract {0}</value></data>
+  <data name="Contract.TermMonthsOne" xml:space="preserve"><value>{0} month</value></data>
+  <data name="Contract.TermMonthsMany" xml:space="preserve"><value>{0} months</value></data>
+  <data name="Common.DateFormat" xml:space="preserve"><value>MMM d, yyyy</value></data>
+  <data name="Common.NotSet" xml:space="preserve"><value>—</value></data>
+  <data name="Common.Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Common.Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Common.Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Update.Available" xml:space="preserve"><value>A new version ({0}) is available!</value></data>
+  <data name="Update.Now" xml:space="preserve"><value>Update Now</value></data>
+  <data name="Update.Downloading" xml:space="preserve"><value>Downloading...</value></data>
+  <data name="Update.Dismiss" xml:space="preserve"><value>X</value></data>
+  <data name="Update.DismissAutomation" xml:space="preserve"><value>Dismiss update notification</value></data>
+  <data name="Update.InstallFailed" xml:space="preserve"><value>The update could not be installed: {0}</value></data>
+  <data name="ContractDetail.PageTitle" xml:space="preserve"><value>Contract detail</value></data>
+  <data name="ContractDetail.ClientLabel" xml:space="preserve"><value> · Client: </value></data>
+  <data name="ContractDetail.SaveRegenerate" xml:space="preserve"><value>Save &amp; regenerate</value></data>
+  <data name="ContractDetail.SaveRegenerateAutomation" xml:space="preserve"><value>Save contract changes and regenerate</value></data>
+  <data name="ContractDetail.SaveRegenerateHelp" xml:space="preserve"><value>Saves edited metadata, intake answers and clauses before rebuilding the document.</value></data>
+  <data name="ContractDetail.AiPolish" xml:space="preserve"><value>AI polish</value></data>
+  <data name="ContractDetail.AiPolishAutomation" xml:space="preserve"><value>Apply AI polish when regenerating</value></data>
+  <data name="ContractDetail.ExportDocx" xml:space="preserve"><value>Export DOCX</value></data>
+  <data name="ContractDetail.ExportDocxAutomation" xml:space="preserve"><value>Export contract as DOCX</value></data>
+  <data name="ContractDetail.ExportPdf" xml:space="preserve"><value>Export PDF</value></data>
+  <data name="ContractDetail.ExportPdfAutomation" xml:space="preserve"><value>Export contract as PDF</value></data>
+  <data name="ContractDetail.DocumentHeading" xml:space="preserve"><value>Contract document</value></data>
+  <data name="ContractDetail.DocumentHint" xml:space="preserve"><value> (the assembled text changes only when you save and regenerate)</value></data>
+  <data name="ContractDetail.EditAutomation" xml:space="preserve"><value>Edit contract details and clauses</value></data>
+  <data name="ContractDetail.EditDetails" xml:space="preserve"><value>Edit details and clauses</value></data>
+  <data name="ContractDetail.ContractTitle" xml:space="preserve"><value>Contract title</value></data>
+  <data name="ContractDetail.Duplicate" xml:space="preserve"><value>Duplicate contract</value></data>
+  <data name="ContractDetail.DuplicateAutomation" xml:space="preserve"><value>Duplicate contract</value></data>
+  <data name="ContractDetail.SelectedClausesOne" xml:space="preserve"><value>{0} clause selected</value></data>
+  <data name="ContractDetail.SelectedClausesOther" xml:space="preserve"><value>{0} clauses selected</value></data>
+  <data name="ContractDetail.VersionHistory" xml:space="preserve"><value>Version history</value></data>
+  <data name="ContractDetail.VersionHistoryCount" xml:space="preserve"><value>Version history ({0})</value></data>
+  <data name="ContractDetail.VersionEmpty" xml:space="preserve"><value>No earlier versions yet — one is saved automatically before every AI edit and regeneration.</value></data>
+  <data name="ContractDetail.Restore" xml:space="preserve"><value>Restore</value></data>
+  <data name="ContractDetail.RestoreAutomation" xml:space="preserve"><value>Restore version {0}</value></data>
+  <data name="ContractDetail.ExportHistory" xml:space="preserve"><value>Export history</value></data>
+  <data name="ContractDetail.ExportHistoryCount" xml:space="preserve"><value>Export history ({0})</value></data>
+  <data name="ContractDetail.ExportHistoryEmpty" xml:space="preserve"><value>No exports yet — use Export DOCX or Export PDF above.</value></data>
+  <data name="ContractDetail.DocumentAutomation" xml:space="preserve"><value>Contract document</value></data>
+  <data name="ContractDetail.DocumentHelp" xml:space="preserve"><value>The assembled contract text. Edit the details and clauses above, then save and regenerate.</value></data>
+  <data name="ContractDetail.Working" xml:space="preserve"><value>Working…</value></data>
+  <data name="ContractDetail.AiAssistant" xml:space="preserve"><value>AI assistant</value></data>
+  <data name="ContractDetail.AiSubtitle" xml:space="preserve"><value>Describe the change in plain language — the contract updates in place.</value></data>
+  <data name="ContractDetail.ChatExample" xml:space="preserve"><value>Example: “Make the confidentiality term 3 years”</value></data>
+  <data name="ContractDetail.ProposedAiEdit" xml:space="preserve"><value>Proposed AI edit</value></data>
+  <data name="ContractDetail.DiffSummaryOne" xml:space="preserve"><value>Proposed change: {0} line changed. Nothing has been saved yet.</value></data>
+  <data name="ContractDetail.DiffSummaryOther" xml:space="preserve"><value>Proposed change: {0} lines changed. Nothing has been saved yet.</value></data>
+  <data name="ContractDetail.Accept" xml:space="preserve"><value>Accept</value></data>
+  <data name="ContractDetail.AcceptAutomation" xml:space="preserve"><value>Accept the proposed AI edit</value></data>
+  <data name="ContractDetail.Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="ContractDetail.RejectAutomation" xml:space="preserve"><value>Reject the proposed AI edit</value></data>
+  <data name="ContractDetail.ApiKeyWarning" xml:space="preserve"><value>Configure your OpenAI API key in Settings to use AI editing.</value></data>
+  <data name="ContractDetail.GoToSettings" xml:space="preserve"><value>Go to Settings</value></data>
+  <data name="ContractDetail.ChatAutomation" xml:space="preserve"><value>Instruction for the AI assistant</value></data>
+  <data name="ContractDetail.ChatHelp" xml:space="preserve"><value>Describe the change you want. Press Enter to send, Shift+Enter for a new line.</value></data>
+  <data name="ContractDetail.Send" xml:space="preserve"><value>Send</value></data>
+  <data name="ContractDetail.SendAutomation" xml:space="preserve"><value>Send instruction to the AI assistant</value></data>
+  <data name="ContractDetail.BackToContracts" xml:space="preserve"><value>Back to Contracts</value></data>
+  <data name="ContractDetail.BackAutomation" xml:space="preserve"><value>Back to the Contracts list</value></data>
+  <data name="ContractDetail.ErrorInvalidSelection" xml:space="preserve"><value>This contract could not be opened. Select it again from the Contracts list.</value></data>
+  <data name="ContractDetail.ErrorOpen" xml:space="preserve"><value>We couldn't open this contract. Please try again.</value></data>
+  <data name="ContractDetail.ErrorMissing" xml:space="preserve"><value>This contract no longer exists. It may have been deleted.</value></data>
+  <data name="ContractDetail.ErrorLoad" xml:space="preserve"><value>We couldn't load this contract. Please try again.</value></data>
+  <data name="ContractDetail.ErrorTypeUnavailable" xml:space="preserve"><value>This contract type is no longer available for editing.</value></data>
+  <data name="ContractDetail.ErrorSelectClause" xml:space="preserve"><value>Select at least one clause before regenerating.</value></data>
+  <data name="ContractDetail.RegeneratedWithPlaceholders" xml:space="preserve"><value>The contract was regenerated, but some placeholders could not be filled and remain visible as {{...}}. Use the assistant to complete them.</value></data>
+  <data name="ContractDetail.Regenerated" xml:space="preserve"><value>Your changes were saved and the contract was regenerated.</value></data>
+  <data name="ContractDetail.ErrorRegenerateRejected" xml:space="preserve"><value>The contract could not be regenerated with the current settings.</value></data>
+  <data name="ContractDetail.ErrorRegenerate" xml:space="preserve"><value>We couldn't regenerate the contract. Please try again.</value></data>
+  <data name="ContractDetail.ErrorDuplicateMissing" xml:space="preserve"><value>We couldn't duplicate this contract because it no longer exists.</value></data>
+  <data name="ContractDetail.ErrorDuplicate" xml:space="preserve"><value>We couldn't duplicate the contract. Please try again.</value></data>
+  <data name="ContractDetail.ErrorGenerateBeforeChat" xml:space="preserve"><value>Generate the contract before asking for edits.</value></data>
+  <data name="ContractDetail.AiInstructionNotSent" xml:space="preserve"><value>The instruction was not sent. AI edits share the contract text with OpenAI.</value></data>
+  <data name="ContractDetail.ReviewProposedEdit" xml:space="preserve"><value>Review the proposed change below, then Accept or Reject it.</value></data>
+  <data name="ContractDetail.ErrorChatRejected" xml:space="preserve"><value>The assistant couldn't prepare this edit. Check your AI settings and try again.</value></data>
+  <data name="ContractDetail.ErrorChat" xml:space="preserve"><value>The assistant could not apply the edit. Please try again.</value></data>
+  <data name="ContractDetail.AiEditAppliedWithPlaceholders" xml:space="preserve"><value>The edit was applied. Some placeholders remain as {{...}} — ask the assistant to fill them in.</value></data>
+  <data name="ContractDetail.AiEditApplied" xml:space="preserve"><value>The edit was applied. The previous text is saved in version history.</value></data>
+  <data name="ContractDetail.ErrorAiEditRejected" xml:space="preserve"><value>The proposed edit could not be applied with the current contract state.</value></data>
+  <data name="ContractDetail.ErrorAiEdit" xml:space="preserve"><value>The assistant's edit could not be applied. Please try again.</value></data>
+  <data name="ContractDetail.AiEditDiscarded" xml:space="preserve"><value>The proposed edit was discarded. Nothing was changed.</value></data>
+  <data name="ContractDetail.VersionRestored" xml:space="preserve"><value>The earlier version was restored. The replaced text remains in version history.</value></data>
+  <data name="ContractDetail.ErrorRestoreRejected" xml:space="preserve"><value>That version cannot be restored in the current contract state.</value></data>
+  <data name="ContractDetail.ErrorRestore" xml:space="preserve"><value>We couldn't restore that version. Please try again.</value></data>
+  <data name="ContractDetail.ErrorGenerateBeforeExport" xml:space="preserve"><value>Generate the contract before exporting it.</value></data>
+  <data name="ContractDetail.ExportDialogTitle" xml:space="preserve"><value>Export contract as {0}</value></data>
+  <data name="ContractDetail.ExportDialogFilter" xml:space="preserve"><value>{0} document (*.{1})|*.{1}</value></data>
+  <data name="ContractDetail.ExportedTo" xml:space="preserve"><value>Exported to {0}</value></data>
+  <data name="ContractDetail.ExportOpenPrompt" xml:space="preserve"><value>The document was exported successfully. Open it now?</value></data>
+  <data name="ContractDetail.ExportComplete" xml:space="preserve"><value>Export complete</value></data>
+  <data name="ContractDetail.ErrorExportRejected" xml:space="preserve"><value>The export could not be completed with the current settings.</value></data>
+  <data name="ContractDetail.ErrorExport" xml:space="preserve"><value>We couldn't export the contract as {0}. Please try again.</value></data>
+  <data name="ContractDetail.ErrorLoadVersions" xml:space="preserve"><value>Could not load version history.</value></data>
+  <data name="ContractDetail.FileAvailable" xml:space="preserve"><value>File available</value></data>
+  <data name="ContractDetail.FileMissing" xml:space="preserve"><value>File moved or deleted</value></data>
+  <data name="ContractDetail.FileInvalidPath" xml:space="preserve"><value>Invalid path</value></data>
+  <data name="ContractDetail.VersionDetails" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="ContractDetail.VersionReasonAiEdit" xml:space="preserve"><value>AI edit</value></data>
+  <data name="ContractDetail.VersionReasonRegeneration" xml:space="preserve"><value>Regeneration</value></data>
+  <data name="ContractDetail.VersionReasonBeforeRevert" xml:space="preserve"><value>Before restore</value></data>
+  <data name="ContractDetail.VersionReasonOther" xml:space="preserve"><value>Earlier version</value></data>
+  <data name="ContractDetail.AiConsentMessage" xml:space="preserve"><value>AI edits share this contract's text with OpenAI for processing.&#xA;&#xA;Only continue if you are comfortable sending this document to OpenAI — for example, if it contains no privileged or confidential client material you are not permitted to share with a third-party service.&#xA;&#xA;Continue with AI editing?</value></data>
+  <data name="ContractDetail.AiConsentTitle" xml:space="preserve"><value>AI editing sends data to OpenAI</value></data>
+  <data name="ContractDetail.MetadataSeparator" xml:space="preserve"><value>  ·  </value></data>
+  <data name="Startup.Error.Title" xml:space="preserve"><value>DraftEngine could not start</value></data>
+  <data name="Startup.Error.Body" xml:space="preserve"><value>DraftEngine could not open its database. Your data was not changed. Restart the application; if the problem persists, contact support.</value></data>
+  <data name="Startup.Error.BodyRestored" xml:space="preserve"><value>The database upgrade could not be completed, so the pre-upgrade backup was restored. Your data is unchanged. Restart the application; if the problem persists, contact support.</value></data>
+  <data name="Startup.Error.DiagnosticsLabel" xml:space="preserve"><value>Diagnostics (version, Windows, .NET and error type only; no contract data)</value></data>
+  <data name="Startup.Error.CopyDiagnostics" xml:space="preserve"><value>Copy diagnostics</value></data>
+  <data name="Startup.Error.Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Startup.Error.DiagnosticsCopied" xml:space="preserve"><value>Diagnostics copied.</value></data>
+  <data name="Startup.Error.ClipboardUnavailable" xml:space="preserve"><value>The clipboard is unavailable.</value></data>
+  <data name="Wizard.JurisdictionDisclaimer" xml:space="preserve"><value>Clauses are generic templates and have not been adapted to the law of the selected jurisdiction.</value></data>
+  <data name="Settings.Profiles" xml:space="preserve"><value>AI providers</value></data>
+  <data name="Settings.ProfilesAutomation" xml:space="preserve"><value>AI provider profile</value></data>
+  <data name="Settings.AddProfile" xml:space="preserve"><value>New</value></data>
+  <data name="Settings.AddProfileAutomation" xml:space="preserve"><value>Add a new AI provider profile</value></data>
+  <data name="Settings.RemoveProfile" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings.RemoveProfileAutomation" xml:space="preserve"><value>Remove the selected AI provider profile</value></data>
+  <data name="Settings.ProfileName" xml:space="preserve"><value>Profile name</value></data>
+  <data name="Settings.ProfileNameAutomation" xml:space="preserve"><value>AI provider profile name</value></data>
+  <data name="Settings.ProviderPreset" xml:space="preserve"><value>Provider type</value></data>
+  <data name="Settings.ProviderPresetAutomation" xml:space="preserve"><value>AI provider type</value></data>
+  <data name="Settings.BaseUrl" xml:space="preserve"><value>Base URL</value></data>
+  <data name="Settings.BaseUrlDescription" xml:space="preserve"><value>OpenAI-compatible endpoint, usually ending in /v1/. Azure uses the deployment path; local servers need no key.</value></data>
+  <data name="Settings.FetchModels" xml:space="preserve"><value>Load models</value></data>
+  <data name="Settings.FetchModelsAutomation" xml:space="preserve"><value>Load the model list from the provider</value></data>
+  <data name="Settings.NewProfileName" xml:space="preserve"><value>New provider</value></data>
+  <data name="Settings.ModelsFetched" xml:space="preserve"><value>Loaded {0} model(s) from the provider.</value></data>
+  <data name="Settings.ErrorFetchModels" xml:space="preserve"><value>Could not load the model list. Check the base URL and key.</value></data>
+  <data name="Settings.PresetOpenAi" xml:space="preserve"><value>OpenAI / compatible</value></data>
+  <data name="Settings.PresetAzure" xml:space="preserve"><value>Azure OpenAI</value></data>
+  <data name="Settings.PresetOllama" xml:space="preserve"><value>Ollama (local)</value></data>
+  <data name="Settings.PresetLmStudio" xml:space="preserve"><value>LM Studio (local)</value></data>
+  <data name="Settings.PresetCustom" xml:space="preserve"><value>Custom endpoint</value></data>
+  <data name="About.PageTitle" xml:space="preserve"><value>About &amp; Help</value></data>
+  <data name="About.Subtitle" xml:space="preserve"><value>Version, help, privacy and licensing information.</value></data>
+  <data name="About.Tagline" xml:space="preserve"><value>DraftEngine drafts contracts locally from templates. Generation works fully offline and never requires an AI key.</value></data>
+  <data name="About.OpenLogs" xml:space="preserve"><value>Open log folder</value></data>
+  <data name="About.OpenData" xml:space="preserve"><value>Open data folder</value></data>
+  <data name="About.Diagnostics" xml:space="preserve"><value>Diagnostics</value></data>
+  <data name="About.DiagnosticsDescription" xml:space="preserve"><value>Version, Windows and .NET only. No contract data, paths or identifiers.</value></data>
+  <data name="About.CopyDiagnostics" xml:space="preserve"><value>Copy diagnostics</value></data>
+  <data name="About.CopyDiagnosticsAutomation" xml:space="preserve"><value>Copy version and OS diagnostics</value></data>
+  <data name="About.Privacy" xml:space="preserve"><value>Privacy summary</value></data>
+  <data name="About.PrivacyBody" xml:space="preserve"><value>Contracts, intake answers, chat history, settings and the API key stay on this computer and are encrypted with your Windows user profile. There is no telemetry, no account and no background upload. Update checks are on by default: one plain HTTPS request with the app version, no identifiers, and they can be turned off here.</value></data>
+  <data name="About.AiPrivacyBody" xml:space="preserve"><value>AI editing is optional. When you use it, the current contract text and your instruction are sent to the AI provider you configured. Enable “Hide party names and addresses from AI” in Settings to replace real party details with tokens before sending.</value></data>
+  <data name="About.Updates" xml:space="preserve"><value>Updates</value></data>
+  <data name="About.CheckUpdates" xml:space="preserve"><value>Check for updates</value></data>
+  <data name="About.License" xml:space="preserve"><value>License</value></data>
+  <data name="About.LicenseKeyLabel" xml:space="preserve"><value>License key</value></data>
+  <data name="About.LicenseKeyTooltip" xml:space="preserve"><value>Paste the signed license key you received</value></data>
+  <data name="About.ActivateLicense" xml:space="preserve"><value>Activate license</value></data>
+  <data name="Analyze.PageTitle" xml:space="preserve"><value>Analyze</value></data>
+  <data name="Analyze.ImportTitle" xml:space="preserve"><value>1. Import a contract</value></data>
+  <data name="Analyze.ImportDescription" xml:space="preserve"><value>DOCX or text-based PDF. Scanned PDFs need OCR, which is not supported yet.</value></data>
+  <data name="Analyze.PlaybookLabel" xml:space="preserve"><value>Contract type (playbook)</value></data>
+  <data name="Analyze.PlaybookAutomation" xml:space="preserve"><value>Playbook contract type</value></data>
+  <data name="Analyze.ChooseFileAutomation" xml:space="preserve"><value>Choose a contract file</value></data>
+  <data name="Analyze.Analyze" xml:space="preserve"><value>Analyze</value></data>
+  <data name="Analyze.AnalyzeAutomation" xml:space="preserve"><value>Re-analyze the current file</value></data>
+  <data name="Analyze.AiReview" xml:space="preserve"><value>AI review (optional)</value></data>
+  <data name="Analyze.AiReviewAutomation" xml:space="preserve"><value>Enable AI review</value></data>
+  <data name="Analyze.GroupedHint" xml:space="preserve"><value>Grouped by severity. Select a finding to highlight its quote.</value></data>
+  <data name="Analyze.ExportDocx" xml:space="preserve"><value>Export report (DOCX)</value></data>
+  <data name="Analyze.ExportPdf" xml:space="preserve"><value>Export report (PDF)</value></data>
+  <data name="Analyze.FindingsAutomation" xml:space="preserve"><value>Review findings</value></data>
+  <data name="Analyze.AiBadge" xml:space="preserve"><value>AI</value></data>
+  <data name="Analyze.Saved" xml:space="preserve"><value>Saved analyses</value></data>
+  <data name="Analyze.Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Analyze.ArchiveSelected" xml:space="preserve"><value>Archive selected</value></data>
+  <data name="Analyze.OpenSelected" xml:space="preserve"><value>Open selected analysis</value></data>
+  <data name="Analyze.Document" xml:space="preserve"><value>Document</value></data>
+  <data name="Analyze.DocumentAutomation" xml:space="preserve"><value>Imported contract text</value></data>
+  <data name="Analyze.SuggestedFix" xml:space="preserve"><value>Suggested fix</value></data>
+  <data name="Analyze.CopyFix" xml:space="preserve"><value>Copy suggested fix</value></data>
+  <data name="Clause.PageTitle" xml:space="preserve"><value>Clause Manager</value></data>
+  <data name="Clause.Subtitle" xml:space="preserve"><value>Create, edit and archive your clause templates.</value></data>
+  <data name="Clause.FilterType" xml:space="preserve"><value>Filter clauses by contract type</value></data>
+  <data name="Clause.FilterCategory" xml:space="preserve"><value>Filter clauses by category</value></data>
+  <data name="Clause.FilterSource" xml:space="preserve"><value>Filter clauses by source</value></data>
+  <data name="Clause.New" xml:space="preserve"><value>+ New</value></data>
+  <data name="Clause.NewAutomation" xml:space="preserve"><value>Create a new clause</value></data>
+  <data name="Clause.Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Clause.EditAutomation" xml:space="preserve"><value>Edit the selected clause</value></data>
+  <data name="Clause.Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Clause.DuplicateAutomation" xml:space="preserve"><value>Duplicate the selected clause</value></data>
+  <data name="Clause.Archive" xml:space="preserve"><value>Archive</value></data>
+  <data name="Clause.ArchiveAutomation" xml:space="preserve"><value>Archive the selected clause</value></data>
+  <data name="Clause.ListAutomation" xml:space="preserve"><value>Clause list</value></data>
+  <data name="Clause.Empty" xml:space="preserve"><value>No clauses yet — create your first one.</value></data>
+  <data name="Clause.NewLong" xml:space="preserve"><value>+ New Clause</value></data>
+  <data name="Clause.TitleLabel" xml:space="preserve"><value>Title</value></data>
+  <data name="Clause.TitleAutomation" xml:space="preserve"><value>Clause title</value></data>
+  <data name="Clause.CategoryLabel" xml:space="preserve"><value>Category</value></data>
+  <data name="Clause.CategoryAutomation" xml:space="preserve"><value>Clause category</value></data>
+  <data name="Clause.BodyLabel" xml:space="preserve"><value>Body template</value></data>
+  <data name="Clause.BodyAutomation" xml:space="preserve"><value>Clause body template</value></data>
+  <data name="Clause.Optional" xml:space="preserve"><value>Optional clause</value></data>
+  <data name="Clause.OptionalBadge" xml:space="preserve"><value>Optional</value></data>
+  <data name="Clause.ColumnDetails" xml:space="preserve"><value>Details</value></data>
+  <data name="Clause.OptionalAutomation" xml:space="preserve"><value>Mark clause as optional</value></data>
+  <data name="Clause.Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Clause.CancelAutomation" xml:space="preserve"><value>Discard changes</value></data>
+  <data name="Clause.Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Clause.SaveAutomation" xml:space="preserve"><value>Save clause</value></data>
+  <data name="Clause.TryAgain" xml:space="preserve"><value>Try again</value></data>
+  <data name="Clause.TryAgainAutomation" xml:space="preserve"><value>Retry loading clauses</value></data>
+  <data name="License.WindowTitle" xml:space="preserve"><value>Activate DraftEngine</value></data>
+  <data name="License.Heading" xml:space="preserve"><value>Activate DraftEngine</value></data>
+  <data name="License.Description" xml:space="preserve"><value>Paste the signed license key you received. Activation is verified offline on this computer; no account or network connection is needed.</value></data>
+  <data name="License.KeyLabel" xml:space="preserve"><value>License key</value></data>
+  <data name="License.KeyAutomation" xml:space="preserve"><value>License key</value></data>
+  <data name="License.Quit" xml:space="preserve"><value>Quit</value></data>
+  <data name="License.QuitAutomation" xml:space="preserve"><value>Quit DraftEngine</value></data>
+  <data name="License.Activate" xml:space="preserve"><value>Activate</value></data>
+  <data name="License.ActivateAutomation" xml:space="preserve"><value>Activate license</value></data>
+  <data name="License.PasteKey" xml:space="preserve"><value>Paste the license key you received.</value></data>
+  <data name="License.ActivationFailed" xml:space="preserve"><value>The license could not be activated. Check the key and try again.</value></data>
+  <data name="Update.Banner" xml:space="preserve"><value>Version {0} is available.</value></data>
+  <data name="Update.WhatsNew" xml:space="preserve"><value>What's new</value></data>
+  <data name="Update.WhatsNewAutomation" xml:space="preserve"><value>Show the release notes</value></data>
+  <data name="Update.Install" xml:space="preserve"><value>Update</value></data>
+  <data name="Update.InstallAutomation" xml:space="preserve"><value>Download and install the update</value></data>
+  <data name="Update.Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Update.LaterAutomation" xml:space="preserve"><value>Remind me later</value></data>
+  <data name="Update.Skip" xml:space="preserve"><value>Skip this version</value></data>
+  <data name="Update.SkipAutomation" xml:space="preserve"><value>Skip this version</value></data>
+  <data name="Update.AboutBadgeAutomation" xml:space="preserve"><value>Update available</value></data>
+  <data name="Update.ConfirmTitle" xml:space="preserve"><value>Install update</value></data>
+  <data name="Update.ConfirmBody" xml:space="preserve"><value>DraftEngine will close, the installer will run and the app will restart. A database snapshot is saved first. Install version {0} now?</value></data>
+  <data name="Update.Installing" xml:space="preserve"><value>Installing…</value></data>
+  <data name="Update.Cancelled" xml:space="preserve"><value>Update cancelled. Nothing was changed.</value></data>
+  <data name="Update.Skipped" xml:space="preserve"><value>This version will not be offered again.</value></data>
+  <data name="Update.UpToDate" xml:space="preserve"><value>You are running the latest version.</value></data>
+  <data name="Update.Checking" xml:space="preserve"><value>Checking for updates…</value></data>
+  <data name="Update.LastCheckedNever" xml:space="preserve"><value>Never checked for updates.</value></data>
+  <data name="Update.LastCheckedAt" xml:space="preserve"><value>Last checked: {0}</value></data>
+  <data name="Update.ChecksOn" xml:space="preserve"><value>Automatic update checks are on.</value></data>
+  <data name="Update.ChecksOff" xml:space="preserve"><value>Automatic update checks are off.</value></data>
+  <data name="Update.ErrorTitle" xml:space="preserve"><value>Update</value></data>
+  <data name="Update.Error.Disabled" xml:space="preserve"><value>Update checks are turned off.</value></data>
+  <data name="Update.Error.Offline" xml:space="preserve"><value>Could not reach the update server. Check your connection and try again.</value></data>
+  <data name="Update.Error.Timeout" xml:space="preserve"><value>The update server did not respond in time. Try again later.</value></data>
+  <data name="Update.Error.NotFound" xml:space="preserve"><value>No update manifest was found at the configured address.</value></data>
+  <data name="Update.Error.Http" xml:space="preserve"><value>The update server returned an error. Try again later.</value></data>
+  <data name="Update.Error.Malformed" xml:space="preserve"><value>The update manifest is malformed and was ignored.</value></data>
+  <data name="Update.Error.Schema" xml:space="preserve"><value>The update manifest uses an unsupported schema.</value></data>
+  <data name="Update.Error.Signature" xml:space="preserve"><value>The update could not be verified and was ignored.</value></data>
+  <data name="Update.Error.Downgrade" xml:space="preserve"><value>The offered version is older than the installed one; it was refused.</value></data>
+  <data name="Update.Error.BlockedHost" xml:space="preserve"><value>The update points at an address that is not allowed.</value></data>
+  <data name="Update.Error.Hash" xml:space="preserve"><value>The downloaded installer does not match its checksum. It was deleted.</value></data>
+  <data name="Update.Error.Truncated" xml:space="preserve"><value>The download was incomplete. It was deleted; please try again.</value></data>
+  <data name="Update.Error.DiskFull" xml:space="preserve"><value>There is not enough disk space to download the update.</value></data>
+  <data name="Update.Error.Authenticode" xml:space="preserve"><value>The downloaded installer is not validly signed.</value></data>
+  <data name="Update.Error.Snapshot" xml:space="preserve"><value>The database snapshot failed, so the update was not started.</value></data>
+  <data name="Update.Error.Launch" xml:space="preserve"><value>The installer could not be started. DraftEngine is still running.</value></data>
+  <data name="Update.Error.Cancelled" xml:space="preserve"><value>The update was cancelled.</value></data>
+  <data name="Update.Error.Generic" xml:space="preserve"><value>The update could not be completed. Try again later.</value></data>
+  <data name="Settings.UpdatesSection" xml:space="preserve"><value>Updates</value></data>
+  <data name="Settings.AutomaticUpdateChecks" xml:space="preserve"><value>Check for updates automatically</value></data>
+  <data name="Settings.AutomaticUpdateChecksDescription" xml:space="preserve"><value>One HTTPS request at most once a day, sending only the app version. Nothing is downloaded or installed without your click.</value></data>
+  <data name="Settings.IncludeBetaVersions" xml:space="preserve"><value>Include beta versions</value></data>
+  <data name="Settings.CheckNow" xml:space="preserve"><value>Check now</value></data>
+  <data name="Settings.CheckNowAutomation" xml:space="preserve"><value>Check for updates now</value></data>
+  <data name="Onboarding.Step1.Bullet4" xml:space="preserve"><value>Update checks are on by default: one plain HTTPS request with the app version, no identifiers, and can be turned off in Settings.</value></data>
+  <data name="Onboarding.Profile.Title" xml:space="preserve"><value>How will you use DraftEngine?</value></data>
+  <data name="Onboarding.Profile.Description" xml:space="preserve"><value>Choose a profile to show the pages you need. You can change it later in Settings.</value></data>
+  <data name="Onboarding.Profile.Lawyer.Title" xml:space="preserve"><value>Lawyer</value></data>
+  <data name="Onboarding.Profile.Lawyer.Description" xml:space="preserve"><value>Full drafting toolkit, analysis and the clause library.</value></data>
+  <data name="Onboarding.Profile.Business.Title" xml:space="preserve"><value>Business</value></data>
+  <data name="Onboarding.Profile.Business.Description" xml:space="preserve"><value>Draft and review agreements without clause-library tools, with a not-legal-advice notice.</value></data>
+  <data name="Onboarding.Profile.Mediator.Title" xml:space="preserve"><value>Mediator</value></data>
+  <data name="Onboarding.Profile.Mediator.Description" xml:space="preserve"><value>Shared drafting pages, with a mediation workspace planned.</value></data>
+  <data name="Profile.Notice.NotLegalAdvice" xml:space="preserve"><value>DraftEngine provides general information and drafting help, not legal advice. Have important agreements reviewed by a qualified lawyer.</value></data>
+  <data name="Dashboard.MediationPlanned" xml:space="preserve"><value>A dedicated mediation workspace is planned. For now, the shared drafting and analysis pages are available.</value></data>
+  <data name="Settings.Profile.Title" xml:space="preserve"><value>Profile</value></data>
+  <data name="Settings.Profile.Description" xml:space="preserve"><value>Choose which pages DraftEngine shows. Hiding a page never deletes its data.</value></data>
+  <data name="Settings.Profile.Lawyer" xml:space="preserve"><value>Lawyer</value></data>
+  <data name="Settings.Profile.Business" xml:space="preserve"><value>Business</value></data>
+  <data name="Settings.Profile.Mediator" xml:space="preserve"><value>Mediator</value></data>
+  <data name="Settings.ProfileChanged" xml:space="preserve"><value>Profile updated. The sidebar now shows the pages for {0}.</value></data>
+  <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>This data was protected under a different Windows account and cannot be opened here. Restore it from a portable backup.</value></data>
+  <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
+  <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exported to {0}. The export history could not be updated.</value></data>
+  <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Manage Countries in Settings</value></data>
+</root>

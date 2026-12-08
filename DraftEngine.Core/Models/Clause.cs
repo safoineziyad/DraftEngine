@@ -7,6 +7,7 @@ public class Clause
 {
     public int Id { get; set; }
     public string ContractType { get; set; } = string.Empty;
+    public string LanguageCode { get; set; } = "en";
     public string Category { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public string BodyTemplate { get; set; } = string.Empty;

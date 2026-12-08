@@ -30,7 +30,7 @@ public interface IContractService
     /// AI polishing runs only when <paramref name="useAiPolish"/> is true (and an AI service is
     /// configured). Returns the assembled document text.
     /// </summary>
-    Task<string> GenerateContractAsync(int contractId, List<int> selectedClauseIds, bool useAiPolish = false);
+    Task<string> GenerateContractAsync(int contractId, List<int> selectedClauseIds, bool useAiPolish = false, string? languageCode = null);
 
     /// <summary>
     /// Applies a natural-language edit to the stored contract text via AI, records the chat

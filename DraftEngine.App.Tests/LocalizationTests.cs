@@ -374,7 +374,7 @@ public sealed class LocalizationTests : IDisposable
             return Task.CompletedTask;
         }
 
-        public Task<string> GenerateContractAsync(int contractId, List<int> selectedClauseIds, bool useAiPolish = false) =>
+        public Task<string> GenerateContractAsync(int contractId, List<int> selectedClauseIds, bool useAiPolish = false, string? languageCode = null) =>
             Task.FromResult(string.Empty);
 
         public Task<string> ApplyChatEditAsync(int contractId, string userInstruction) =>

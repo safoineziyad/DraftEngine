@@ -129,6 +129,13 @@
   <data name="Settings.OpenAiSection" xml:space="preserve"><value>OpenAI</value></data>
   <data name="Settings.EncryptionWarning" xml:space="preserve"><value>Contract data is encrypted with your Windows user profile. Do not reset your Windows password or copy the database to another Windows account — the data will be unreadable. If you plan to change Windows users, export all contracts to DOCX/PDF first.</value></data>
   <data name="Settings.PrivacyAndDataHandling" xml:space="preserve"><value>Privacy and data handling</value></data>
+  <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic (Claude)</value></data>
+  <data name="Settings.ManageCountries" xml:space="preserve"><value>Manage countries</value></data>
+  <data name="Settings.ManageCountriesDescription" xml:space="preserve"><value>Add countries that are missing from the built-in list. They are saved with your settings.</value></data>
+  <data name="Settings.CountryName" xml:space="preserve"><value>Country name</value></data>
+  <data name="Settings.AddCountry" xml:space="preserve"><value>Add</value></data>
+  <data name="Settings.DeleteCountry" xml:space="preserve"><value>Delete</value></data>
+  <data name="Wizard.ArabicEnglishNotice" xml:space="preserve"><value>Notice: contract templates are currently only available in English. The generated document will be in English.</value></data>
   <data name="Settings.DataHandling" xml:space="preserve"><value>How your data is handled: when you use AI features (chat edits and AI polish), the contract text, your instructions and the intake answers are transmitted to OpenAI for processing. Contract content and chat history are stored encrypted on this computer. Do not use AI features for privileged or confidential client material you are not permitted to share with a third-party service.</value></data>
   <data name="Settings.ApiKey" xml:space="preserve"><value>API key</value></data>
   <data name="Settings.ApiKeyTooltip" xml:space="preserve"><value>OpenAI API key</value></data>

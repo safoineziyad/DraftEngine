@@ -29,7 +29,7 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
-            <Border Background="{DynamicResource PanelBrush}" CornerRadius="6" Padding="10,8" Margin="0,10,0,0"
+            <Border Background="{DynamicResource PanelBrush}" CornerRadius="2" Padding="10,8" Margin="0,10,0,0"
                     Visibility="{Binding HasProfileConfirmation, Converter={StaticResource BoolToVis}}">
                 <TextBlock Text="{Binding ProfileConfirmation}" TextWrapping="Wrap"
                            Style="{StaticResource SecondaryTextStyle}" />

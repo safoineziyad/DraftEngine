@@ -12,8 +12,8 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <Grid MaxWidth="1040" HorizontalAlignment="Left">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <Grid MaxWidth="1040" HorizontalAlignment="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="16" />
@@ -38,8 +38,8 @@
             <!-- Left column: Language -->
             <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.Language}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.Language, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Settings.LanguageDescription}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
                     <ComboBox ItemsSource="{Binding SupportedLanguages}"
@@ -55,8 +55,8 @@
             <!-- Right column: Theme -->
             <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.Theme}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.Theme, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Settings.ThemeDescription}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
                     <ComboBox ItemsSource="{Binding ThemeOptions}"
@@ -77,16 +77,10 @@
             <!-- Left column: AI providers (row 3) -->
             <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.OpenAiSection}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.OpenAiSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Settings.EncryptionWarning}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,4" />
-                    <Expander Header="{loc:T Settings.PrivacyAndDataHandling}" Margin="0,0,0,8"
-                              Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12">
-                        <TextBlock Text="{loc:T Settings.DataHandling}"
-                                   Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
-                    </Expander>
-
                     <!-- Provider profiles -->
                     <TextBlock Text="{loc:T Settings.Profiles}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,4" />
                     <Grid Margin="0,0,0,8">
@@ -234,14 +228,23 @@
                     </Grid>
                     <TextBlock Text="{loc:T Settings.ModelDescription}"
                                Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
+
+                    <!-- Secondary help text lives as a quiet footer link, not a stock expander. -->
+                    <Separator Margin="0,12,0,8" Background="{DynamicResource BorderSubtleBrush}"
+                               BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    <Expander Header="{loc:T Settings.PrivacyAndDataHandling}"
+                              Style="{StaticResource FooterDisclosureStyle}">
+                        <TextBlock Text="{loc:T Settings.DataHandling}"
+                                   Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" />
+                    </Expander>
                 </StackPanel>
             </Border>
 
             <!-- Right column: Updates (row 3) -->
             <Border Grid.Row="3" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.UpdatesSection}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.UpdatesSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <CheckBox Content="{loc:T Settings.AutomaticUpdateChecks}"
                               IsChecked="{Binding Updates.AutomaticChecksEnabled, Mode=TwoWay}"
                               AutomationProperties.Name="{loc:T Settings.AutomaticUpdateChecks}"
@@ -268,8 +271,8 @@
             <!-- Row 4: Privacy (left) + Contract defaults (right) -->
             <Border Grid.Row="4" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.PrivacySection}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.PrivacySection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Settings.PrivacyDescription}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
                     <CheckBox Content="{loc:T Settings.HidePartyNames}"
@@ -290,8 +293,8 @@
 
             <Border Grid.Row="4" Grid.Column="2" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.ContractDefaults}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.ContractDefaults, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Settings.ContractDefaultsDescription}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,12" />
 
@@ -341,14 +344,58 @@
                                        Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
                         </StackPanel>
                     </Grid>
+
+                    <!-- Manage countries: user-defined entries, added and removed here. -->
+                    <Separator Margin="0,12,0,10" Background="{DynamicResource BorderSubtleBrush}"
+                               BorderBrush="{DynamicResource BorderSubtleBrush}" />
+                    <TextBlock Text="{loc:T Settings.ManageCountries, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{loc:T Settings.ManageCountriesDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0"
+                                 Text="{Binding NewCountryName, UpdateSourceTrigger=PropertyChanged}"
+                                 AutomationProperties.Name="{loc:T Settings.CountryName}"
+                                 ToolTip="{loc:T Settings.CountryName}" />
+                        <Button Grid.Column="1" Content="{loc:T Settings.AddCountry}"
+                                Margin="8,0,0,0" Padding="12,0"
+                                Command="{Binding AddCountryCommand}"
+                                AutomationProperties.Name="{loc:T Settings.AddCountry}" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding CustomCountries}" Margin="0,8,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,0,0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="{Binding}" VerticalAlignment="Center"
+                                               FontSize="13" TextTrimming="CharacterEllipsis"
+                                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                                    <Button Grid.Column="1" Content="{loc:T Settings.DeleteCountry}"
+                                            Padding="10,0" FontSize="12"
+                                            Style="{StaticResource QuietButtonStyle}"
+                                            Command="{Binding DataContext.DeleteCountryCommand,
+                                                              RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="{loc:T Settings.DeleteCountry}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
                 </StackPanel>
             </Border>
 
             <!-- Row 5: Backup/data safety spans both columns -->
             <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
-                    <TextBlock Text="{loc:T Settings.BackupSection}" FontWeight="SemiBold" FontSize="14"
-                               Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{loc:T Settings.BackupSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
                     <TextBlock Text="{loc:T Settings.BackupDescription}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
 
@@ -404,7 +451,7 @@
 
                     <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"
                                 Visibility="{Binding IsDirty, Converter={StaticResource BoolToVis}}">
-                        <Border Width="8" Height="8" CornerRadius="4" Background="{DynamicResource AccentBrush}" />
+                        <Border Width="8" Height="8" CornerRadius="2" Background="{DynamicResource AccentBrush}" />
                         <TextBlock Text="{loc:T Settings.UnsavedChanges}" Style="{StaticResource SecondaryTextStyle}" Margin="8,0,0,0" />
                     </StackPanel>
 

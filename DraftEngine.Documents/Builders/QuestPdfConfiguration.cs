@@ -1,3 +1,5 @@
+using System.Reflection;
+using QuestPDF.Drawing;
 using QuestPDF.Infrastructure;
 
 namespace DraftEngine.Documents.Builders;
@@ -7,6 +9,7 @@ namespace DraftEngine.Documents.Builders;
 /// QuestPDF requires its license to be configured before the first document is generated;
 /// system fonts are re-enabled because DraftEngine is Windows-only and the Georgia body font
 /// is a Windows system font (disabled by default since QuestPDF 2026.9).
+/// Bundled Arabic fonts (Amiri) are also registered from embedded resources.
 /// </summary>
 internal static class QuestPdfConfiguration
 {
@@ -25,6 +28,22 @@ internal static class QuestPdfConfiguration
         // Community license is intentional: DraftEngine is a free, non-commercial project.
         QuestPDF.Settings.License = LicenseType.Community;
         QuestPDF.Settings.UseSystemFonts = true;
+
+        var assembly = Assembly.GetExecutingAssembly();
+        foreach (var resourceName in assembly.GetManifestResourceNames())
+        {
+            if (!resourceName.EndsWith(".ttf", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            using var stream = assembly.GetManifestResourceStream(resourceName);
+            if (stream is not null)
+            {
+                FontManager.RegisterFont(stream);
+            }
+        }
+
         return true;
     }
 }

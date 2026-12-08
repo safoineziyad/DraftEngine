@@ -48,6 +48,7 @@ public class ContractService : IContractService
 
     private readonly IDatabaseContextFactory _databaseFactory;
     private readonly IFieldService _fieldService;
+    private readonly IClauseService? _clauseService;
     private readonly IContractAiService? _aiService;
     private readonly IAiRedactionService? _redaction;
     private readonly ILogger<ContractService>? _logger;
@@ -60,12 +61,15 @@ public class ContractService : IContractService
     /// and chat edits report a friendly "add your API key" message.
     /// </param>
     /// <param name="logger">Optional logger.</param>
+    /// <param name="redaction">Optional AI redaction service.</param>
+    /// <param name="clauseService">Optional clause service for language-aware clause resolution.</param>
     public ContractService(
         IDatabaseContextFactory databaseFactory,
         IFieldService fieldService,
         IContractAiService? aiService = null,
         ILogger<ContractService>? logger = null,
-        IAiRedactionService? redaction = null)
+        IAiRedactionService? redaction = null,
+        IClauseService? clauseService = null)
     {
         ArgumentNullException.ThrowIfNull(databaseFactory);
         ArgumentNullException.ThrowIfNull(fieldService);
@@ -74,6 +78,7 @@ public class ContractService : IContractService
         _aiService = aiService;
         _logger = logger;
         _redaction = redaction;
+        _clauseService = clauseService;
     }
 
     /// <inheritdoc />
@@ -196,8 +201,13 @@ public class ContractService : IContractService
     public async Task<string> GenerateContractAsync(
         int contractId,
         List<int> selectedClauseIds,
-        bool useAiPolish = false)
+        bool useAiPolish = false,
+        string? languageCode = null)
     {
+        var effectiveLanguage = string.IsNullOrWhiteSpace(languageCode)
+            ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            : languageCode.Trim().ToLowerInvariant();
+
         using var database = _databaseFactory.CreateContext();
 
         var contract = await database.Set<Contract>()
@@ -214,6 +224,21 @@ public class ContractService : IContractService
             await SyncSelectionAsync(database, contract, selectedClauseIds);
             await database.SaveChangesAsync();
         }
+        else if (!contract.ContractClauses.Any(cc => cc.Selected) && _clauseService is not null)
+        {
+            var languageClauses = await _clauseService.GetClausesByContractTypeAsync(
+                contract.ContractType,
+                effectiveLanguage);
+            var defaultIds = languageClauses
+                .Where(c => c.IsDefaultSelected)
+                .Select(c => c.Id)
+                .ToList();
+            if (defaultIds.Count > 0)
+            {
+                await SyncSelectionAsync(database, contract, defaultIds);
+                await database.SaveChangesAsync();
+            }
+        }
 
         var selectedClauses = await database.Set<ContractClause>()
             .Include(cc => cc.Clause)
@@ -222,7 +247,7 @@ public class ContractService : IContractService
             .ToListAsync();
 
         var fieldValues = await LoadFieldValuesAsync(database, contract);
-        var documentText = BuildDocument(contract, selectedClauses, fieldValues);
+        var documentText = BuildDocument(contract, selectedClauses, fieldValues, effectiveLanguage);
 
         if (documentText.Contains("{{", StringComparison.Ordinal))
         {
@@ -1017,7 +1042,8 @@ public class ContractService : IContractService
     private string BuildDocument(
         Contract contract,
         IReadOnlyList<ContractClause> selectedClauses,
-        Dictionary<string, string> fieldValues)
+        Dictionary<string, string> fieldValues,
+        string languageCode)
     {
         var builder = new StringBuilder();
         var definition = ContractTypeRegistry.GetByDisplayName(contract.ContractType);
@@ -1025,7 +1051,7 @@ public class ContractService : IContractService
         builder.AppendLine(string.IsNullOrWhiteSpace(contract.Title) ? "Contract" : contract.Title.Trim());
         builder.AppendLine();
         builder.AppendLine(_fieldService.ReplacePlaceholders(
-            ContractContentBuilder.BuildPreambleTemplate(definition), fieldValues));
+            ContractContentBuilder.BuildPreambleTemplate(definition, languageCode), fieldValues));
         builder.AppendLine();
 
         var number = 1;
@@ -1045,7 +1071,7 @@ public class ContractService : IContractService
         }
 
         builder.AppendLine(_fieldService.ReplacePlaceholders(
-            ContractContentBuilder.BuildSignatureBlockTemplate(definition), fieldValues));
+            ContractContentBuilder.BuildSignatureBlockTemplate(definition, languageCode), fieldValues));
 
         return builder.ToString();
     }

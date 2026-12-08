@@ -202,7 +202,7 @@ public class ContractEditingViewModelTests
         public Task<Contract?> UpdateAsync(Contract contract) => Task.FromResult<Contract?>(contract);
         public Task DeleteAsync(int id) => Task.CompletedTask;
 
-        public Task<string> GenerateContractAsync(int contractId, List<int> selectedClauseIds, bool useAiPolish = false)
+        public Task<string> GenerateContractAsync(int contractId, List<int> selectedClauseIds, bool useAiPolish = false, string? languageCode = null)
         {
             _calls.Add("generate");
             GeneratedClauseIds = selectedClauseIds;
@@ -295,8 +295,8 @@ public class ContractEditingViewModelTests
 
         public StubClauseService(params Clause[] clauses) => _clauses = clauses.ToList();
 
-        public Task<List<Clause>> GetClausesByContractTypeAsync(string contractType) => Task.FromResult(_clauses);
-        public Task<List<Clause>> GetDefaultSelectedClausesAsync(string contractType) => Task.FromResult(new List<Clause>());
+        public Task<List<Clause>> GetClausesByContractTypeAsync(string contractType, string languageCode = "en") => Task.FromResult(_clauses);
+        public Task<List<Clause>> GetDefaultSelectedClausesAsync(string contractType, string languageCode = "en") => Task.FromResult(new List<Clause>());
     }
 
     private sealed class StubNavigationService : INavigationService

@@ -9,6 +9,6 @@ namespace DraftEngine.Core.Interfaces;
 /// </summary>
 public interface IClauseService
 {
-    Task<List<Clause>> GetClausesByContractTypeAsync(string contractType);
-    Task<List<Clause>> GetDefaultSelectedClausesAsync(string contractType);
+    Task<List<Clause>> GetClausesByContractTypeAsync(string contractType, string languageCode = "en");
+    Task<List<Clause>> GetDefaultSelectedClausesAsync(string contractType, string languageCode = "en");
 }

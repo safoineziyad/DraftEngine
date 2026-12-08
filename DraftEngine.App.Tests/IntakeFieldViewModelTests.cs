@@ -99,6 +99,48 @@ public sealed class IntakeFieldViewModelTests
     }
 
     [Fact]
+    public void CustomCountries_AreMergedIntoThePicker_WithoutDuplicates()
+    {
+        var field = new IntakeFieldViewModel(
+            "GoverningLaw", "Governing law", IntakeFieldKind.Jurisdiction, isRequired: true,
+            localization: Localization, defaultCountryCode: "US",
+            customCountries: new[] { "Atlantis", "Atlantis", "Germany" });
+
+        Assert.Contains(field.FilteredCountries, country => country.Code == "Atlantis");
+        Assert.Single(field.FilteredCountries, country => country.Code == "Atlantis");
+        Assert.DoesNotContain(field.FilteredCountries, country => country.Code == "Germany");
+        Assert.Single(field.FilteredCountries, country => country.Code == "DE");
+    }
+
+    [Fact]
+    public void CustomCountry_CanBeSelectedAndIsUsedInTheClauseValue()
+    {
+        var field = new IntakeFieldViewModel(
+            "GoverningLaw", "Governing law", IntakeFieldKind.Jurisdiction, isRequired: true,
+            localization: Localization, defaultCountryCode: "US", customCountries: new[] { "Atlantis" });
+
+        field.CountrySearch = "atla";
+        var custom = Assert.Single(field.FilteredCountries);
+        field.SelectedCountry = custom;
+
+        Assert.True(field.IsValid);
+        Assert.Equal("Atlantis", field.CountryCode);
+        Assert.Equal("Atlantis", field.EffectiveValue);
+    }
+
+    [Fact]
+    public void TrySelectCountry_MatchesCustomNames_ForDraftRestore()
+    {
+        var field = new IntakeFieldViewModel(
+            "GoverningLaw", "Governing law", IntakeFieldKind.Jurisdiction, isRequired: true,
+            localization: Localization, defaultCountryCode: "US", customCountries: new[] { "Atlantis" });
+
+        Assert.True(field.TrySelectCountry("Atlantis"));
+        Assert.Equal("Atlantis", field.CountryCode);
+        Assert.False(field.TrySelectCountry("California"));
+    }
+
+    [Fact]
     public void CountryField_UsesTheIsoCodeAsItsValue()
     {
         var field = new IntakeFieldViewModel(

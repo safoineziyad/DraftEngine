@@ -122,7 +122,10 @@ public partial class MainViewModel : ObservableObject
         UpdateFlowViewModel? updateFlow = null,
         ILocalizationService? localization = null,
         SensitiveDataInterceptor? sensitiveData = null,
-        IProfileService? profileService = null)
+        IProfileService? profileService = null,
+        // Legacy parameter kept for profile-mode callers: IUpdateService no longer exists after
+        // the signed-update refactor, so the update flow is supplied through updateFlow instead.
+        object? updateService = null)
     {
         _navigation = navigation;
         _sensitiveData = sensitiveData;

@@ -99,6 +99,45 @@ public static class CountryCatalog
     }
 
     /// <summary>
+    /// Combines the bundled catalog with country names the user added under Manage countries.
+    /// Each custom name becomes its own entry whose <see cref="CountryInfo.Code"/> is the name
+    /// itself, so the value round-trips through <see cref="JurisdictionResolver.Compose"/>. Names
+    /// that already match a bundled country in any supported language (or an earlier custom name)
+    /// are skipped, and the result is sorted for the active culture.
+    /// </summary>
+    public static IReadOnlyList<CountryInfo> WithCustom(IEnumerable<string>? customNames, CultureInfo? culture)
+    {
+        var combined = new List<CountryInfo>(All);
+        foreach (var rawName in customNames ?? Enumerable.Empty<string>())
+        {
+            var name = rawName?.Trim();
+            if (string.IsNullOrEmpty(name))
+            {
+                continue;
+            }
+
+            var alreadyListed = combined.Any(country =>
+                string.Equals(country.Code, name, StringComparison.OrdinalIgnoreCase) ||
+                country.Names.Values.Any(value => string.Equals(value, name, StringComparison.OrdinalIgnoreCase)));
+            if (alreadyListed)
+            {
+                continue;
+            }
+
+            var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["en"] = name,
+                ["fr"] = name,
+                ["ar"] = name,
+                ["es"] = name,
+            };
+            combined.Add(new CountryInfo(name, names));
+        }
+
+        return Sort(combined, culture);
+    }
+
+    /// <summary>
     /// Type-ahead search over codes and localized names. Matching ignores case and diacritics;
     /// a country matches when its name starts with the query or a word in the name does.
     /// </summary>

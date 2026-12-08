@@ -11,9 +11,6 @@ public enum AiProviderPreset
     /// <summary>Any OpenAI-compatible endpoint (OpenAI itself, gateways, hosted proxies).</summary>
     OpenAiCompatible,
 
-    /// <summary>Anthropic Claude API (https://api.anthropic.com/v1/).</summary>
-    Anthropic,
-
     /// <summary>Azure OpenAI: <c>api-key</c> header and a per-deployment path in the base URL.</summary>
     AzureOpenAi,
 
@@ -25,6 +22,10 @@ public enum AiProviderPreset
 
     /// <summary>Custom endpoint; behaves like <see cref="OpenAiCompatible"/> but has no default URL.</summary>
     Custom,
+
+    /// <summary>Anthropic (Claude): <c>x-api-key</c> header and an API version header. Kept last so
+    /// the numeric values of the other members stay stable.</summary>
+    Anthropic,
 }
 
 /// <summary>

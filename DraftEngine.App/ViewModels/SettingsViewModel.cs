@@ -83,7 +83,7 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>Preset choices with localized display names.</summary>
     public IReadOnlyList<AiPresetChoice> PresetOptions { get; }
 
-    /// <summary>Profile currently being edited.</summary>
+    /// <summary>AI provider profile currently being edited (distinct from the user profile).</summary>
     [ObservableProperty]
     private AiProfile? selectedAiProfile;
 
@@ -99,11 +99,11 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool isFetchingModels;
 
-    /// <summary>Countries offered as the default governing law, sorted for the active culture.</summary>
-    public IReadOnlyList<DraftEngine.Core.Data.CountryInfo> GoverningLawOptions { get; } =
-        DraftEngine.Core.Data.CountryCatalog.Sort(
-            DraftEngine.Core.Data.CountryCatalog.All,
-            System.Globalization.CultureInfo.CurrentCulture);
+    /// <summary>
+    /// Countries offered as the default governing law: the bundled catalog plus the countries the
+    /// user added under Manage countries, merged without duplicates and sorted for the active culture.
+    /// </summary>
+    public System.Collections.ObjectModel.ObservableCollection<DraftEngine.Core.Data.CountryInfo> GoverningLawOptions { get; } = new();
 
     /// <summary>Subdivisions offered for the selected default country.</summary>
     public System.Collections.ObjectModel.ObservableCollection<string> GoverningLawSubdivisions { get; } = new();
@@ -254,7 +254,6 @@ public partial class SettingsViewModel : ObservableObject
             new AiPresetChoice(AiProviderPreset.Ollama, "Settings.PresetOllama", _localization),
             new AiPresetChoice(AiProviderPreset.AzureOpenAi, "Settings.PresetAzure", _localization),
             new AiPresetChoice(AiProviderPreset.LmStudio, "Settings.PresetLmStudio", _localization),
-            new AiPresetChoice(AiProviderPreset.Anthropic, "Settings.PresetAnthropic", _localization),
             new AiPresetChoice(AiProviderPreset.Custom, "Settings.PresetCustom", _localization),
         ];
         ThemeOptions =
@@ -710,6 +709,9 @@ public partial class SettingsViewModel : ObservableObject
                 UpdateIncludeBeta = _settingsService.Current.UpdateIncludeBeta,
                 SkippedUpdateVersion = _settingsService.Current.SkippedUpdateVersion,
                 LastUpdateCheckUtc = _settingsService.Current.LastUpdateCheckUtc,
+                // The profile choice is owned by IProfileService on the shared settings object;
+                // saving AI/provider settings must not silently reset it.
+                Profile = _settingsService.Current.Profile,
                 // Persisted elsewhere (theme service / language store); preserve them so a
                 // manual Save never resets the user's language or theme choice.
                 Theme = _settingsService.Current.Theme,
@@ -918,6 +920,42 @@ public partial class SettingsViewModel : ObservableObject
 
     partial void OnSelectedGoverningLawSubdivisionChanged(string value) => MarkDirty();
 
+    /// <summary>
+    /// Rebuilds the governing-law picker from the bundled catalog plus the user's own countries,
+    /// keeping the current selection when it still exists.
+    /// </summary>
+    private void RefreshGoverningLawOptions()
+    {
+        var selectedCode = SelectedGoverningLawCountry?.Code;
+        GoverningLawOptions.Clear();
+        foreach (var country in DraftEngine.Core.Data.CountryCatalog.WithCustom(
+                     CustomCountries,
+                     System.Globalization.CultureInfo.CurrentCulture))
+        {
+            GoverningLawOptions.Add(country);
+        }
+
+        if (!string.IsNullOrEmpty(selectedCode))
+        {
+            SelectedGoverningLawCountry = FindGoverningLawCountry(selectedCode);
+        }
+    }
+
+    /// <summary>Finds a picker entry by ISO code, or by the name used for a user-added country.</summary>
+    private DraftEngine.Core.Data.CountryInfo? FindGoverningLawCountry(string? codeOrName)
+    {
+        var needle = codeOrName?.Trim();
+        if (string.IsNullOrEmpty(needle))
+        {
+            return null;
+        }
+
+        return GoverningLawOptions.FirstOrDefault(country =>
+                   string.Equals(country.Code, needle, StringComparison.OrdinalIgnoreCase))
+               ?? GoverningLawOptions.FirstOrDefault(country =>
+                   string.Equals(country.DisplayName, needle, StringComparison.OrdinalIgnoreCase));
+    }
+
     private void RefreshGoverningLawSubdivisions()
     {
         GoverningLawSubdivisions.Clear();
@@ -1042,6 +1080,7 @@ public partial class SettingsViewModel : ObservableObject
                 string.Equals(existing, name, StringComparison.OrdinalIgnoreCase)))
         {
             CustomCountries.Add(name);
+            RefreshGoverningLawOptions();
             MarkDirty();
         }
 
@@ -1052,10 +1091,19 @@ public partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private void DeleteCountry(string? name)
     {
-        if (name is not null && CustomCountries.Remove(name))
+        if (name is null || !CustomCountries.Remove(name))
         {
-            MarkDirty();
+            return;
         }
+
+        RefreshGoverningLawOptions();
+        if (SelectedGoverningLawCountry is null)
+        {
+            SelectedGoverningLawCountry = FindGoverningLawCountry(DraftEngine.Core.Data.CountryCatalog.DefaultCode())
+                ?? GoverningLawOptions.FirstOrDefault();
+        }
+
+        MarkDirty();
     }
 
     private void MarkDirty()
@@ -1092,10 +1140,6 @@ public partial class SettingsViewModel : ObservableObject
             UpdateApiKeyStatus(saved.OpenAiApiKey);
             SelectedModel = saved.OpenAiModel;
             EnsureModelOption(saved.OpenAiModel);
-            SelectedGoverningLawCountry = DraftEngine.Core.Data.CountryCatalog.Find(saved.DefaultGoverningLawCountry)
-                ?? DraftEngine.Core.Data.CountryCatalog.Find(DraftEngine.Core.Data.CountryCatalog.DefaultCode());
-            SelectedGoverningLawSubdivision = saved.DefaultGoverningLawSubdivision;
-            RefreshGoverningLawSubdivisions();
             _isApplyingTheme = true;
             SelectedTheme = ThemeResolver.Parse(saved.Theme);
             _isApplyingTheme = false;
@@ -1104,6 +1148,14 @@ public partial class SettingsViewModel : ObservableObject
             {
                 CustomCountries.Add(country);
             }
+
+            // The picker lists the bundled catalog plus the user's own countries, so it has to be
+            // rebuilt before the saved selection is resolved against it.
+            RefreshGoverningLawOptions();
+            SelectedGoverningLawCountry = FindGoverningLawCountry(saved.DefaultGoverningLawCountry)
+                ?? FindGoverningLawCountry(DraftEngine.Core.Data.CountryCatalog.DefaultCode());
+            SelectedGoverningLawSubdivision = saved.DefaultGoverningLawSubdivision;
+            RefreshGoverningLawSubdivisions();
 
             DefaultTermMonths = saved.DefaultTermMonths;
             ValidateTermMonths(saved.DefaultTermMonths);

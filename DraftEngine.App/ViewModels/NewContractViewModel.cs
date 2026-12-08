@@ -350,7 +350,8 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
             localization,
             defaultCountryCode: settings.DefaultGoverningLawCountry,
             defaultSubdivision: settings.DefaultGoverningLawSubdivision,
-            recentCountryCodes: settings.RecentCountryCodes);
+            recentCountryCodes: settings.RecentCountryCodes,
+            customCountries: settings.CustomCountries);
     }
 
     private void OnIntakeFieldChanged(object? sender, PropertyChangedEventArgs e)

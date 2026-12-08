@@ -46,6 +46,7 @@ public partial class IntakeFieldViewModel : ObservableObject
     private readonly string _fallbackLabel;
     private readonly ILocalizationService _localization;
     private readonly IReadOnlyList<string> _recentCountryCodes;
+    private readonly IReadOnlyList<CountryInfo> _customCountries;
 
     /// <summary>Stable field key persisted as <c>ContractField.Key</c> (also used as the placeholder name).</summary>
     public string Key { get; }
@@ -128,9 +129,11 @@ public partial class IntakeFieldViewModel : ObservableObject
         ILocalizationService? localization = null,
         string? defaultCountryCode = null,
         string? defaultSubdivision = null,
-        IReadOnlyList<string>? recentCountryCodes = null)
+        IReadOnlyList<string>? recentCountryCodes = null,
+        IReadOnlyList<string>? customCountries = null)
     {
         _recentCountryCodes = recentCountryCodes ?? Array.Empty<string>();
+        _customCountries = BuildCustomCountries(customCountries);
         Key = key;
         _fallbackLabel = label;
         Kind = kind;
@@ -195,9 +198,82 @@ public partial class IntakeFieldViewModel : ObservableObject
         OnPropertyChanged(nameof(EffectiveValue));
     }
 
+    /// <summary>
+    /// Turns the names the user added in Settings → Manage countries into selectable entries.
+    /// Their "code" is the typed name so clause composition falls back to that name.
+    /// </summary>
+    private static IReadOnlyList<CountryInfo> BuildCustomCountries(IReadOnlyList<string>? names)
+    {
+        var countries = new List<CountryInfo>();
+        foreach (var raw in names ?? Array.Empty<string>())
+        {
+            var name = raw?.Trim() ?? string.Empty;
+            if (name.Length == 0)
+            {
+                continue;
+            }
+
+            var alreadyBundled = CountryCatalog.All.Any(country => country.Names.Values.Any(existing =>
+                string.Equals(existing, name, StringComparison.OrdinalIgnoreCase)));
+            var alreadyAdded = countries.Any(country =>
+                string.Equals(country.Code, name, StringComparison.OrdinalIgnoreCase));
+            if (alreadyBundled || alreadyAdded)
+            {
+                continue;
+            }
+
+            countries.Add(new CountryInfo(name, new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["en"] = name,
+                ["fr"] = name,
+                ["ar"] = name,
+                ["es"] = name
+            }));
+        }
+
+        return countries;
+    }
+
+    /// <summary>Selects the country whose code or localized name matches <paramref name="text"/>.</summary>
+    public bool TrySelectCountry(string? text)
+    {
+        var value = (text ?? string.Empty).Trim();
+        if (value.Length == 0)
+        {
+            return false;
+        }
+
+        var candidates = CountryCatalog.All.Concat(_customCountries);
+        var match = candidates.FirstOrDefault(country =>
+                string.Equals(country.Code, value, StringComparison.OrdinalIgnoreCase))
+            ?? candidates.FirstOrDefault(country =>
+                string.Equals(country.DisplayName, value, StringComparison.OrdinalIgnoreCase));
+        if (match is null)
+        {
+            return false;
+        }
+
+        SelectedCountry = match;
+        return true;
+    }
+
     private void RefreshCountries()
     {
-        var matches = CountryCatalog.Search(CountrySearch, CultureInfo.CurrentCulture);
+        var culture = CultureInfo.CurrentCulture;
+        var language = CountryCatalog.LanguageFor(culture);
+
+        // Bundled catalog plus the countries the user added in Settings → Manage countries.
+        var custom = _customCountries.Where(country =>
+            string.IsNullOrWhiteSpace(CountrySearch) ||
+            country.Name(language).Contains(CountrySearch.Trim(), StringComparison.OrdinalIgnoreCase));
+        var matches = CountryCatalog.Sort(
+                CountryCatalog.Search(CountrySearch, culture)
+                    .Concat(custom)
+                    .GroupBy(country => country.Code, StringComparer.OrdinalIgnoreCase)
+                    .Select(group => group.First()),
+                culture)
+            .ToList();
+
         if (string.IsNullOrWhiteSpace(CountrySearch))
         {
             var recents = _recentCountryCodes

@@ -13,13 +13,14 @@
     </UserControl.Resources>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
-        <Grid MaxWidth="1040" HorizontalAlignment="Center">
+        <Grid MaxWidth="1120" HorizontalAlignment="Left">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="16" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -69,10 +70,8 @@
                 </StackPanel>
             </Border>
 
-            <!-- Left column: Profile (spans full width row 2) -->
-            <Border Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
-                <views:ProfileSettingsCard />
-            </Border>
+            <!-- Profile: the card supplies its own frame, so no outer card here. -->
+            <views:ProfileSettingsCard Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,0,0,4" />
 
             <!-- Left column: AI providers (row 3) -->
             <Border Grid.Row="3" Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,0,12">
@@ -310,20 +309,23 @@
 
                         <StackPanel Grid.Column="0">
                             <TextBlock Text="{loc:T Settings.DefaultGoverningLaw}" Style="{StaticResource BodyTextStyle}" Margin="0,0,0,6" />
-                            <ComboBox IsEditable="True" IsTextSearchEnabled="True"
+                            <ComboBox IsTextSearchEnabled="True"
                                       ItemsSource="{Binding GoverningLawOptions}"
                                       DisplayMemberPath="DisplayName"
                                       SelectedItem="{Binding SelectedGoverningLawCountry}"
                                       AutomationProperties.Name="{loc:T Settings.DefaultGoverningLawAutomation}" />
-                            <ComboBox Margin="0,6,0,0" IsEditable="True"
+                            <TextBlock Text="{loc:T Settings.DefaultGoverningLawSubdivision}"
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       Margin="0,10,0,6" />
+                            <ComboBox IsTextSearchEnabled="True"
                                       ItemsSource="{Binding GoverningLawSubdivisions}"
-                                      Text="{Binding SelectedGoverningLawSubdivision, UpdateSourceTrigger=PropertyChanged}"
+                                      SelectedItem="{Binding SelectedGoverningLawSubdivision}"
                                       Visibility="{Binding HasGoverningLawSubdivisions, Converter={StaticResource BoolToVis}}"
                                       AutomationProperties.Name="{loc:T Settings.DefaultGoverningLawAutomation}" />
                             <TextBox Margin="0,6,0,0"
                                      Text="{Binding SelectedGoverningLawSubdivision, UpdateSourceTrigger=PropertyChanged}">
                                 <TextBox.Style>
-                                    <Style TargetType="TextBox">
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
                                         <Setter Property="Visibility" Value="Collapsed" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding HasGoverningLawSubdivisions}" Value="False">
@@ -344,7 +346,8 @@
                                        TextWrapping="Wrap"
                                        Visibility="{Binding HasTermMonthsError, Converter={StaticResource BoolToVis}}" />
                             <TextBlock Text="{loc:T Settings.DefaultTermMonthsDescription}"
-                                       Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
+                                       Style="{StaticResource SecondaryTextStyle}"
+                                       TextWrapping="Wrap" Margin="0,4,0,0" />
                         </StackPanel>
                     </Grid>
 

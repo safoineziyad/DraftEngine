@@ -11,13 +11,13 @@
 
         <!-- Step indicator dot. -->
         <Style x:Key="StepDotStyle" TargetType="Ellipse">
-            <Setter Property="Width" Value="24" />
-            <Setter Property="Height" Value="24" />
+            <Setter Property="Width" Value="26" />
+            <Setter Property="Height" Value="26" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Fill" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="Fill" Value="{DynamicResource ControlBorderBrush}" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsCompleted}" Value="True">
-                    <Setter Property="Fill" Value="{DynamicResource AccentLightBrush}" />
+                    <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
                 </DataTrigger>
                 <DataTrigger Binding="{Binding IsCurrent}" Value="True">
                     <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
@@ -27,9 +27,9 @@
 
         <!-- Step indicator label. -->
         <Style x:Key="StepLabelStyle" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontSize" Value="13" />
             <Setter Property="VerticalAlignment" Value="Center" />
-            <Setter Property="Margin" Value="7,0,18,0" />
+            <Setter Property="Margin" Value="8,0,20,0" />
             <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
             <Style.Triggers>
                 <DataTrigger Binding="{Binding IsCurrent}" Value="True">
@@ -189,7 +189,7 @@
         </Border>
 
         <!-- Wizard content -->
-        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="24">
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="24" VerticalAlignment="Top">
             <Grid>
 
                 <!-- ======================= STEP 1: contract type ======================= -->

@@ -12,7 +12,7 @@
         <converters:InverseBooleanToVisibilityConverter x:Key="BoolToVisInverse" />
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />

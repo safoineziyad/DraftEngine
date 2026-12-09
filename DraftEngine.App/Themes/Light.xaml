@@ -8,13 +8,13 @@
     <Color x:Key="SuccessColor">#166534</Color>
     <Color x:Key="DangerColor">#B91C1C</Color>
 
-    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F8FAFC" />
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#F1F5F9" />
     <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#1F2937" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#4B5563" />
-    <SolidColorBrush x:Key="TextMutedBrush" Color="#94A3B8" />
-    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E5E7EB" />
-    <SolidColorBrush x:Key="PanelBrush" Color="#F9FAFB" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#DFE5EC" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#F1F5F9" />
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
     <SolidColorBrush x:Key="PrimaryBrush" Color="#1E3A8A" />
     <SolidColorBrush x:Key="ForegroundBrush" Color="#FFFFFF" />
@@ -31,7 +31,7 @@
     <!-- Control surfaces, inputs and popups -->
     <SolidColorBrush x:Key="ControlBackgroundBrush" Color="#FFFFFF" />
     <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
-    <SolidColorBrush x:Key="ControlBorderBrush" Color="#D1D5DB" />
+    <SolidColorBrush x:Key="ControlBorderBrush" Color="#CBD5E1" />
     <SolidColorBrush x:Key="HoverBackgroundBrush" Color="#F3F4F6" />
     <SolidColorBrush x:Key="SelectedBackgroundBrush" Color="#DBEAFE" />
     <SolidColorBrush x:Key="SelectedForegroundBrush" Color="#1F2937" />

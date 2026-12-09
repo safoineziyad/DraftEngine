@@ -8,13 +8,13 @@
     <Color x:Key="SuccessColor">#86EFAC</Color>
     <Color x:Key="DangerColor">#FCA5A5</Color>
 
-    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#0F172A" />
-    <SolidColorBrush x:Key="SurfaceBrush" Color="#1E293B" />
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#0B1220" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#1A2539" />
     <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F9FAFB" />
     <SolidColorBrush x:Key="TextSecondaryBrush" Color="#D1D5DB" />
     <SolidColorBrush x:Key="TextMutedBrush" Color="#94A3B8" />
-    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#334155" />
-    <SolidColorBrush x:Key="PanelBrush" Color="#0F172A" />
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="#2B3B55" />
+    <SolidColorBrush x:Key="PanelBrush" Color="#101B2E" />
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}" />
     <SolidColorBrush x:Key="PrimaryBrush" Color="#1D4ED8" />
     <SolidColorBrush x:Key="ForegroundBrush" Color="#FFFFFF" />

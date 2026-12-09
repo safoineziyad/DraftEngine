@@ -30,6 +30,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <!-- Versions come from Directory.Build.props (single source of truth). -->
+    <Version>0.4.0-beta.2</Version>
     <BuildCommitHash Condition="'$(BuildCommitHash)' == ''">local</BuildCommitHash>
     <BuildDateUtc Condition="'$(BuildDateUtc)' == ''">not stamped</BuildDateUtc>
     <Product>DraftEngine</Product>

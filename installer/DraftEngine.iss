@@ -2,21 +2,26 @@
 ; DraftEngine - Inno Setup 6 installer script
 ;
 ; Consumes the published output of:
-;   dotnet publish DraftEngine.App\DraftEngine.App.csproj -c Release -r win-x64 --self-contained false -o publish
+;   dotnet publish DraftEngine.App\DraftEngine.App.csproj -c Release -r win-x64 --self-contained false -o installer\publish
 ;
 ; Build via scriptsuild-installer.ps1, or directly:
 ;   ISCC.exe installer\DraftEngine.iss
 ;
 ; NOTE: relative paths below are resolved relative to THIS file (installer\),
-; so the publish folder is ..\publish and the license is ..\LICENSE.
+; so the publish folder is publish\ and the license is ..\LICENSE.
 ; ============================================================================
 
 ; --- Single source of truth for the version --------------------------------
-; AppVersion is normally supplied by scriptsuild-installer.ps1 from Directory.Build.props:
-;   ISCC.exe /DAppVersion=0.4.0.1 installer\DraftEngine.iss
-; The fallback below only keeps a manual ISCC run from failing.
+; AppVersion (display name, may carry a prerelease tag) and AppFileVersion (numeric
+; x.y.z.w, used for Windows upgrade ordering) are normally supplied by
+; scripts\build-installer.ps1 from Directory.Build.props:
+;   ISCC.exe /DAppVersion=0.4.0-beta.2 /DAppFileVersion=0.4.0.2 installer\DraftEngine.iss
+; The fallbacks below only keep a manual ISCC run from failing.
 #ifndef AppVersion
-#define AppVersion "0.4.0.2"
+#define AppVersion "0.4.0-beta.2"
+#endif
+#ifndef AppFileVersion
+#define AppFileVersion "0.4.0.2"
 #endif
 ; ---------------------------------------------------------------------------
 
@@ -33,8 +38,8 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
-VersionInfoVersion={#AppVersion}
-VersionInfoProductVersion={#AppVersion}
+VersionInfoVersion={#AppFileVersion}
+VersionInfoProductVersion={#AppFileVersion}
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription=AI contract drafting assistant
 VersionInfoProductName={#AppName}
@@ -93,10 +98,10 @@ Name: "app"; Description: "DraftEngine application"; Types: full compact custom;
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
-; The published output (..\publish). ignoreversion so every build overwrites.
+; The published output (installer\publish). ignoreversion so every build overwrites.
 ; Debug symbols are not shipped to users.
 [Files]
-Source: "..\publish\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: app
+Source: "publish\*"; DestDir: "{app}"; Excludes: "*.pdb"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: app
 
 [Icons]
 Name: "{group}\DraftEngine"; Filename: "{app}\{#AppExeName}"; IconFilename: "{app}\{#AppExeName}"; Comment: "AI contract drafting assistant"

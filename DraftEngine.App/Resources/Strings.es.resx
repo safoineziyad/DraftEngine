@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
   <resheader name="version"><value>2.0</value></resheader>
@@ -581,4 +581,7 @@
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exportado a {0}. No se pudo actualizar el historial de exportaciones.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Administrar países en Configuración</value></data>
+  <data name="Analyze.DocumentEmpty" xml:space="preserve"><value>Elija un archivo para ver su texto aquí.</value></data>
+  <data name="Contracts.ColumnActions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="Settings.DefaultGoverningLawSubdivision" xml:space="preserve"><value>Región o estado (opcional)</value></data>
 </root>

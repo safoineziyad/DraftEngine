@@ -36,15 +36,20 @@ public sealed class AppSettingsService : IAppSettingsService
     /// <inheritdoc />
     public event Action? SettingsChanged;
 
-    /// <summary>Creates the service and loads existing settings from %APPDATA%\DraftEngine\settings.json (defaults on any failure).</summary>
+    /// <summary>Creates the service and loads existing settings from %APPDATA%\DraftEngine\settings.json (defaults on any failure).
+    /// The <c>DRAFTENGINE_SETTINGS_FILE</c> environment variable points the service at another file,
+    /// so screenshots and smoke runs never write to the user's real settings.</summary>
     public AppSettingsService(ISecretProtector protector, IHttpClientFactory httpClientFactory, string? settingsPath = null)
     {
         _protector = protector ?? throw new ArgumentNullException(nameof(protector));
         _httpClientFactory = httpClientFactory ?? throw new ArgumentNullException(nameof(httpClientFactory));
-        _settingsPath = settingsPath ?? Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "DraftEngine",
-            "settings.json");
+        var overridePath = Environment.GetEnvironmentVariable("DRAFTENGINE_SETTINGS_FILE");
+        _settingsPath = settingsPath
+            ?? (string.IsNullOrWhiteSpace(overridePath) ? null : overridePath.Trim())
+            ?? Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "DraftEngine",
+                "settings.json");
         Current = LoadFromDisk();
     }
 

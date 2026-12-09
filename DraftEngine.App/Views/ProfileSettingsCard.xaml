@@ -22,10 +22,17 @@
                      Background="Transparent"
                      BorderThickness="0"
                      HorizontalAlignment="Left"
-                     MinWidth="360">
+                     MinWidth="380">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
+                        <Setter Property="Padding" Value="14,9" />
+                        <Setter Property="Margin" Value="0,0,0,4" />
+                        <Setter Property="FontSize" Value="13" />
+                    </Style>
+                </ListBox.ItemContainerStyle>
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <TextBlock Text="{Binding DisplayName}" Padding="4" />
+                        <TextBlock Text="{Binding DisplayName}" />
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>

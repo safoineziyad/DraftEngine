@@ -37,7 +37,7 @@ function Test-LastExitCode {
 }
 
 # --- 1. Clean + publish -----------------------------------------------------
-$publishDir = Join-Path $repoRoot 'publish'
+$publishDir = Join-Path $repoRoot 'installer\publish'
 $projectPath = Join-Path $repoRoot 'DraftEngine.App\DraftEngine.App.csproj'
 
 if (-not $SkipPublish) {
@@ -142,17 +142,20 @@ if (-not (Test-Path -LiteralPath $issPath)) { throw "Installer script not found:
 # upgrade ordering and the app's informational version cannot drift apart.
 $propsPath = Join-Path $repoRoot 'Directory.Build.props'
 if (-not (Test-Path -LiteralPath $propsPath)) { throw "Version source not found: $propsPath" }
-$versionMatch = Select-String -Path $propsPath -Pattern '<DraftEngineFileVersion>([^<]+)</DraftEngineFileVersion>' | Select-Object -First 1
-if (-not $versionMatch) { throw 'Directory.Build.props does not define DraftEngineFileVersion.' }
-$appVersion = $versionMatch.Matches[0].Groups[1].Value.Trim()
-Write-Host "App version (from Directory.Build.props): $appVersion"
+$versionMatch = Select-String -Path $propsPath -Pattern '<DraftEngineVersion>([^<]+)</DraftEngineVersion>' | Select-Object -First 1
+if (-not $versionMatch) { throw 'Directory.Build.props does not define DraftEngineVersion.' }
+$displayVersion = $versionMatch.Matches[0].Groups[1].Value.Trim()
+$fileVersionMatch = Select-String -Path $propsPath -Pattern '<DraftEngineFileVersion>([^<]+)</DraftEngineFileVersion>' | Select-Object -First 1
+if (-not $fileVersionMatch) { throw 'Directory.Build.props does not define DraftEngineFileVersion.' }
+$appFileVersion = $fileVersionMatch.Matches[0].Groups[1].Value.Trim()
+Write-Host "App version (from Directory.Build.props): $displayVersion (file version $appFileVersion)"
 
 Write-Host "Compiling '$issPath'..."
-& $iscc "/DAppVersion=$appVersion" $issPath
+& $iscc "/DAppVersion=$displayVersion" "/DAppFileVersion=$appFileVersion" $issPath
 Test-LastExitCode 'ISCC (Inno Setup compile)'
 
 # --- 4. Report the result ---------------------------------------------------
-$version = $appVersion
+$version = $displayVersion
 
 $setupPath = Join-Path $repoRoot ("installer\Output\DraftEngine-Setup-{0}.exe" -f $version)
 if (-not (Test-Path -LiteralPath $setupPath)) {

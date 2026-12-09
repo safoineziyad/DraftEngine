@@ -10,7 +10,7 @@
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -114,6 +114,7 @@
                     <Border Grid.Row="0" BorderBrush="{DynamicResource BorderSubtleBrush}"
                             BorderThickness="0,0,0,1"
                             Background="{DynamicResource PanelBrush}"
+                            CornerRadius="6,6,0,0"
                             Padding="16,10">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -143,12 +144,9 @@
                             <TextBlock Grid.Column="5" Text="{loc:T Contracts.ColumnUpdated}" FontWeight="SemiBold" Margin="0,0,12,0"
                                        TextTrimming="CharacterEllipsis"
                                        Style="{StaticResource SecondaryTextStyle}" />
-                            <TextBlock Text="{loc:T Contracts.ColumnTitle}" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,12,0" />
-                            <TextBlock Grid.Column="1" Text="{loc:T Contracts.ColumnType}" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,12,0" />
-                            <TextBlock Grid.Column="2" Text="{loc:T Contracts.ColumnStatus}" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,12,0" />
-                            <TextBlock Grid.Column="3" Text="{loc:T Contracts.ColumnEffective}" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,12,0" />
-                            <TextBlock Grid.Column="4" Text="{loc:T Contracts.ColumnTerm}" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,12,0" />
-                            <TextBlock Grid.Column="5" Text="{loc:T Contracts.ColumnUpdated}" FontWeight="SemiBold" Style="{StaticResource SecondaryTextStyle}" Margin="0,0,12,0" />
+                            <TextBlock Grid.Column="6" Text="{loc:T Contracts.ColumnActions}"
+                                       FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                       Style="{StaticResource SecondaryTextStyle}" />
                             <TextBlock Grid.Column="6" Text="" />
                         </Grid>
                     </Border>

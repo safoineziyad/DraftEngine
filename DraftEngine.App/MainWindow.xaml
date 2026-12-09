@@ -146,7 +146,7 @@
 
             <!-- Left sidebar (mirrors to the right in RTL via FlowDirection) -->
             <Border Grid.Column="0"
-                    Background="{DynamicResource PanelBrush}"
+                    Background="{DynamicResource ControlBackgroundBrush}"
                     BorderBrush="{DynamicResource BorderSubtleBrush}">
                 <Border.Style>
                     <Style TargetType="Border">
@@ -161,12 +161,23 @@
                 </Border.Style>
                 <DockPanel LastChildFill="True">
 
-                    <!-- Brand with deep blue accent bar -->
-                    <Border DockPanel.Dock="Top" Background="{DynamicResource AccentBrush}" Padding="16,18">
-                        <TextBlock Text="DraftEngine"
-                                   Foreground="{DynamicResource ForegroundBrush}"
-                                   FontSize="16"
-                                   FontWeight="SemiBold" />
+                    <!-- Brand: quiet surface with an accent underline, so it does not compete
+                         with the page title. -->
+                    <Border DockPanel.Dock="Top"
+                            Background="{DynamicResource ControlBackgroundBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}"
+                            BorderThickness="0,0,0,1"
+                            Padding="20,18,16,16">
+                        <StackPanel>
+                            <TextBlock Text="DraftEngine"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       FontSize="17"
+                                       FontWeight="SemiBold" />
+                            <Border Height="2" Width="28" Margin="0,6,0,0"
+                                    HorizontalAlignment="Left"
+                                    CornerRadius="2"
+                                    Background="{DynamicResource AccentBrush}" />
+                        </StackPanel>
                     </Border>
 
                     <!-- Bottom group: Settings pinned, optional About, then version + commit -->

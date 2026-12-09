@@ -1,11 +1,11 @@
 # Changelog
 
-## [0.4.0-beta.2] - 2026-12-06
+## [0.4.0-beta.2] - 2026-12-09
 ### Added
-- Multi-provider AI support (OpenAI, Anthropic, Ollama).
-- Settings UI redesigned for clarity and collapsible privacy sections.
-- Manage Countries shortcut in the Contract Wizard.
-- Arabic language English-generation warning banner.
+- Arabic RTL export: DOCX and PDF documents flow right to left, with Arabic fonts, mirrored margins and correct bidirectional order.
+- Anthropic (Claude) support next to OpenAI and Ollama, with a provider picker in Settings.
+- Manage Countries: add your own country; it appears in the Contract Wizard and in the Settings governing-law picker.
+- New Enterprise UI: sharp corners, tight density, strict typography, light and dark themes, and redesigned Settings.
 
 ### Fixed
 - CRITICAL: Resolved silent DPAPI decryption failures overwriting contract data.

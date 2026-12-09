@@ -1154,7 +1154,7 @@ namespace DraftEngine.Data.Migrations
 
                     b.HasIndex("Title");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId", "IsArchived", "CreatedAt");
 
                     b.ToTable("Contracts", (string)null);
                 });

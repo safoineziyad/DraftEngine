@@ -105,10 +105,15 @@ public class ContractService : IContractService
     {
         using var database = _databaseFactory.CreateContext();
 
+        // One round trip: clauses come with their templates (ThenInclude) and the intake
+        // answers come alongside, so the detail page never issues a query per clause or
+        // per field. Chat messages, versions and export history are loaded by the page in
+        // three fixed queries, because those lists are also refreshed on their own after an
+        // edit, so they stay out of this method instead of being loaded twice.
         return await database.Set<Contract>()
+            .AsNoTracking()
             .Include(contract => contract.ContractClauses).ThenInclude(selection => selection.Clause)
             .Include(contract => contract.ContractFields)
-            .AsNoTracking()
             .FirstOrDefaultAsync(contract => contract.Id == id);
     }
 
@@ -117,6 +122,11 @@ public class ContractService : IContractService
     {
         using var database = _databaseFactory.CreateContext();
 
+        // The Contracts List needs the root rows only: title, type, status, dates and the
+        // assembled text used by the in-page search. Related rows (clauses, fields, chat) are
+        // not part of a list row, so no Include is added here; loading them would multiply
+        // the result set for nothing. AsNoTracking keeps the 1,000-row list out of the change
+        // tracker. The (UserId, IsArchived, CreatedAt) index serves this filter and sort.
         return await database.Set<Contract>()
             .AsNoTracking()
             .Where(contract => contract.UserId == userId && !contract.IsArchived)

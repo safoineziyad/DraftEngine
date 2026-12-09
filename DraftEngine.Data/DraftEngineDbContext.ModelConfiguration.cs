@@ -59,6 +59,9 @@ public partial class DraftEngineDbContext
             entity.HasIndex(contract => contract.ContractType);
             entity.HasIndex(contract => contract.CreatedAt);
             entity.HasIndex(contract => contract.IsDeleted);
+            // Serves the Contracts List query exactly: filter on owner and archive flag,
+            // then order by creation date, without a table scan.
+            entity.HasIndex(contract => new { contract.UserId, contract.IsArchived, contract.CreatedAt });
 
             // Dependent owned data is removed with the contract.
             entity.HasMany(contract => contract.ContractClauses)
@@ -118,6 +121,8 @@ public partial class DraftEngineDbContext
             // CustomBodyOverride: unbounded override text, deliberately no max length.
 
             entity.HasIndex(clause => clause.ContractId);
+            // Reverse lookup: which contracts use a template (used when a template changes).
+            entity.HasIndex(clause => clause.ClauseId);
 
             // Restrict rather than Cascade: clause templates are shared reference data
             // (seeded), while ContractClause rows are the historical record of what was
@@ -137,6 +142,11 @@ public partial class DraftEngineDbContext
             entity.Property(field => field.Key).HasMaxLength(150).IsRequired();
             entity.Property(field => field.Value).IsRequired();
             // Value: unbounded answer text, deliberately no max length.
+
+            // Explicit index for the per-contract load and delete paths. EF Core creates one
+            // for the foreign key anyway, but naming it here keeps the migration and the
+            // query plan visible in review.
+            entity.HasIndex(field => field.ContractId);
         });
 
         modelBuilder.Entity<ChatMessage>(entity =>
@@ -156,6 +166,9 @@ public partial class DraftEngineDbContext
             entity.HasKey(document => document.Id);
 
             entity.Property(document => document.FilePath).HasMaxLength(1024).IsRequired();
+
+            // Explicit index for the export history of one contract and for the cascade delete.
+            entity.HasIndex(document => document.ContractId);
         });
 
         modelBuilder.Entity<ContractVersion>(entity =>

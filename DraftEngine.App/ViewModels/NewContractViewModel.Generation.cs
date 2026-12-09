@@ -87,11 +87,16 @@ public partial class NewContractViewModel
                 .Where(option => option.IsSelected)
                 .Select(option => option.Id)
                 .ToList();
-            await _contractService.GenerateContractAsync(
+            // Template filling, text assembly and the optional AI polish are heavy and mostly
+            // synchronous work. Run them on a background thread so the WPF UI thread keeps
+            // painting the busy overlay instead of freezing until generation ends.
+            var languageCode = _localization.CurrentLanguage;
+            var useAiPolish = UseAiPolish;
+            await Task.Run(() => _contractService.GenerateContractAsync(
                 created.Id,
                 selectedClauseIds,
-                useAiPolish: UseAiPolish,
-                languageCode: _localization.CurrentLanguage);
+                useAiPolish: useAiPolish,
+                languageCode: languageCode));
 
             if (!await DeleteSavedDraftAsync())
             {

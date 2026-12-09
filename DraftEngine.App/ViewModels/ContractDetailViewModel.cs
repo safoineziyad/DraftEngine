@@ -430,11 +430,16 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
             }
 
             await _fieldService.MapFieldsAsync(contractId, values);
-            var text = await _contractService.GenerateContractAsync(
+
+            // Generation does CPU-heavy template assembly plus a possible AI round trip, and
+            // most of that work runs synchronously inside the service. Keep it off the UI
+            // thread: IsBusy already shows the busy overlay and disables the commands.
+            var languageCode = _localization.CurrentLanguage;
+            var text = await Task.Run(() => _contractService.GenerateContractAsync(
                 contractId,
                 selectedClauseIds,
                 useAiPolish: useAiPolish,
-                languageCode: _localization.CurrentLanguage);
+                languageCode: languageCode));
             DocumentText = text;
 
             var refreshed = await _contractService.GetByIdAsync(contractId);
@@ -841,8 +846,11 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         try
         {
             // Preview only: the proposed text is validated but not stored. The user sees a
-            // diff and must Accept before anything replaces the contract.
-            var preview = await _contractService.PreviewChatEditAsync(Contract.Id, instruction);
+            // diff and must Accept before anything replaces the contract. The call waits on
+            // the AI service, so it runs off the UI thread.
+            var contractId = Contract.Id;
+            var preview = await Task.Run(() =>
+                _contractService.PreviewChatEditAsync(contractId, instruction));
             _pendingInstruction = instruction;
             PendingAiEdit = preview;
             ChatInput = string.Empty;

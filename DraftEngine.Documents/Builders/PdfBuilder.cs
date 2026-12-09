@@ -115,7 +115,12 @@ public class PdfBuilder : IPdfBuilder
                 return isArabic ? style.DirectionFromRightToLeft() : style;
             });
 
-            var content = isArabic ? page.ContentFromRightToLeft() : page.Content();
+            var content = page.Content();
+            if (isArabic)
+            {
+                content = content.ContentFromRightToLeft();
+            }
+
             content.Column(column =>
             {
                 column.Item().PaddingTop(TitleTopPadding).AlignCenter().Text(title).FontSize(TitleFontSize).Bold();

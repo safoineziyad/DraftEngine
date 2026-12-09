@@ -236,7 +236,7 @@ public class MultiTypeGenerationTests : IDisposable
     {
         await using var database = new DraftEngineDbContext(_options);
         return await database.Clauses.AsNoTracking()
-            .Where(clause => clause.ContractType == contractTypeId)
+            .Where(clause => clause.ContractType == contractTypeId && clause.LanguageCode == "en")
             .OrderBy(clause => clause.SortOrder)
             .Select(clause => clause.Id)
             .ToListAsync();

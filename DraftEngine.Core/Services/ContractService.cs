@@ -204,8 +204,11 @@ public class ContractService : IContractService
         bool useAiPolish = false,
         string? languageCode = null)
     {
+        // Callers that generate localized contracts pass an explicit language (the wizard
+        // forwards the UI language). Without one, default to English so generation never
+        // depends on the machine's ambient culture.
         var effectiveLanguage = string.IsNullOrWhiteSpace(languageCode)
-            ? CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+            ? "en"
             : languageCode.Trim().ToLowerInvariant();
 
         using var database = _databaseFactory.CreateContext();

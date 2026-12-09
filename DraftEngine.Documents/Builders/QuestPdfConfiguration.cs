@@ -40,7 +40,7 @@ internal static class QuestPdfConfiguration
             using var stream = assembly.GetManifestResourceStream(resourceName);
             if (stream is not null)
             {
-                FontManager.RegisterFont(stream);
+                FontManager.RegisterFontFromStream(stream);
             }
         }
 

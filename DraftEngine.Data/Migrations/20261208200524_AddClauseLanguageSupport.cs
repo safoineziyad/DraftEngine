@@ -316,32 +316,32 @@ namespace DraftEngine.Data.Migrations
 
             migrationBuilder.InsertData(
                 table: "Clauses",
-                columns: new[] { "Id", "BodyTemplate", "Category", "ContractType", "IsDefaultSelected", "IsOptional", "IsSystem", "LanguageCode", "OwnerUserId", "SortOrder", "Source", "Title" },
+                columns: new[] { "Id", "BodyTemplate", "Category", "ContractType", "IsArchived", "IsUserDefined", "NeedsLegalReview", "IsDefaultSelected", "IsOptional", "IsSystem", "LanguageCode", "OwnerUserId", "SortOrder", "Source", "Title" },
                 values: new object[,]
                 {
-                    { 43, "يوافق الطرفان على الحفاظ على سرية جميع المعلومات غير العامة التي يتم الإفصاح عنها من قبل أي من الطرفين بموجب هذه الاتفاقية وعدم الإفصاح عنها لأطراف ثالثة باستثناء ما هو مسموح به بموجب هذه الاتفاقية.", "Confidentiality", "MutualNda", true, false, true, "ar", null, 1, "System", "السرية" },
-                    { 44, "تعني المعلومات السرية أي معلومات غير عامة يفصح عنها {{Party1}} أو {{Party2}} وتكون موسومة بأنها سرية أو يُعدّها الشخص المعقول سرية بطبيعتها.", "Definitions", "MutualNda", true, false, true, "ar", null, 2, "System", "تعريف المعلومات السرية" },
-                    { 45, "لا تشمل المعلومات السرية المعلومات المتاحة للجمهور، أو المعروفة مسبقاً، أو المطوّرة بشكل مستقل، أو المستلمة بصورة مشروعة من أطراف ثالثة.", "Exclusions", "MutualNda", true, false, true, "ar", null, 3, "System", "الاستثناءات" },
-                    { 46, "تظل هذه الاتفاقية سارية المفعول لمدة {{TermMonths}} شهراً اعتباراً من تاريخ النفاذ ({{EffectiveDate}}).", "Term", "MutualNda", true, false, true, "ar", null, 4, "System", "المدة" }
+                    { 43, "يوافق الطرفان على الحفاظ على سرية جميع المعلومات غير العامة التي يتم الإفصاح عنها من قبل أي من الطرفين بموجب هذه الاتفاقية وعدم الإفصاح عنها لأطراف ثالثة باستثناء ما هو مسموح به بموجب هذه الاتفاقية.", "Confidentiality", "MutualNda", false, false, false, true, false, true, "ar", null, 1, "System", "السرية" },
+                    { 44, "تعني المعلومات السرية أي معلومات غير عامة يفصح عنها {{Party1}} أو {{Party2}} وتكون موسومة بأنها سرية أو يُعدّها الشخص المعقول سرية بطبيعتها.", "Definitions", "MutualNda", false, false, false, true, false, true, "ar", null, 2, "System", "تعريف المعلومات السرية" },
+                    { 45, "لا تشمل المعلومات السرية المعلومات المتاحة للجمهور، أو المعروفة مسبقاً، أو المطوّرة بشكل مستقل، أو المستلمة بصورة مشروعة من أطراف ثالثة.", "Exclusions", "MutualNda", false, false, false, true, false, true, "ar", null, 3, "System", "الاستثناءات" },
+                    { 46, "تظل هذه الاتفاقية سارية المفعول لمدة {{TermMonths}} شهراً اعتباراً من تاريخ النفاذ ({{EffectiveDate}}).", "Term", "MutualNda", false, false, false, true, false, true, "ar", null, 4, "System", "المدة" }
                 });
 
             migrationBuilder.InsertData(
                 table: "Clauses",
-                columns: new[] { "Id", "BodyTemplate", "Category", "ContractType", "IsDefaultSelected", "IsOptional", "IsSystem", "LanguageCode", "NeedsLegalReview", "OwnerUserId", "SortOrder", "Source", "Title" },
-                values: new object[] { 47, "تخضع هذه الاتفاقية وتُفسّر وفقاً لقوانين الاختصاص القضائي التالي: {{GoverningLaw}}.", "Governing Law", "MutualNda", true, false, true, "ar", true, null, 5, "System", "القانون الحاكم" });
+                columns: new[] { "Id", "BodyTemplate", "Category", "ContractType", "IsArchived", "IsUserDefined", "NeedsLegalReview", "IsDefaultSelected", "IsOptional", "IsSystem", "LanguageCode", "OwnerUserId", "SortOrder", "Source", "Title" },
+                values: new object[] { 47, "تخضع هذه الاتفاقية وتُفسّر وفقاً لقوانين الاختصاص القضائي التالي: {{GoverningLaw}}.", "Governing Law", "MutualNda", false, false, true, true, false, true, "ar", null, 5, "System", "القانون الحاكم" });
 
             migrationBuilder.InsertData(
                 table: "Clauses",
-                columns: new[] { "Id", "BodyTemplate", "Category", "ContractType", "IsDefaultSelected", "IsOptional", "IsSystem", "LanguageCode", "OwnerUserId", "SortOrder", "Source", "Title" },
+                columns: new[] { "Id", "BodyTemplate", "Category", "ContractType", "IsArchived", "IsUserDefined", "NeedsLegalReview", "IsDefaultSelected", "IsOptional", "IsSystem", "LanguageCode", "OwnerUserId", "SortOrder", "Source", "Title" },
                 values: new object[,]
                 {
-                    { 48, "تشكل هذه الاتفاقية مجمل الاتفاق بين الطرفين فيما يتعلق بموضوعها وتلغي ما عداها من تفاهمات سابقة.", "Miscellaneous", "MutualNda", true, false, true, "ar", null, 6, "System", "الاتفاقية الكاملة" },
-                    { 49, "لا يمنح أي نص في هذه الاتفاقية أي ترخيص أو حقوق في الملكية الفكرية للطرف الآخر.", "Intellectual Property", "MutualNda", true, false, true, "ar", null, 7, "System", "عدم منح ترخيص" },
-                    { 50, "عند إنهاء هذه الاتفاقية، يلتزم كل طرف بإعادة أو إتلاف جميع المعلومات السرية المستلمة من الطرف الآخر.", "Return of Materials", "MutualNda", true, false, true, "ar", null, 8, "System", "إعادة المواد" },
-                    { 51, "يقر كل طرف بأن الإخلال بهذه الاتفاقية قد يُلحق ضرراً لا يمكن جبره، وأن التعويضات المالية وحدها قد لا تكون كافية.", "Remedies", "MutualNda", true, false, true, "ar", null, 9, "System", "سبل الانتصاف" },
-                    { 52, "لا يجوز لأي من الطرفين التنازل عن هذه الاتفاقية أو أي من حقوقه أو التزاماته بموجبها دون موافقة خطية مسبقة من الطرف الآخر.", "Assignment", "MutualNda", true, true, true, "ar", null, 10, "System", "التنازل" },
-                    { 53, "إذا تبيّن بطلان أي حكم من أحكام هذه الاتفاقية أو عدم قابليته للتنفيذ، تبقى سائر الأحكام سارية المفعول بكامل أثرها.", "Miscellaneous", "MutualNda", true, true, true, "ar", null, 11, "System", "قابلية الفصل" },
-                    { 54, "يجوز توقيع هذه الاتفاقية في عدة نسخ متطابقة، وتُعد كل نسخة منها أصلاً قائماً بذاته.", "Miscellaneous", "MutualNda", true, true, true, "ar", null, 12, "System", "النسخ المتعددة" }
+                    { 48, "تشكل هذه الاتفاقية مجمل الاتفاق بين الطرفين فيما يتعلق بموضوعها وتلغي ما عداها من تفاهمات سابقة.", "Miscellaneous", "MutualNda", false, false, false, true, false, true, "ar", null, 6, "System", "الاتفاقية الكاملة" },
+                    { 49, "لا يمنح أي نص في هذه الاتفاقية أي ترخيص أو حقوق في الملكية الفكرية للطرف الآخر.", "Intellectual Property", "MutualNda", false, false, false, true, false, true, "ar", null, 7, "System", "عدم منح ترخيص" },
+                    { 50, "عند إنهاء هذه الاتفاقية، يلتزم كل طرف بإعادة أو إتلاف جميع المعلومات السرية المستلمة من الطرف الآخر.", "Return of Materials", "MutualNda", false, false, false, true, false, true, "ar", null, 8, "System", "إعادة المواد" },
+                    { 51, "يقر كل طرف بأن الإخلال بهذه الاتفاقية قد يُلحق ضرراً لا يمكن جبره، وأن التعويضات المالية وحدها قد لا تكون كافية.", "Remedies", "MutualNda", false, false, false, true, false, true, "ar", null, 9, "System", "سبل الانتصاف" },
+                    { 52, "لا يجوز لأي من الطرفين التنازل عن هذه الاتفاقية أو أي من حقوقه أو التزاماته بموجبها دون موافقة خطية مسبقة من الطرف الآخر.", "Assignment", "MutualNda", false, false, false, true, true, true, "ar", null, 10, "System", "التنازل" },
+                    { 53, "إذا تبيّن بطلان أي حكم من أحكام هذه الاتفاقية أو عدم قابليته للتنفيذ، تبقى سائر الأحكام سارية المفعول بكامل أثرها.", "Miscellaneous", "MutualNda", false, false, false, true, true, true, "ar", null, 11, "System", "قابلية الفصل" },
+                    { 54, "يجوز توقيع هذه الاتفاقية في عدة نسخ متطابقة، وتُعد كل نسخة منها أصلاً قائماً بذاته.", "Miscellaneous", "MutualNda", false, false, false, true, true, true, "ar", null, 12, "System", "النسخ المتعددة" }
                 });
 
             migrationBuilder.CreateIndex(

@@ -47,7 +47,9 @@ public class SeededTemplateIntegrityTests : IDisposable
             .OrderBy(c => c.SortOrder)
             .ToListAsync();
 
-        Assert.Equal(12, clauses.Count); // the seeded library must not shrink silently
+        // Both languages ship the full 12-clause library; neither may shrink silently.
+        Assert.Equal(12, clauses.Count(clause => clause.LanguageCode == "en"));
+        Assert.Equal(12, clauses.Count(clause => clause.LanguageCode == "ar"));
 
         foreach (var clause in clauses)
         {
@@ -75,7 +77,7 @@ public class SeededTemplateIntegrityTests : IDisposable
             .OrderBy(c => c.SortOrder)
             .ToListAsync();
 
-        Assert.Equal(12, clauses.Count);
+        Assert.Equal(12, clauses.Count(clause => clause.LanguageCode == "en"));
 
         foreach (var clause in clauses)
         {

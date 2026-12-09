@@ -96,7 +96,8 @@ public class PdfBuilder : IPdfBuilder
         string title,
         IReadOnlyList<ContractSegment> segments,
         string parties,
-        SignatureNames signatures)
+        SignatureNames signatures,
+        bool isArabic)
     {
         container.Page(page =>
         {
@@ -110,7 +111,13 @@ public class PdfBuilder : IPdfBuilder
                 .FontSize(BodyFontSize)
                 .LineHeight(BodyLineHeight));
 
-            page.Content().Column(column =>
+            var content = page.Content();
+            if (isArabic)
+            {
+                content = content.ContentFromRightToLeft();
+            }
+
+            content.Column(column =>
             {
                 column.Item().PaddingTop(TitleTopPadding).AlignCenter().Text(title).FontSize(TitleFontSize).Bold();
                 column.Item().PaddingTop(24).AlignCenter().Text(parties).FontSize(PartiesFontSize);

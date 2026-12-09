@@ -881,7 +881,403 @@ public partial class DraftEngineDbContext
                 IsOptional = true,
                 IsDefaultSelected = true,
                 SortOrder = 12
+            },
+
+            // Seed Arabic clauses for One-Way NDA, Independent Contractor and Consulting agreements.
+            new Clause
+            {
+                Id = 55,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Confidentiality",
+                Title = "السرية",
+                BodyTemplate = "يوافق الطرف المتلقي على الحفاظ على سرية جميع {{ConfidentialInformation}} وعدم الإفصاح عنها لأطراف ثالثة باستثناء ما هو مسموح به بموجب هذه الاتفاقية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 1
+            },
+            new Clause
+            {
+                Id = 56,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Definitions",
+                Title = "تعريف المعلومات السرية",
+                BodyTemplate = "تعني المعلومات السرية أي معلومات غير عامة يفصح عنها الطرف المفصح وتكون موسومة بأنها سرية أو يُعدّها الشخص المعقول سرية بطبيعتها.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 2
+            },
+            new Clause
+            {
+                Id = 57,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Exclusions",
+                Title = "الاستثناءات",
+                BodyTemplate = "لا تشمل المعلومات السرية المعلومات العامة أو المعروفة مسبقاً أو المطورة بشكل مستقل أو المستلمة بشكل مشروع من أطراف ثالثة.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 3
+            },
+            new Clause
+            {
+                Id = 58,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Obligations",
+                Title = "التزامات الطرف المتلقي",
+                BodyTemplate = "يستخدم الطرف المتلقي {{ConfidentialInformation}} فقط لغرض تقييم العلاقة بين {{Party1}} و{{Party2}} ويتخذ احتياطات معقولة لحمايتها.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 4
+            },
+            new Clause
+            {
+                Id = 59,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Term",
+                Title = "المدة",
+                BodyTemplate = "تسري هذه الاتفاقية لمدة {{TermMonths}} شهراً من تاريخ النفاذ ({{EffectiveDate}}). وتستمر التزامات السرية بعد انتهائها.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 5
+            },
+            new Clause
+            {
+                Id = 60,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Return of Materials",
+                Title = "إعادة المعلومات أو إتلافها",
+                BodyTemplate = "عند الطلب أو عند الانتهاء، يعيد الطرف المتلقي جميع المعلومات السرية المستلمة من الطرف المفصح أو يتلفها.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 6
+            },
+            new Clause
+            {
+                Id = 61,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Governing Law",
+                Title = "القانون الواجب التطبيق",
+                BodyTemplate = "تخضع هذه الاتفاقية لقوانين الاختصاص القضائي التالي: {{GoverningLaw}}.",
+                NeedsLegalReview = true,
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 7
+            },
+            new Clause
+            {
+                Id = 62,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Remedies",
+                Title = "سبل الانتصاف",
+                BodyTemplate = "يقر الطرف المفصح بأن الإخلال قد يسبب ضرراً لا يمكن إصلاحه وأن التعويضات المالية قد لا تكون كافية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 8
+            },
+            new Clause
+            {
+                Id = 63,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "الاتفاقية الكاملة",
+                BodyTemplate = "تشكل هذه الاتفاقية الاتفاق الكامل بين الطرفين فيما يتعلق بموضوعها.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 9
+            },
+            new Clause
+            {
+                Id = 64,
+                ContractType = ContractTypeRegistry.OneWayNdaId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "قابلية الفصل",
+                BodyTemplate = "إذا تبين أن أي بند غير صالح، يظل باقي الاتفاقية ساري المفعول بالكامل.",
+                IsOptional = true,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 10
+            },
+            new Clause
+            {
+                Id = 65,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Engagement",
+                Title = "التعاقد / نطاق العمل",
+                BodyTemplate = "يوكل {{ClientName}} إلى {{ContractorName}} بصفته متعاقداً مستقلاً لأداء الخدمات الموصوفة في نطاق {{Purpose}}.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 1
+            },
+            new Clause
+            {
+                Id = 66,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Status",
+                Title = "صفة المتعاقد المستقل",
+                BodyTemplate = "{{ContractorName}} متعاقد مستقل وليس موظفاً لدى {{ClientName}}. ويتحمل {{ContractorName}} مسؤولية الضرائب والتأمين والمزايا.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 2
+            },
+            new Clause
+            {
+                Id = 67,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Compensation",
+                Title = "الأتعاب والدفع",
+                BodyTemplate = "يدفع {{ClientName}} إلى {{ContractorName}} مقابل الخدمات المقدمة حسب الاتفاق. وتكون شروط الدفع كما هو محدد في تفاصيل التعاقد.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 3
+            },
+            new Clause
+            {
+                Id = 68,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Term",
+                Title = "المدة والإنهاء",
+                BodyTemplate = "تبدأ هذه الاتفاقية في {{EffectiveDate}} وتستمر لمدة {{TermMonths}} شهراً ما لم يتم إنهاؤها مبكراً من قبل أي من الطرفين بإشعار كتابي.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 4
+            },
+            new Clause
+            {
+                Id = 69,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Intellectual Property",
+                Title = "حقوق الملكية الفكرية",
+                BodyTemplate = "يُتنازل عن جميع الأعمال التي ينشئها {{ContractorName}} بموجب هذه الاتفاقية إلى {{ClientName}} ما لم يتم الاتفاق على خلاف ذلك كتابياً.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 5
+            },
+            new Clause
+            {
+                Id = 70,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Confidentiality",
+                Title = "السرية",
+                BodyTemplate = "يوافق {{ContractorName}} على الحفاظ على سرية جميع {{ConfidentialInformation}} الخاصة بـ {{ClientName}} وعدم الإفصاح عنها لأطراف ثالثة.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 6
+            },
+            new Clause
+            {
+                Id = 71,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Liability",
+                Title = "تحديد المسؤولية",
+                BodyTemplate = "لا يتحمل أي من الطرفين مسؤولية الأضرار غير المباشرة أو العرضية أو التبعية الناشئة عن هذه الاتفاقية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 7
+            },
+            new Clause
+            {
+                Id = 72,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Indemnification",
+                Title = "التعويض",
+                BodyTemplate = "يوافق {{ContractorName}} على تعويض {{ClientName}} وحمايتها من المطالبات الناشئة عن إهمال {{ContractorName}} أو سوء سلوكه المتعمد.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 8
+            },
+            new Clause
+            {
+                Id = 73,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Governing Law",
+                Title = "القانون الواجب التطبيق",
+                BodyTemplate = "تخضع هذه الاتفاقية لقوانين الاختصاص القضائي التالي: {{GoverningLaw}}.",
+                NeedsLegalReview = true,
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 9
+            },
+            new Clause
+            {
+                Id = 74,
+                ContractType = ContractTypeRegistry.ContractorAgreementId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "الاتفاقية الكاملة / قابلية الفصل",
+                BodyTemplate = "تشكل هذه الاتفاقية الاتفاق الكامل بين الطرفين. وإذا تبين أن أي بند غير صالح، يظل باقي الاتفاقية ساري المفعول بالكامل.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 10
+            },
+            new Clause
+            {
+                Id = 75,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Services",
+                Title = "الخدمات",
+                BodyTemplate = "يوافق {{ConsultantName}} على تقديم خدمات استشارية إلى {{ClientName}} فيما يتعلق بـ {{Purpose}} كما هو موصوف في هذه الاتفاقية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 1
+            },
+            new Clause
+            {
+                Id = 76,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Compensation",
+                Title = "الأتعاب والمصاريف",
+                BodyTemplate = "يدفع {{ClientName}} إلى {{ConsultantName}} أتعاب الاستشارة حسب الاتفاق. ويمكن استرداد المصاريف المعقولة بموافقة مسبقة.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 2
+            },
+            new Clause
+            {
+                Id = 77,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Term",
+                Title = "المدة والإنهاء",
+                BodyTemplate = "تبدأ هذه الاتفاقية في {{EffectiveDate}} وتستمر لمدة {{TermMonths}} شهراً ما لم يتم إنهاؤها مبكراً من قبل أي من الطرفين بإشعار كتابي.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 3
+            },
+            new Clause
+            {
+                Id = 78,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Status",
+                Title = "علاقة المتعاقد المستقل",
+                BodyTemplate = "{{ConsultantName}} متعاقد مستقل وليس موظفاً لدى {{ClientName}}. وليس لـ {{ConsultantName}} صلاحية لإلزام {{ClientName}}.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 4
+            },
+            new Clause
+            {
+                Id = 79,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Confidentiality",
+                Title = "السرية",
+                BodyTemplate = "يوافق {{ConsultantName}} على الحفاظ على سرية جميع {{ConfidentialInformation}} الخاصة بـ {{ClientName}} وعدم الإفصاح عنها لأطراف ثالثة باستثناء ما يقتضيه القانون.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 5
+            },
+            new Clause
+            {
+                Id = 80,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Intellectual Property",
+                Title = "الملكية الفكرية",
+                BodyTemplate = "تكون جميع التسليمات والأعمال التي ينشئها {{ConsultantName}} بموجب هذه الاتفاقية مملوكة لـ {{ClientName}} عند السداد الكامل.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 6
+            },
+            new Clause
+            {
+                Id = 81,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Non-Solicitation",
+                Title = "عدم الاستقطاب",
+                BodyTemplate = "خلال مدة الاتفاقية ولمدة سنة بعدها، لا يجوز لـ {{ConsultantName}} استقطاب موظفي {{ClientName}} أو عملائها.",
+                IsOptional = true,
+                IsDefaultSelected = false,
+                IsArchived = false,
+                SortOrder = 7
+            },
+            new Clause
+            {
+                Id = 82,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Liability",
+                Title = "تحديد المسؤولية",
+                BodyTemplate = "لا يتحمل أي من الطرفين مسؤولية الأضرار غير المباشرة أو العرضية أو التبعية الناشئة عن هذه الاتفاقية.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 8
+            },
+            new Clause
+            {
+                Id = 83,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Governing Law",
+                Title = "القانون الواجب التطبيق",
+                BodyTemplate = "تخضع هذه الاتفاقية لقوانين الاختصاص القضائي التالي: {{GoverningLaw}}.",
+                NeedsLegalReview = true,
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 9
+            },
+            new Clause
+            {
+                Id = 84,
+                ContractType = ContractTypeRegistry.ConsultingAgreementId,
+                LanguageCode = "ar",
+                Category = "Miscellaneous",
+                Title = "أحكام متفرقة",
+                BodyTemplate = "تشكل هذه الاتفاقية الاتفاق الكامل بين الطرفين. ويجب أن تكون أي تعديلات كتابية وموقعة من الطرفين.",
+                IsOptional = false,
+                IsDefaultSelected = true,
+                IsArchived = false,
+                SortOrder = 10
             }
+
         );
     }
 }

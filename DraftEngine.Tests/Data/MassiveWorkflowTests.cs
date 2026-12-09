@@ -107,6 +107,13 @@ public class MassiveWorkflowTests : IDisposable
             new DateTime(2026, 5, 20),
             """[{"name":"Fes Digital Studio","address":"7 Rue Talaa Kebira, Fes"},{"name":"Green Olive Ventures","address":"3 Rue de la Liberte, Fes"}]""",
             "Fes Digital Studio"),
+
+        new("Consulting Agreement", "ConsultingAgreement", "ar",
+            "اتفاقية استشارية - سوق المغرب الرقمي",
+            "Hind Berrada", "hind@digitalmarket.ma", "Morocco", 12,
+            new DateTime(2026, 6, 1),
+            """[{"name":"سوق المغرب الرقمي","address":"شارع محمد الخامس، الدار البيضاء"},{"name":"هند برادة","address":"حي الرياض، الرباط"}]""",
+            "سوق المغرب الرقمي"),
     ];
 
     [Fact]
@@ -173,6 +180,13 @@ public class MassiveWorkflowTests : IDisposable
             Assert.DoesNotContain("}}", assembled);
             Assert.Contains(scenario.ExpectedParty, assembled);
 
+            // Arabic scenarios must render Arabic clause text, not the English fallback.
+            if (scenario.Language == "ar")
+            {
+                Assert.Contains(assembled, character => character >= '؀' && character <= 'ۿ');
+                Assert.DoesNotContain("This Agreement is governed by the laws", assembled);
+            }
+
             // The assembled text is persisted, with the generation timestamp.
             using (var context = new DraftEngineDbContext(_options))
             {
@@ -210,8 +224,8 @@ public class MassiveWorkflowTests : IDisposable
             Assert.Equal(2, pdfRecord.Version);
         }
 
-        Assert.Equal(5, contractIds.Count);
-        Assert.Equal(10, exportedFiles.Count);
+        Assert.Equal(6, contractIds.Count);
+        Assert.Equal(12, exportedFiles.Count);
 
         // ---------- 5. Analysis must not crash on a generated document ----------
         var document = await DocumentImporter.ImportAsync(exportedFiles[0]);
@@ -249,11 +263,36 @@ public class MassiveWorkflowTests : IDisposable
         // The other four contracts and their exports are untouched.
         using (var context = new DraftEngineDbContext(_options))
         {
-            Assert.Equal(4, await context.Contracts.CountAsync());
-            Assert.Equal(8, await context.GeneratedDocuments.CountAsync());
+            Assert.Equal(5, await context.Contracts.CountAsync());
+            Assert.Equal(10, await context.GeneratedDocuments.CountAsync());
         }
 
         // Deletion is idempotent: a second delete of the same contract does not throw.
         await _contracts.DeleteAsync(victim);
+    }
+
+    [Theory]
+    [InlineData("OneWayNda")]
+    [InlineData("IndependentContractorAgreement")]
+    [InlineData("ConsultingAgreement")]
+    public async Task ArabicClauseTemplates_ExistForEveryContractType(string contractType)
+    {
+        using var context = new DraftEngineDbContext(_options);
+        await context.Database.MigrateAsync();
+
+        var clauses = await context.Clauses
+            .Where(clause => clause.ContractType == contractType && clause.LanguageCode == "ar")
+            .OrderBy(clause => clause.SortOrder)
+            .ToListAsync();
+
+        Assert.Equal(10, clauses.Count);
+        Assert.All(clauses, clause =>
+        {
+            Assert.False(clause.IsArchived);
+            Assert.False(string.IsNullOrWhiteSpace(clause.Title));
+            Assert.False(string.IsNullOrWhiteSpace(clause.BodyTemplate));
+            Assert.DoesNotContain("Confidential Information means", clause.BodyTemplate);
+        });
+        Assert.Contains(clauses, clause => clause.Category == "Governing Law");
     }
 }

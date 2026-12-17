@@ -1,15 +1,15 @@
 # Translation Status
 
-Updated: 2026-11-12
+Updated: 2026-12-09
 
 ## Resource coverage
 
 | Language | Resource file | Keys | Key parity | Human review |
 |---|---|---:|---|---|
-| English | `DraftEngine.App/Resources/Strings.resx` | 499 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
-| French | `DraftEngine.App/Resources/Strings.fr.resx` | 499 | Pass | Native-speaker review still required |
-| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 499 | Pass | Native-speaker and RTL layout review still required |
-| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 499 | Pass | Native-speaker review still required |
+| English | `DraftEngine.App/Resources/Strings.resx` | 617 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
+| French | `DraftEngine.App/Resources/Strings.fr.resx` | 617 | Pass | Native-speaker review still required |
+| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 617 | Pass | Native-speaker and RTL layout review still required |
+| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 617 | Pass | Native-speaker review still required |
 
 `LocalizationResourceTests.NoTranslationValue_IsEmpty` and
 `LocalizationResourceTests.EveryLocMarkupKey_ExistsInEveryLanguage` enforce non-empty
@@ -43,10 +43,11 @@ has not been viewed in any language, including Arabic RTL.**
 
 ## Remaining known gaps (Phase 4)
 
-- **C# UI strings.** `ClauseManagerViewModel`, `AnalyzeViewModel`, `AboutViewModel` and
-  `LicenseService` still build some user-visible status/dialog sentences in English (error
-  banners, update status, analysis progress, license evaluation messages). They are tracked in
-  `docs/I18N-INVENTORY.md`; page titles for the migrated screens now use resource keys.
+- **C# UI strings.** Resolved on `integration/rc1` (2026-12-09): the user-visible status,
+  dialog, filter, severity, contract-type and license sentences in `ClauseManagerViewModel`,
+  `AnalyzeViewModel`, `AboutViewModel` and `LicenseService` now use resource keys in all four
+  languages (42 new keys). Core-generated license verification messages (from
+  `LicenseKeyVerifier`) are still English strings returned by the core service.
 - **Clause and legal text** is seed data and is intentionally English-only until a lawyer
   reviews each language.
 - **Visual verification.** No screen has been checked visually in any language; Arabic RTL

@@ -6,10 +6,10 @@ Updated: 2026-12-09
 
 | Language | Resource file | Keys | Key parity | Human review |
 |---|---|---:|---|---|
-| English | `DraftEngine.App/Resources/Strings.resx` | 617 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
-| French | `DraftEngine.App/Resources/Strings.fr.resx` | 617 | Pass | Native-speaker review still required |
-| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 617 | Pass | Native-speaker and RTL layout review still required |
-| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 617 | Pass | Native-speaker review still required |
+| English | `DraftEngine.App/Resources/Strings.resx` | 636 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
+| French | `DraftEngine.App/Resources/Strings.fr.resx` | 636 | Pass | Native-speaker review still required |
+| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 636 | Pass | Native-speaker and RTL layout review still required |
+| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 636 | Pass | Native-speaker review still required |
 
 `LocalizationResourceTests.NoTranslationValue_IsEmpty` and
 `LocalizationResourceTests.EveryLocMarkupKey_ExistsInEveryLanguage` enforce non-empty

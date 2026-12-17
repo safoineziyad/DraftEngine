@@ -20,12 +20,12 @@ Owner: integration agent. One line per batch; the NEXT STEP line is the resume p
   `6c79a01` repeats the same message on top of `955a01b` (single parent).
 - Re-verified 2026-12-09: `git merge-base --is-ancestor` reports MERGED for all three `origin/*` tips.
 - Suite after the merges: 564 tests (31 Analysis + 339 Tests + 194 App), 0 failed. Build: 0 warnings, 0 errors.
-- resx keys per language: base `c734130` had 546; audit merge 559; profile merge 575; BUG-4 commit adds 42 -> **617** (all four files, no duplicate keys).
+- resx keys per language: base `c734130` had 546; audit merge 559; profile merge 575; BUG-4 commit adds 42 -> **636** entries per file on the rebased tree. Note: `origin/integration/rc1` already contains 17 duplicate key entries per file from earlier merges (619 unique keys); the rebase kept them and added the 42 new keys once each.
 
 ## Bug-fix batch (2026-12-09)
 
 - `a97f35e` BUG-2: removed `.tmpdiag/`, added it to `.gitignore`.
-- `30835d5` BUG-3: archived stale audit/i18n docs; fixed `TRANSLATION-STATUS.md` key count to 617.
+- `30835d5` BUG-3: archived stale audit/i18n docs; fixed `TRANSLATION-STATUS.md` key count to 636.
 - `e1c6f84` BUG-4: localized remaining C# strings in `ClauseManagerViewModel`, `AnalyzeViewModel`,
   `AboutViewModel` and `LicenseService` (+42 keys per language).
 

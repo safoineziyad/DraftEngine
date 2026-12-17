@@ -25,6 +25,20 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
     private readonly UpdateFlowViewModel? _updates;
     private readonly ILicenseService _licenseService;
 
+    /// <summary>Localized string with an English fallback when the resource service is not ready.</summary>
+    private static string L(string key, string fallback, params object[] arguments)
+    {
+        var value = DraftEngine.App.Services.Localization.LocalizationSource.Current.Service?.GetString(key, arguments);
+        if (string.IsNullOrEmpty(value) || value == key || value == $"[{key}]")
+        {
+            return arguments.Length == 0
+                ? fallback
+                : string.Format(System.Globalization.CultureInfo.CurrentCulture, fallback, arguments);
+        }
+
+        return value;
+    }
+
     /// <summary>Page title shown in the header.</summary>
     public string PageTitle =>
         DraftEngine.App.Services.Localization.LocalizationSource.Current.Service?.GetString("About.PageTitle")
@@ -60,11 +74,11 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         try
         {
             Clipboard.SetText(DiagnosticsText);
-            UpdateStatus = "Diagnostics copied (version, Windows and .NET only).";
+            UpdateStatus = L("About.Status.DiagnosticsCopied", "Diagnostics copied (version, Windows and .NET only).");
         }
         catch (Exception)
         {
-            UpdateStatus = "The clipboard is unavailable.";
+            UpdateStatus = L("Common.ClipboardUnavailable", "The clipboard is unavailable.");
         }
     }
 
@@ -84,7 +98,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
 
     /// <summary>Friendly license status text.</summary>
     [ObservableProperty]
-    private string licenseStatus = "No license has been activated.";
+    private string licenseStatus = L("About.Status.NoLicense", "No license has been activated.");
 
     /// <summary>True when a usable license is active.</summary>
     [ObservableProperty]
@@ -119,7 +133,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Warning(ex, "Could not open the log folder.");
-            UpdateStatus = "The log folder could not be opened.";
+            UpdateStatus = L("About.Status.LogsOpenFailed", "The log folder could not be opened.");
         }
     }
 
@@ -135,7 +149,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Warning(ex, "Could not open the data folder.");
-            UpdateStatus = "The data folder could not be opened.";
+            UpdateStatus = L("About.Status.DataOpenFailed", "The data folder could not be opened.");
         }
     }
 
@@ -145,7 +159,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
     {
         if (!IsLicensingEnabled)
         {
-            LicenseStatus = "Licensing is disabled in this build.";
+            LicenseStatus = L("About.Status.LicensingDisabled", "Licensing is disabled in this build.");
             return;
         }
 
@@ -161,7 +175,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Warning(ex, "License activation failed.");
-            LicenseStatus = "The license could not be activated. Check the key and try again.";
+            LicenseStatus = L("About.Status.ActivationFailed", "The license could not be activated. Check the key and try again.");
         }
     }
 
@@ -170,7 +184,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         if (!IsLicensingEnabled)
         {
             IsLicensed = false;
-            LicenseStatus = "Licensing is disabled in this build.";
+            LicenseStatus = L("About.Status.LicensingDisabled", "Licensing is disabled in this build.");
             return;
         }
 
@@ -181,7 +195,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Warning(ex, "Could not read the saved license.");
-            LicenseStatus = "The saved license could not be read.";
+            LicenseStatus = L("About.Status.LicenseReadFailed", "The saved license could not be read.");
         }
     }
 
@@ -189,7 +203,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
     {
         IsLicensed = evaluation.IsUsable;
         LicenseStatus = evaluation.IsUsable
-            ? $"{evaluation.Tier} license · expires {evaluation.ExpiresAt?.ToLocalTime():d}"
+            ? L("About.Status.ActiveLicense", "{0} license · expires {1}", evaluation.Tier, evaluation.ExpiresAt?.ToLocalTime().ToString("d") ?? string.Empty)
             : evaluation.Message;
     }
 }

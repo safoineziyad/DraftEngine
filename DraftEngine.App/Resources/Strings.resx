@@ -598,4 +598,46 @@
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exported to {0}. The export history could not be updated.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Manage Countries in Settings</value></data>
   <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic</value></data>
+  <data name="Analyze.Status.AiSaved" xml:space="preserve"><value>Analysis saved. AI reviewed the document; {0} AI findings kept, {1} discarded as ungrounded.</value></data>
+  <data name="Analyze.Status.SavedOffline" xml:space="preserve"><value>Analysis saved. Deterministic checks completed offline.</value></data>
+  <data name="Analyze.Status.AnalysisFailed" xml:space="preserve"><value>The document could not be analyzed.</value></data>
+  <data name="Analyze.Status.ReportExported" xml:space="preserve"><value>Review report exported. It includes the legal-review disclaimer.</value></data>
+  <data name="Analyze.Status.ReportExportFailed" xml:space="preserve"><value>The report could not be exported.</value></data>
+  <data name="Analyze.Status.FixCopied" xml:space="preserve"><value>Suggested fix copied to the clipboard.</value></data>
+  <data name="Analyze.Status.OpenFailed" xml:space="preserve"><value>That analysis could not be opened.</value></data>
+  <data name="Analyze.Status.Opened" xml:space="preserve"><value>Saved analysis opened.</value></data>
+  <data name="Analyze.Status.ChooseToArchive" xml:space="preserve"><value>Choose a saved analysis to archive.</value></data>
+  <data name="Analyze.Status.Archived" xml:space="preserve"><value>Analysis archived. It remains in the database.</value></data>
+  <data name="Common.ClipboardUnavailable" xml:space="preserve"><value>The clipboard is unavailable.</value></data>
+  <data name="Analyze.Dialog.ChooseFileTitle" xml:space="preserve"><value>Choose a contract to analyze</value></data>
+  <data name="Analyze.Dialog.ExportReportTitle" xml:space="preserve"><value>Export review report</value></data>
+  <data name="Analyze.Dialog.ContractFilter" xml:space="preserve"><value>Contracts (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Text (*.txt)|*.txt</value></data>
+  <data name="Analyze.Dialog.PdfFilter" xml:space="preserve"><value>PDF (*.pdf)|*.pdf</value></data>
+  <data name="Analyze.Dialog.DocxFilter" xml:space="preserve"><value>Word document (*.docx)|*.docx</value></data>
+  <data name="Analyze.AiHint.WithKey" xml:space="preserve"><value>AI review uses the key and endpoint from Settings.</value></data>
+  <data name="Analyze.AiHint.NoKey" xml:space="preserve"><value>Configure an API key in Settings to use AI review.</value></data>
+  <data name="Analyze.AiHint.ConsentRequired" xml:space="preserve"><value>AI review is off until you grant consent in Settings.</value></data>
+  <data name="Analyze.FindingCount.One" xml:space="preserve"><value>1 finding</value></data>
+  <data name="Analyze.FindingCount.Many" xml:space="preserve"><value>{0} findings</value></data>
+  <data name="Analyze.ContractType.Generic" xml:space="preserve"><value>Other / generic contract</value></data>
+  <data name="Analyze.Severity.Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Analyze.Severity.Low" xml:space="preserve"><value>Low</value></data>
+  <data name="Analyze.Severity.Medium" xml:space="preserve"><value>Medium</value></data>
+  <data name="Analyze.Severity.High" xml:space="preserve"><value>High</value></data>
+  <data name="Analyze.Severity.Critical" xml:space="preserve"><value>Critical</value></data>
+  <data name="About.Status.DiagnosticsCopied" xml:space="preserve"><value>Diagnostics copied (version, Windows and .NET only).</value></data>
+  <data name="About.Status.LogsOpenFailed" xml:space="preserve"><value>The log folder could not be opened.</value></data>
+  <data name="About.Status.DataOpenFailed" xml:space="preserve"><value>The data folder could not be opened.</value></data>
+  <data name="About.Status.LicensingDisabled" xml:space="preserve"><value>Licensing is disabled in this build.</value></data>
+  <data name="About.Status.ActivationFailed" xml:space="preserve"><value>The license could not be activated. Check the key and try again.</value></data>
+  <data name="About.Status.LicenseReadFailed" xml:space="preserve"><value>The saved license could not be read.</value></data>
+  <data name="About.Status.NoLicense" xml:space="preserve"><value>No license has been activated.</value></data>
+  <data name="About.Status.ActiveLicense" xml:space="preserve"><value>{0} license · expires {1}</value></data>
+  <data name="License.Status.NotActivated" xml:space="preserve"><value>No license has been activated.</value></data>
+  <data name="License.Status.NotActivatedOnComputer" xml:space="preserve"><value>No license has been activated on this computer.</value></data>
+  <data name="License.Status.ReadFailed" xml:space="preserve"><value>The saved license could not be read. Enter your license key again.</value></data>
+  <data name="License.Status.PasteKey" xml:space="preserve"><value>Paste the license key you received.</value></data>
+  <data name="Clause.Filter.All" xml:space="preserve"><value>All</value></data>
+  <data name="Clause.Source.System" xml:space="preserve"><value>System</value></data>
+  <data name="Clause.Source.User" xml:space="preserve"><value>User</value></data>
 </root>

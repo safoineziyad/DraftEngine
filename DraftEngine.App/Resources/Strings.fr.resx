@@ -598,4 +598,46 @@
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exporté vers {0}. L'historique des exportations n'a pas pu être mis à jour.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Gérer les pays dans les paramètres</value></data>
   <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic</value></data>
+  <data name="Analyze.Status.AiSaved" xml:space="preserve"><value>Analyse enregistrée. L'IA a examiné le document ; {0} constats IA conservés, {1} écartés car non fondés.</value></data>
+  <data name="Analyze.Status.SavedOffline" xml:space="preserve"><value>Analyse enregistrée. Les vérifications déterministes sont terminées hors ligne.</value></data>
+  <data name="Analyze.Status.AnalysisFailed" xml:space="preserve"><value>Le document n'a pas pu être analysé.</value></data>
+  <data name="Analyze.Status.ReportExported" xml:space="preserve"><value>Rapport d'analyse exporté. Il contient l'avertissement de relecture juridique.</value></data>
+  <data name="Analyze.Status.ReportExportFailed" xml:space="preserve"><value>Le rapport n'a pas pu être exporté.</value></data>
+  <data name="Analyze.Status.FixCopied" xml:space="preserve"><value>Correction suggérée copiée dans le presse-papiers.</value></data>
+  <data name="Analyze.Status.OpenFailed" xml:space="preserve"><value>Cette analyse n'a pas pu être ouverte.</value></data>
+  <data name="Analyze.Status.Opened" xml:space="preserve"><value>Analyse enregistrée ouverte.</value></data>
+  <data name="Analyze.Status.ChooseToArchive" xml:space="preserve"><value>Choisissez une analyse enregistrée à archiver.</value></data>
+  <data name="Analyze.Status.Archived" xml:space="preserve"><value>Analyse archivée. Elle reste dans la base de données.</value></data>
+  <data name="Common.ClipboardUnavailable" xml:space="preserve"><value>Le presse-papiers n'est pas disponible.</value></data>
+  <data name="Analyze.Dialog.ChooseFileTitle" xml:space="preserve"><value>Choisir un contrat à analyser</value></data>
+  <data name="Analyze.Dialog.ExportReportTitle" xml:space="preserve"><value>Exporter le rapport d'analyse</value></data>
+  <data name="Analyze.Dialog.ContractFilter" xml:space="preserve"><value>Contrats (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Texte (*.txt)|*.txt</value></data>
+  <data name="Analyze.Dialog.PdfFilter" xml:space="preserve"><value>PDF (*.pdf)|*.pdf</value></data>
+  <data name="Analyze.Dialog.DocxFilter" xml:space="preserve"><value>Document Word (*.docx)|*.docx</value></data>
+  <data name="Analyze.AiHint.WithKey" xml:space="preserve"><value>L'analyse IA utilise la clé et le point de terminaison des Paramètres.</value></data>
+  <data name="Analyze.AiHint.NoKey" xml:space="preserve"><value>Configurez une clé API dans les Paramètres pour utiliser l'analyse IA.</value></data>
+  <data name="Analyze.AiHint.ConsentRequired" xml:space="preserve"><value>L'analyse IA est désactivée jusqu'à ce que vous donniez votre consentement dans les Paramètres.</value></data>
+  <data name="Analyze.FindingCount.One" xml:space="preserve"><value>1 constat</value></data>
+  <data name="Analyze.FindingCount.Many" xml:space="preserve"><value>{0} constats</value></data>
+  <data name="Analyze.ContractType.Generic" xml:space="preserve"><value>Autre / contrat générique</value></data>
+  <data name="Analyze.Severity.Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Analyze.Severity.Low" xml:space="preserve"><value>Faible</value></data>
+  <data name="Analyze.Severity.Medium" xml:space="preserve"><value>Moyen</value></data>
+  <data name="Analyze.Severity.High" xml:space="preserve"><value>Élevé</value></data>
+  <data name="Analyze.Severity.Critical" xml:space="preserve"><value>Critique</value></data>
+  <data name="About.Status.DiagnosticsCopied" xml:space="preserve"><value>Diagnostics copiés (version, Windows et .NET uniquement).</value></data>
+  <data name="About.Status.LogsOpenFailed" xml:space="preserve"><value>Le dossier des journaux n'a pas pu être ouvert.</value></data>
+  <data name="About.Status.DataOpenFailed" xml:space="preserve"><value>Le dossier de données n'a pas pu être ouvert.</value></data>
+  <data name="About.Status.LicensingDisabled" xml:space="preserve"><value>La licence est désactivée dans cette version.</value></data>
+  <data name="About.Status.ActivationFailed" xml:space="preserve"><value>La licence n'a pas pu être activée. Vérifiez la clé et réessayez.</value></data>
+  <data name="About.Status.LicenseReadFailed" xml:space="preserve"><value>La licence enregistrée n'a pas pu être lue.</value></data>
+  <data name="About.Status.NoLicense" xml:space="preserve"><value>Aucune licence n'a été activée.</value></data>
+  <data name="About.Status.ActiveLicense" xml:space="preserve"><value>Licence {0} · expire le {1}</value></data>
+  <data name="License.Status.NotActivated" xml:space="preserve"><value>Aucune licence n'a été activée.</value></data>
+  <data name="License.Status.NotActivatedOnComputer" xml:space="preserve"><value>Aucune licence n'a été activée sur cet ordinateur.</value></data>
+  <data name="License.Status.ReadFailed" xml:space="preserve"><value>La licence enregistrée n'a pas pu être lue. Saisissez à nouveau votre clé de licence.</value></data>
+  <data name="License.Status.PasteKey" xml:space="preserve"><value>Collez la clé de licence que vous avez reçue.</value></data>
+  <data name="Clause.Filter.All" xml:space="preserve"><value>Tous</value></data>
+  <data name="Clause.Source.System" xml:space="preserve"><value>Système</value></data>
+  <data name="Clause.Source.User" xml:space="preserve"><value>Utilisateur</value></data>
 </root>

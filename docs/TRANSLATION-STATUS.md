@@ -1,15 +1,17 @@
 # Translation Status
 
+> The 17 pre-existing duplicate keys per file were removed to mirror main's ea717e4/252a06c repair (no key added, renamed or re-translated).
+
 Updated: 2026-12-09
 
 ## Resource coverage
 
 | Language | Resource file | Keys | Key parity | Human review |
 |---|---|---:|---|---|
-| English | `DraftEngine.App/Resources/Strings.resx` | 636 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
-| French | `DraftEngine.App/Resources/Strings.fr.resx` | 636 | Pass | Native-speaker review still required |
-| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 636 | Pass | Native-speaker and RTL layout review still required |
-| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 636 | Pass | Native-speaker review still required |
+| English | `DraftEngine.App/Resources/Strings.resx` | 619 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
+| French | `DraftEngine.App/Resources/Strings.fr.resx` | 619 | Pass | Native-speaker review still required |
+| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 619 | Pass | Native-speaker and RTL layout review still required |
+| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 619 | Pass | Native-speaker review still required |
 
 `LocalizationResourceTests.NoTranslationValue_IsEmpty` and
 `LocalizationResourceTests.EveryLocMarkupKey_ExistsInEveryLanguage` enforce non-empty

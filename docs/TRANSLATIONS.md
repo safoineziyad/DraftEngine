@@ -1,8 +1,10 @@
 # DraftEngine — Translation Status and Glossary
 
+> The 17 pre-existing duplicate keys per file were removed to mirror main's ea717e4/252a06c repair (no key added, renamed or re-translated).
+
 > **SUPERSEDED — see `docs/TRANSLATION-STATUS.md` (2026-12-09).** This page describes the early
 > `feature/i18n-theme` state (164 keys, remaining screens tracked by `PendingMigration`). Current
-> state: 636 keys per language in EN/FR/AR/ES, and `PendingMigration` is empty (XAML literal
+> state: 619 keys per language in EN/FR/AR/ES, and `PendingMigration` is empty (XAML literal
 > baseline 0). Kept for the glossary and review process; do not use the counts below for current status.
 
 **Status:** translation source of truth for the `feature/i18n-theme` branch.

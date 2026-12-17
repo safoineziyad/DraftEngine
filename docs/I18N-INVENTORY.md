@@ -1,9 +1,11 @@
 ﻿# DraftEngine — i18n Inventory (Step 1 baseline)
 
+> The 17 pre-existing duplicate keys per file were removed to mirror main's ea717e4/252a06c repair (no key added, renamed or re-translated).
+
 > **Final state (2026-12-09) — supersedes the Step 1 scan below, which is kept for history.**
 > - XAML: all screens are migrated to `{loc:T}` keys; `docs/i18n-baseline.txt` is 0 and
 >   `LocalizationResourceTests.PendingMigration` is empty.
-> - Resources: 636 keys per language (EN/FR/AR/ES), parity enforced by `LocalizationResourceTests`.
+> - Resources: 619 keys per language (EN/FR/AR/ES), parity enforced by `LocalizationResourceTests`.
 > - C#: the remaining user-facing strings in `ClauseManagerViewModel`, `AnalyzeViewModel`,
 >   `AboutViewModel` and `LicenseService` are migrated to resource keys (status lines, dialogs,
 >   file filters, severity labels, contract-type names, license messages and clause filters).

@@ -11,9 +11,6 @@ public enum AiProviderPreset
     /// <summary>Any OpenAI-compatible endpoint (OpenAI itself, gateways, hosted proxies).</summary>
     OpenAiCompatible,
 
-    /// <summary>Anthropic Claude API (https://api.anthropic.com/v1/).</summary>
-    Anthropic,
-
     /// <summary>Azure OpenAI: <c>api-key</c> header and a per-deployment path in the base URL.</summary>
     AzureOpenAi,
 
@@ -23,11 +20,12 @@ public enum AiProviderPreset
     /// <summary>LM Studio, usually http://localhost:1234/v1/ — no key required.</summary>
     LmStudio,
 
-    /// <summary>Anthropic (Claude): <c>x-api-key</c> plus the <c>anthropic-version</c> header.</summary>
-    Anthropic,
-
     /// <summary>Custom endpoint; behaves like <see cref="OpenAiCompatible"/> but has no default URL.</summary>
     Custom,
+
+    /// <summary>Anthropic (Claude): <c>x-api-key</c> header and an API version header. Kept last so
+    /// the numeric values of the other members stay stable.</summary>
+    Anthropic,
 }
 
 /// <summary>
@@ -88,7 +86,6 @@ public sealed class AiProfile
         AiProviderPreset.Anthropic => "https://api.anthropic.com/v1/",
         AiProviderPreset.Ollama => "http://localhost:11434/v1/",
         AiProviderPreset.LmStudio => "http://localhost:1234/v1/",
-        AiProviderPreset.Anthropic => "https://api.anthropic.com/v1/",
         _ => string.Empty,
     };
 

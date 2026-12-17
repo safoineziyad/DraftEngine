@@ -12,9 +12,21 @@ Owner: integration agent. One line per batch; the NEXT STEP line is the resume p
 - Branches measured in isolated worktrees: audit 513/0 fail, save 503/0 fail, profile 411/0 fail.
 - `feature/morocco-data-mode` does not exist anywhere on the remote.
 
-## Phase 1 — integrate
+## Phase 1 — integrate (done)
 
-Not started.
+- `6fd1d30` "merge: data safety" merges `fix/audit-data-safety` (`d5fee8d`).
+- `6fcfcdb` "merge: morocco data mode" merges `wip/unfinished-save` (`b728646`).
+- `955a01b` "merge: complete profile mode and rc1 integration" merges `feature/profile-mode` (`3236359`).
+  `6c79a01` repeats the same message on top of `955a01b` (single parent).
+- Re-verified 2026-12-09: `git merge-base --is-ancestor` reports MERGED for all three `origin/*` tips.
+- Suite after the merges: 564 tests (31 Analysis + 339 Tests + 194 App), 0 failed. Build: 0 warnings, 0 errors.
+- resx keys per language: base `c734130` had 546; audit merge 559; profile merge 575; BUG-4 commit adds 42 -> **617** (all four files, no duplicate keys).
 
-NEXT STEP: merge `fix/audit-data-safety` into `integration/rc1`, build Release, run the full suite,
-commit, then repeat for `wip/unfinished-save` and `feature/profile-mode`.
+## Bug-fix batch (2026-12-09)
+
+- `a97f35e` BUG-2: removed `.tmpdiag/`, added it to `.gitignore`.
+- `30835d5` BUG-3: archived stale audit/i18n docs; fixed `TRANSLATION-STATUS.md` key count to 617.
+- `e1c6f84` BUG-4: localized remaining C# strings in `ClauseManagerViewModel`, `AnalyzeViewModel`,
+  `AboutViewModel` and `LicenseService` (+42 keys per language).
+
+NEXT STEP: push `integration/rc1` after the gate, then start Phase 2 review.

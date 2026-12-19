@@ -22,10 +22,13 @@ namespace DraftEngine.App.ViewModels;
 /// <summary>Row wrapper for a finding in the Analyze page.</summary>
 public sealed class FindingRowViewModel
 {
-    public FindingRowViewModel(AnalysisFinding finding)
+    public FindingRowViewModel(AnalysisFinding finding, Func<string, string>? localize = null)
     {
         Finding = finding;
-        SeverityLabel = finding.Severity.ToString();
+        var key = "Analyze.Severity." + finding.Severity;
+        SeverityLabel = localize?.Invoke(key)
+            ?? DraftEngine.App.Services.Localization.LocalizationSource.Current.Service?.GetString(key)
+            ?? finding.Severity.ToString();
         IsAi = finding.IsAiGenerated;
     }
 
@@ -65,7 +68,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     /// <summary>Mandatory disclaimer shown with every result and export.</summary>
     public string Disclaimer => AnalysisResult.Disclaimer;
 
-    public IReadOnlyList<ContractTypeOption> ContractTypes { get; private set; } = AllContractTypes;
+    public ObservableCollection<ContractTypeOption> ContractTypes { get; } = new();
 
     public ObservableCollection<FindingRowViewModel> Findings { get; } = new();
     public ObservableCollection<AnalyzedClause> Clauses { get; } = new();
@@ -88,13 +91,17 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     public bool IsAiPlanLocked =>
         _planService is not null && !_planService.CanUse(PlanFeature.AnalyzeWithAi);
     public bool HasApiKey => !string.IsNullOrWhiteSpace(_settings.Current.OpenAiApiKey);
-    public string AiConsentHint => IsAiPlanLocked
-        ? _localization.GetString("Plan.RequiredPro")
-        : CanUseAi
-            ? (HasApiKey ? "AI review uses the key and endpoint from Settings." : "Configure an API key in Settings to use AI review.")
-            : "AI review is off until you grant consent in Settings.";
+    public string AiConsentHint => CanUseAi
+        ? IsAiPlanLocked
+            ? L("Plan.RequiredPro", "Upgrade to a paid plan to use this feature.")
+            : HasApiKey
+                ? L("Analyze.AiHint.WithKey", "AI review uses the key and endpoint from Settings.")
+                : L("Analyze.AiHint.NoKey", "Configure an API key in Settings to use AI review.")
+        : L("Analyze.AiHint.ConsentRequired", "AI review is off until you grant consent in Settings.");
     public int FindingCount => Findings.Count;
-    public string FindingCountText => Findings.Count == 1 ? "1 finding" : $"{Findings.Count} findings";
+    public string FindingCountText => Findings.Count == 1
+        ? L("Analyze.FindingCount.One", "1 finding")
+        : L("Analyze.FindingCount.Many", "{0} findings", Findings.Count);
 
     private readonly DraftEngine.App.Services.Profiles.IProfileService? _profileService;
     private readonly DraftEngine.App.Services.Localization.ILocalizationService _localization;
@@ -122,9 +129,76 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         _localization = localization
             ?? DraftEngine.App.Services.Localization.LocalizationSource.Current.Service
             ?? new DraftEngine.App.Services.Localization.LocalizationService();
-        SelectedContractType = ContractTypes[0];
         _settings.SettingsChanged += OnSettingsChanged;
+        _localization.LanguageChanged += OnLanguageChanged;
         RefreshContractTypes();
+    }
+
+    /// <summary>Localized string; falls back to the English template when the key is absent.</summary>
+    private string L(string key, string fallback, params object[] arguments)
+    {
+        var value = _localization.GetString(key, arguments);
+        if (string.IsNullOrEmpty(value) || value == key || value == $"[{key}]")
+        {
+            return arguments.Length == 0
+                ? fallback
+                : string.Format(System.Globalization.CultureInfo.CurrentCulture, fallback, arguments);
+        }
+
+        return value;
+    }
+
+    private string ContractTypeName(string id, string key, string fallback) => L(key, fallback);
+
+    private void RefreshContractTypes()
+    {
+        var selectedId = SelectedContractType?.Id;
+        ContractTypes.Clear();
+        foreach (var type in AllContractTypes)
+        {
+            if (_planService is not null && !_planService.CanUse(PlanFeature.Analyze, type.Id))
+            {
+                continue;
+            }
+
+            var key = type.Id == "Generic"
+                ? "Analyze.ContractType.Generic"
+                : $"Wizard.Type.{type.Id}.Name";
+            ContractTypes.Add(new ContractTypeOption(
+                type.Id,
+                ContractTypeName(type.Id, key, type.DisplayName)));
+        }
+
+        SelectedContractType = ContractTypes.FirstOrDefault(option => option.Id == selectedId)
+            ?? ContractTypes.FirstOrDefault();
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        OnPropertyChanged(nameof(PageTitle));
+        OnPropertyChanged(nameof(AiConsentHint));
+        OnPropertyChanged(nameof(FindingCountText));
+        OnPropertyChanged(nameof(NotLegalAdviceText));
+        RefreshContractTypes();
+        RefreshFindingRows();
+    }
+
+    private void RefreshFindingRows()
+    {
+        if (Findings.Count == 0)
+        {
+            return;
+        }
+
+        var selected = SelectedFinding?.Finding;
+        var rows = Findings.Select(row => new FindingRowViewModel(row.Finding, key => _localization.GetString(key))).ToList();
+        Findings.Clear();
+        foreach (var row in rows)
+        {
+            Findings.Add(row);
+        }
+
+        SelectedFinding = Findings.FirstOrDefault(row => ReferenceEquals(row.Finding, selected)) ?? Findings[0];
     }
 
     private void OnSettingsChanged()
@@ -154,8 +228,8 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     {
         var dialog = new Microsoft.Win32.OpenFileDialog
         {
-            Title = "Choose a contract to analyze",
-            Filter = "Contracts (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Text (*.txt)|*.txt"
+            Title = L("Analyze.Dialog.ChooseFileTitle", "Choose a contract to analyze"),
+            Filter = L("Analyze.Dialog.ContractFilter", "Contracts (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Text (*.txt)|*.txt")
         };
         if (dialog.ShowDialog() != true)
         {
@@ -195,8 +269,8 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
 
             ApplyResult(result, await _analysisService.SaveAsync(result));
             StatusMessage = result.Statistics.AiUsed
-                ? $"Analysis saved. AI reviewed the document; {result.Statistics.AiFindingsAccepted} AI findings kept, {result.Statistics.AiFindingsDiscarded} discarded as ungrounded."
-                : "Analysis saved. Deterministic checks completed offline.";
+                ? L("Analyze.Status.AiSaved", "Analysis saved. AI reviewed the document; {0} AI findings kept, {1} discarded as ungrounded.", result.Statistics.AiFindingsAccepted, result.Statistics.AiFindingsDiscarded)
+                : L("Analyze.Status.SavedOffline", "Analysis saved. Deterministic checks completed offline.");
             if (result.Statistics.AiError is not null)
             {
                 StatusMessage = result.Statistics.AiError;
@@ -211,7 +285,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Error(ex, "Contract analysis failed.");
-            StatusMessage = "The document could not be analyzed.";
+            StatusMessage = L("Analyze.Status.AnalysisFailed", "The document could not be analyzed.");
         }
         finally
         {
@@ -226,7 +300,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         Clauses.Clear();
         foreach (var finding in result.Findings)
         {
-            Findings.Add(new FindingRowViewModel(finding));
+            Findings.Add(new FindingRowViewModel(finding, key => _localization.GetString(key)));
         }
 
         foreach (var clause in result.Clauses)
@@ -277,8 +351,10 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         var isPdf = string.Equals(format, "pdf", StringComparison.OrdinalIgnoreCase);
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
-            Title = "Export review report",
-            Filter = isPdf ? "PDF (*.pdf)|*.pdf" : "Word document (*.docx)|*.docx",
+            Title = L("Analyze.Dialog.ExportReportTitle", "Export review report"),
+            Filter = isPdf
+                ? L("Analyze.Dialog.PdfFilter", "PDF (*.pdf)|*.pdf")
+                : L("Analyze.Dialog.DocxFilter", "Word document (*.docx)|*.docx"),
             DefaultExt = isPdf ? ".pdf" : ".docx",
             FileName = $"review-{Path.GetFileNameWithoutExtension(_currentResult.Document.FileName)}.{(isPdf ? "pdf" : "docx")}"
         };
@@ -299,12 +375,12 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
                 await builder.BuildDocxAsync(_currentResult, dialog.FileName);
             }
 
-            StatusMessage = "Review report exported. It includes the legal-review disclaimer.";
+            StatusMessage = L("Analyze.Status.ReportExported", "Review report exported. It includes the legal-review disclaimer.");
         }
         catch (Exception ex)
         {
             Log.Error(ex, "Review report export failed.");
-            StatusMessage = "The report could not be exported.";
+            StatusMessage = L("Analyze.Status.ReportExportFailed", "The report could not be exported.");
         }
     }
 
@@ -319,11 +395,11 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         try
         {
             Clipboard.SetText(SelectedFinding.SuggestedFix);
-            StatusMessage = "Suggested fix copied to the clipboard.";
+            StatusMessage = L("Analyze.Status.FixCopied", "Suggested fix copied to the clipboard.");
         }
         catch (Exception)
         {
-            StatusMessage = "The clipboard is unavailable.";
+            StatusMessage = L("Common.ClipboardUnavailable", "The clipboard is unavailable.");
         }
     }
 
@@ -341,15 +417,15 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         var result = await _analysisService.LoadAsync(id);
         if (result is null)
         {
-            StatusMessage = "That analysis could not be opened.";
+            StatusMessage = L("Analyze.Status.OpenFailed", "That analysis could not be opened.");
             return;
         }
 
         ApplyResult(result, id);
         SelectedContractType = ContractTypes.FirstOrDefault(type => type.Id == result.Playbook.ContractType)
-            ?? ContractTypes[0];
+            ?? ContractTypes.FirstOrDefault();
         CurrentFilePath = result.Document.FileName;
-        StatusMessage = "Saved analysis opened.";
+        StatusMessage = L("Analyze.Status.Opened", "Saved analysis opened.");
     }
 
     [RelayCommand]
@@ -357,13 +433,13 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     {
         if (SelectedRecent is null)
         {
-            StatusMessage = "Choose a saved analysis to archive.";
+            StatusMessage = L("Analyze.Status.ChooseToArchive", "Choose a saved analysis to archive.");
             return;
         }
 
         await _analysisService.ArchiveAsync(SelectedRecent.Id);
         await ReloadRecentAsync();
-        StatusMessage = "Analysis archived. It remains in the database.";
+        StatusMessage = L("Analyze.Status.Archived", "Analysis archived. It remains in the database.");
     }
 
     private async Task ReloadRecentAsync()
@@ -374,25 +450,6 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         {
             RecentAnalyses.Add(summary);
         }
-    }
-
-    private void RefreshContractTypes()
-    {
-        ContractTypes = _planService is null
-            ? AllContractTypes
-            : AllContractTypes.Where(type => _planService.CanUse(PlanFeature.Analyze, type.Id)).ToArray();
-        if (ContractTypes.Count == 0)
-        {
-            ContractTypes = AllContractTypes;
-        }
-
-        if (SelectedContractType is null ||
-            !ContractTypes.Any(type => type.Id == SelectedContractType.Id))
-        {
-            SelectedContractType = ContractTypes[0];
-        }
-
-        OnPropertyChanged(nameof(ContractTypes));
     }
 
     private bool EnsurePlan(PlanFeature feature, string? scope = null)

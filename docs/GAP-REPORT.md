@@ -1,5 +1,12 @@
 # DraftEngine v0.4.0 — Stage A: Audit and Gap Report
 
+> The 17 pre-existing duplicate keys per file were removed to mirror main's ea717e4/252a06c repair (no key added, renamed or re-translated).
+
+> **ARCHIVED — superseded by `docs/TRANSLATION-STATUS.md`, `docs/STATUS-AUDIT.md` and `docs/PROGRESS.md` (2026-12-09).**
+> This is the 2026-11-08 Stage A snapshot (291 tests, 15/26 resx keys, no `ILocalizationService`).
+> Current state: 564 tests, 0 failed; 619 resx keys per language; live localization; theme and
+> High Contrast; jurisdictions; AI profiles; signed update flow. Kept for history; do not use for current status.
+
 **Test counts before audit**: `DraftEngine.Analysis.Tests`: 28, `DraftEngine.Tests`: 222, `DraftEngine.App.Tests`: 41, **Total**: 291.
 
 ---

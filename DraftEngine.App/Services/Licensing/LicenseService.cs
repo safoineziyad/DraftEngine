@@ -29,8 +29,14 @@ public sealed class LicenseService : ILicenseService
     private readonly IMachineIdProvider _machineIdProvider;
     private readonly string _licensePath;
 
+    private static string L(string key, string fallback)
+    {
+        var value = DraftEngine.App.Services.Localization.LocalizationSource.Current.Service?.GetString(key);
+        return string.IsNullOrEmpty(value) || value == key || value == $"[{key}]" ? fallback : value;
+    }
+
     private LicenseEvaluation _current =
-        new(LicenseStatus.Missing, null, "No license has been activated.");
+        new(LicenseStatus.Missing, null, L("License.Status.NotActivated", "No license has been activated."));
 
     /// <inheritdoc />
     public bool IsEnabled => _options.Features.LicensingEnabled;
@@ -73,7 +79,7 @@ public sealed class LicenseService : ILicenseService
             return _current = new LicenseEvaluation(
                 LicenseStatus.Missing,
                 null,
-                "No license has been activated on this computer.");
+                L("License.Status.NotActivatedOnComputer", "No license has been activated on this computer."));
         }
 
         StoredLicense? stored;
@@ -86,7 +92,7 @@ public sealed class LicenseService : ILicenseService
                 return _current = new LicenseEvaluation(
                     LicenseStatus.InvalidPayload,
                     null,
-                    "The saved license could not be read. Enter your license key again.");
+                    L("License.Status.ReadFailed", "The saved license could not be read. Enter your license key again."));
             }
 
             stored = JsonSerializer.Deserialize<StoredLicense>(plaintext);
@@ -105,7 +111,7 @@ public sealed class LicenseService : ILicenseService
             return _current = new LicenseEvaluation(
                 LicenseStatus.Missing,
                 null,
-                "No license has been activated on this computer.");
+                L("License.Status.NotActivatedOnComputer", "No license has been activated on this computer."));
         }
 
         var machineId = _machineIdProvider.CurrentMachineId;
@@ -159,7 +165,7 @@ public sealed class LicenseService : ILicenseService
             return _current = new LicenseEvaluation(
                 LicenseStatus.Missing,
                 null,
-                "Paste the license key you received.");
+                L("License.Status.PasteKey", "Paste the license key you received."));
         }
 
         var grace = TimeSpan.FromDays(Math.Max(0, _options.Features.LicenseGracePeriodDays));

@@ -23,10 +23,13 @@ namespace DraftEngine.App.ViewModels;
 public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
 {
     private const int CurrentUserId = 1;
+    // Internal filter token (also accepted as a raw value by tests and callers).
+    // The displayed label is localized through Clause.Filter.All.
     private const string AllFilter = "All";
     private readonly IClauseManagementService _clauseService;
     private readonly IPlanService? _planService;
     private readonly IUpgradeDialogService? _upgradeDialog;
+    private readonly DraftEngine.App.Services.Localization.ILocalizationService? _localization;
     private readonly List<Clause> _allClauses = new();
     private int _loadVersion;
 
@@ -43,8 +46,8 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     public ObservableCollection<Clause> Clauses { get; } = new();
     public ObservableCollection<string> ContractTypes { get; } =
         new(ContractTypeRegistry.All.Select(type => type.DisplayName));
-    public ObservableCollection<string> CategoryFilters { get; } = new() { AllFilter };
-    public ObservableCollection<string> SourceFilters { get; } = new() { AllFilter, "System", "User" };
+    public ObservableCollection<string> CategoryFilters { get; } = new();
+    public ObservableCollection<string> SourceFilters { get; } = new();
 
     [ObservableProperty]
     private string selectedContractType = ContractTypeRegistry.GetById(ContractTypeRegistry.MutualNdaId).DisplayName;
@@ -82,12 +85,83 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
 
     public ClauseManagerViewModel(
         IClauseManagementService clauseService,
+        DraftEngine.App.Services.Localization.ILocalizationService? localization = null,
         IPlanService? planService = null,
         IUpgradeDialogService? upgradeDialog = null)
     {
         _clauseService = clauseService ?? throw new ArgumentNullException(nameof(clauseService));
+        _localization = localization ?? DraftEngine.App.Services.Localization.LocalizationSource.Current.Service;
         _planService = planService;
         _upgradeDialog = upgradeDialog;
+        BuildFilterLists();
+        if (_localization is not null)
+        {
+            _localization.LanguageChanged += OnLanguageChanged;
+        }
+    }
+
+    private static string AllLabel => L("Clause.Filter.All", AllFilter);
+
+    private static bool IsAllFilter(string? filter) =>
+        string.Equals(filter, AllFilter, StringComparison.OrdinalIgnoreCase)
+        || string.Equals(filter, AllLabel, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Maps a displayed or raw source filter label back to its stored source value.</summary>
+    private static string SourceToken(string? filter)
+    {
+        if (IsAllFilter(filter)) return AllFilter;
+        if (string.Equals(filter, "System", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(filter, L("Clause.Source.System", "System"), StringComparison.OrdinalIgnoreCase))
+        {
+            return "System";
+        }
+
+        if (string.Equals(filter, "User", StringComparison.OrdinalIgnoreCase)
+            || string.Equals(filter, L("Clause.Source.User", "User"), StringComparison.OrdinalIgnoreCase))
+        {
+            return "User";
+        }
+
+        return filter ?? AllFilter;
+    }
+
+    private static string SourceLabel(string token) => token switch
+    {
+        AllFilter => AllLabel,
+        "System" => L("Clause.Source.System", "System"),
+        _ => L("Clause.Source.User", "User")
+    };
+
+    private void BuildFilterLists()
+    {
+        CategoryFilters.Clear();
+        CategoryFilters.Add(AllLabel);
+        SourceFilters.Clear();
+        SourceFilters.Add(AllLabel);
+        SourceFilters.Add(L("Clause.Source.System", "System"));
+        SourceFilters.Add(L("Clause.Source.User", "User"));
+        SelectedCategoryFilter = AllLabel;
+        SelectedSourceFilter = AllLabel;
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        var category = SelectedCategoryFilter;
+        var sourceToken = SourceToken(SelectedSourceFilter);
+
+        if (CategoryFilters.Count > 0)
+        {
+            CategoryFilters[0] = AllLabel;
+        }
+
+        SourceFilters.Clear();
+        SourceFilters.Add(AllLabel);
+        SourceFilters.Add(L("Clause.Source.System", "System"));
+        SourceFilters.Add(L("Clause.Source.User", "User"));
+
+        SelectedCategoryFilter = IsAllFilter(category) || !CategoryFilters.Contains(category) ? AllLabel : category;
+        SelectedSourceFilter = SourceLabel(sourceToken);
+        OnPropertyChanged(nameof(PageTitle));
     }
 
     public void OnNavigatedTo(object? parameter)
@@ -102,7 +176,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
 
     partial void OnSelectedContractTypeChanged(string value)
     {
-        SelectedCategoryFilter = AllFilter;
+        SelectedCategoryFilter = AllLabel;
         _ = LoadAsync();
     }
 
@@ -323,7 +397,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     {
         var selected = SelectedCategoryFilter;
         CategoryFilters.Clear();
-        CategoryFilters.Add(AllFilter);
+        CategoryFilters.Add(AllLabel);
         foreach (var category in _allClauses.Select(clause => clause.Category)
                      .Where(category => !string.IsNullOrWhiteSpace(category))
                      .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -332,16 +406,17 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
             CategoryFilters.Add(category);
         }
 
-        SelectedCategoryFilter = CategoryFilters.Contains(selected) ? selected : AllFilter;
+        SelectedCategoryFilter = IsAllFilter(selected) || !CategoryFilters.Contains(selected) ? AllLabel : selected;
     }
 
     private void RefreshVisibleClauses()
     {
+        var sourceToken = SourceToken(SelectedSourceFilter);
         var visible = _allClauses.Where(clause =>
-            (SelectedCategoryFilter == AllFilter ||
+            (IsAllFilter(SelectedCategoryFilter) ||
              string.Equals(clause.Category, SelectedCategoryFilter, StringComparison.OrdinalIgnoreCase)) &&
-            (SelectedSourceFilter == AllFilter ||
-             string.Equals(clause.Source, SelectedSourceFilter, StringComparison.OrdinalIgnoreCase)));
+            (IsAllFilter(SelectedSourceFilter) ||
+             string.Equals(clause.Source, sourceToken, StringComparison.OrdinalIgnoreCase)));
         Clauses.Clear();
         foreach (var clause in visible)
             Clauses.Add(clause);

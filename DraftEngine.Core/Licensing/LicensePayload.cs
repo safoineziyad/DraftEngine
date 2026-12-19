@@ -12,6 +12,9 @@ public sealed class LicensePayload
     /// <summary>Stable identifier for the issued license (for support, not validation).</summary>
     public string LicenseId { get; set; } = string.Empty;
 
+    /// <summary>Optional product plan name supplied by the issuer.</summary>
+    public string? Plan { get; set; }
+
     /// <summary>The licensed person or company.</summary>
     public string DisplayName { get; set; } = string.Empty;
 
@@ -29,4 +32,19 @@ public sealed class LicensePayload
 
     /// <summary>When the license expires. <c>null</c> means a perpetual license.</summary>
     public DateTimeOffset? ExpiresAt { get; set; }
+
+    /// <summary>Optional account identifier supplied by the issuer.</summary>
+    public string? UserId { get; set; }
+
+    /// <summary>Optional subscription identifier supplied by the issuer.</summary>
+    public string? SubscriptionId { get; set; }
+
+    /// <summary>Optional machine binding supplied by the issuer.</summary>
+    public string? MachineId { get; set; }
+
+    /// <summary>Optional unique issuance nonce.</summary>
+    public string? Nonce { get; set; }
+
+    /// <summary>Whether the issuer has revoked this signed license.</summary>
+    public bool Revoked { get; set; }
 }

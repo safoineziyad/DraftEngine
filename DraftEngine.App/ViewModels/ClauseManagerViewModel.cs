@@ -7,7 +7,9 @@ using System.Windows;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Services;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using DraftEngine.Core.Models.ContractTypes;
 using Serilog;
@@ -23,6 +25,8 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     private const int CurrentUserId = 1;
     private const string AllFilter = "All";
     private readonly IClauseManagementService _clauseService;
+    private readonly IPlanService? _planService;
+    private readonly IUpgradeDialogService? _upgradeDialog;
     private readonly List<Clause> _allClauses = new();
     private int _loadVersion;
 
@@ -66,20 +70,35 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     [ObservableProperty]
     private string? placeholderWarning;
 
-    public bool CanSave => IsEditMode && SelectedClause is { Source: "User" };
-    public bool CanEditSelected => SelectedClause is { Source: "User" } && !SelectedClause.IsArchived;
-    public bool CanDuplicateSelected => SelectedClause is not null;
-    public bool CanArchiveSelected => SelectedClause is { Source: "User", IsArchived: false };
+    public bool IsReadOnly =>
+        _planService is not null && !_planService.CanUse(PlanFeature.ClauseManagerWrite);
+    public bool CanSave => !IsReadOnly && IsEditMode && SelectedClause is { Source: "User" };
+    public bool CanEditSelected => !IsReadOnly && SelectedClause is { Source: "User" } && !SelectedClause.IsArchived;
+    public bool CanDuplicateSelected => !IsReadOnly && SelectedClause is not null;
+    public bool CanArchiveSelected => !IsReadOnly && SelectedClause is { Source: "User", IsArchived: false };
     public bool HasError => ErrorMessage is not null;
     public bool HasNoClauses => Clauses.Count == 0;
     public bool HasPlaceholderWarning => PlaceholderWarning is not null;
 
-    public ClauseManagerViewModel(IClauseManagementService clauseService)
+    public ClauseManagerViewModel(
+        IClauseManagementService clauseService,
+        IPlanService? planService = null,
+        IUpgradeDialogService? upgradeDialog = null)
     {
         _clauseService = clauseService ?? throw new ArgumentNullException(nameof(clauseService));
+        _planService = planService;
+        _upgradeDialog = upgradeDialog;
     }
 
-    public void OnNavigatedTo(object? parameter) => _ = LoadAsync();
+    public void OnNavigatedTo(object? parameter)
+    {
+        OnPropertyChanged(nameof(IsReadOnly));
+        OnPropertyChanged(nameof(CanSave));
+        OnPropertyChanged(nameof(CanEditSelected));
+        OnPropertyChanged(nameof(CanDuplicateSelected));
+        OnPropertyChanged(nameof(CanArchiveSelected));
+        _ = LoadAsync();
+    }
 
     partial void OnSelectedContractTypeChanged(string value)
     {
@@ -135,6 +154,8 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     [RelayCommand]
     private void NewClause()
     {
+        if (!EnsurePlan()) return;
+
         SelectedClause = new Clause
         {
             ContractType = ContractTypeRegistry.GetByDisplayName(SelectedContractType).Id,
@@ -150,6 +171,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     [RelayCommand]
     private void EditClause(Clause? clause)
     {
+        if (!EnsurePlan()) return;
         if (clause is not { Source: "User", IsArchived: false }) return;
         SelectedClause = clause.Clone();
         PlaceholderWarning = null;
@@ -159,6 +181,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     [RelayCommand]
     private async Task DuplicateClauseAsync(Clause? clause)
     {
+        if (!EnsurePlan()) return;
         if (clause is null) return;
 
         try
@@ -185,6 +208,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     [RelayCommand]
     private async Task ArchiveClauseAsync(Clause? clause)
     {
+        if (!EnsurePlan()) return;
         if (clause is not { Source: "User", IsArchived: false }) return;
 
         var confirm = MessageBox.Show(
@@ -216,6 +240,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
     [RelayCommand]
     private async Task SaveAsync()
     {
+        if (!EnsurePlan()) return;
         var clause = SelectedClause;
         if (clause is null || !CanSave) return;
 
@@ -272,6 +297,17 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
         {
             IsLoading = false;
         }
+    }
+
+    private bool EnsurePlan()
+    {
+        if (_planService is null || _planService.CanUse(PlanFeature.ClauseManagerWrite))
+        {
+            return true;
+        }
+
+        _upgradeDialog?.Show(PlanFeature.ClauseManagerWrite, _planService.State);
+        return false;
     }
 
     [RelayCommand]

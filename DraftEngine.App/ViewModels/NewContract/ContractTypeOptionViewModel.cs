@@ -32,6 +32,9 @@ public partial class ContractTypeOptionViewModel : ObservableObject
     /// <summary>Whether the user can select this contract type. False shows the "Coming soon" badge.</summary>
     public bool IsAvailable { get; }
 
+    /// <summary>Whether the type is implemented but requires a paid plan.</summary>
+    public bool IsPlanLocked { get; }
+
     /// <summary>Whether the card is visibly marked "Coming soon" (inverse of <see cref="IsAvailable"/>).</summary>
     public bool IsComingSoon => !IsAvailable;
 
@@ -39,10 +42,12 @@ public partial class ContractTypeOptionViewModel : ObservableObject
     public ContractTypeOptionViewModel(
         ContractTypeDefinition definition,
         bool isAvailable,
-        ILocalizationService? localization = null)
+        ILocalizationService? localization = null,
+        bool isPlanLocked = false)
     {
         Definition = definition ?? throw new System.ArgumentNullException(nameof(definition));
         IsAvailable = isAvailable;
+        IsPlanLocked = isPlanLocked;
         _localization = localization ?? LocalizationSource.Current.Service ?? new LocalizationService();
     }
 

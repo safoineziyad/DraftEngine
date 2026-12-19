@@ -25,6 +25,13 @@ public class PdfBuilder : IPdfBuilder
     private const float SignatureLineHeight = 24;
 
     public async Task<string> BuildPdfAsync(Contract contract, string fullContractText, string outputPath)
+        => await BuildPdfAsync(contract, fullContractText, outputPath, includeWatermark: false);
+
+    public async Task<string> BuildPdfAsync(
+        Contract contract,
+        string fullContractText,
+        string outputPath,
+        bool includeWatermark)
     {
         ArgumentNullException.ThrowIfNull(contract);
         ArgumentNullException.ThrowIfNull(fullContractText);
@@ -56,7 +63,8 @@ public class PdfBuilder : IPdfBuilder
             await Task.Run(() =>
                 DocumentFileWriter.WriteAtomically(outputPath, tempPath =>
                 {
-                    Document.Create(container => ComposeDocument(container, contract, title, segments, parties, signatures))
+                    Document.Create(container =>
+                        ComposeDocument(container, contract, title, segments, parties, signatures, includeWatermark))
                         .WithMetadata(new DocumentMetadata
                         {
                             Title = title,
@@ -85,7 +93,8 @@ public class PdfBuilder : IPdfBuilder
         string title,
         IReadOnlyList<ContractSegment> segments,
         string parties,
-        SignatureNames signatures)
+        SignatureNames signatures,
+        bool includeWatermark)
     {
         container.Page(page =>
         {
@@ -153,6 +162,11 @@ public class PdfBuilder : IPdfBuilder
 
             page.Footer().AlignCenter().Text(text =>
             {
+                if (includeWatermark)
+                {
+                    text.Span("DraftEngine Free | ").Bold().FontSize(FooterFontSize);
+                }
+
                 text.Span("Page ").FontSize(FooterFontSize);
                 text.CurrentPageNumber().FontSize(FooterFontSize);
                 text.Span(" of ").FontSize(FooterFontSize);

@@ -9,4 +9,7 @@ namespace DraftEngine.Core.Interfaces;
 public interface IPdfBuilder
 {
     Task<string> BuildPdfAsync(Contract contract, string fullContractText, string outputPath);
+
+    Task<string> BuildPdfAsync(Contract contract, string fullContractText, string outputPath, bool includeWatermark) =>
+        BuildPdfAsync(contract, fullContractText, outputPath);
 }

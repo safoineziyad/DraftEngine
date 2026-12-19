@@ -513,6 +513,47 @@
   <data name="License.ActivateAutomation" xml:space="preserve"><value>Activer la licence</value></data>
   <data name="License.PasteKey" xml:space="preserve"><value>Collez la clé de licence que vous avez reçue.</value></data>
   <data name="License.ActivationFailed" xml:space="preserve"><value>Impossible d'activer la licence. Vérifiez la clé et réessayez.</value></data>
+  <data name="Settings.LicenseSection" xml:space="preserve"><value>Licence et forfait</value></data>
+  <data name="License.OfflineRefresh" xml:space="preserve"><value>Le renouvellement de licence s'effectue hors ligne dans DraftEngine. Connectez-vous au site web, actualisez votre licence, puis collez la nouvelle clé ici. L'application hors ligne ne prend connaissance d'une révocation qu'après l'installation d'une nouvelle clé.</value></data>
+  <data name="License.Status.Disabled" xml:space="preserve"><value>L'activation des licences est désactivée ; le forfait Gratuit est actif.</value></data>
+  <data name="License.Status.Missing" xml:space="preserve"><value>Aucune licence n'est installée ; le forfait Gratuit est actif.</value></data>
+  <data name="License.Status.Malformed" xml:space="preserve"><value>La clé de licence est mal formée.</value></data>
+  <data name="License.Status.InvalidSignature" xml:space="preserve"><value>La signature de la licence est invalide.</value></data>
+  <data name="License.Status.InvalidPayload" xml:space="preserve"><value>Les informations de licence sont invalides ou incomplètes.</value></data>
+  <data name="License.Status.NotYetValid" xml:space="preserve"><value>Cette licence n'est pas encore valide.</value></data>
+  <data name="License.Status.Expired" xml:space="preserve"><value>La licence a expiré ; l'accès au forfait Gratuit reste disponible.</value></data>
+  <data name="License.Status.Grace" xml:space="preserve"><value>La licence est dans sa période de grâce.</value></data>
+  <data name="License.Status.Revoked" xml:space="preserve"><value>Cette licence a été révoquée.</value></data>
+  <data name="License.Status.MachineMismatch" xml:space="preserve"><value>Cette licence est associée à un autre appareil.</value></data>
+  <data name="License.Status.ClockRollback" xml:space="preserve"><value>L'horloge système semble avoir reculé ; l'accès à la licence est limité.</value></data>
+  <data name="License.Status.Valid" xml:space="preserve"><value>La licence est active.</value></data>
+  <data name="License.Status.ValidUntil" xml:space="preserve"><value>La licence est active jusqu'au {0}.</value></data>
+  <data name="License.Status.ActivationFailed" xml:space="preserve"><value>Impossible d'activer la licence. Vérifiez la clé et réessayez.</value></data>
+  <data name="License.Status.LoadFailed" xml:space="preserve"><value>Impossible de lire la licence enregistrée.</value></data>
+  <data name="Plan.RequiredPro" xml:space="preserve"><value>Passez à un forfait payant pour utiliser cette fonctionnalité.</value></data>
+  <data name="Plan.Upgrade.Title" xml:space="preserve"><value>Mettre à niveau votre forfait</value></data>
+  <data name="Plan.Upgrade.Body" xml:space="preserve"><value>{0} nécessite un forfait payant. Votre forfait actuel est {1}.</value></data>
+  <data name="Plan.State.Free" xml:space="preserve"><value>Gratuit</value></data>
+  <data name="Plan.State.Pro" xml:space="preserve"><value>Pro</value></data>
+  <data name="Plan.State.Max" xml:space="preserve"><value>Max</value></data>
+  <data name="Plan.State.Expired" xml:space="preserve"><value>Expiré</value></data>
+  <data name="Plan.State.Revoked" xml:space="preserve"><value>Révoqué</value></data>
+  <data name="Plan.State.Grace" xml:space="preserve"><value>Période de grâce</value></data>
+  <data name="Plan.Feature.ContractType" xml:space="preserve"><value>ce type de contrat</value></data>
+  <data name="Plan.Feature.GenerateContract" xml:space="preserve"><value>la génération de contrats</value></data>
+  <data name="Plan.Feature.AiPolish" xml:space="preserve"><value>la reformulation par IA</value></data>
+  <data name="Plan.Feature.AiAssistant" xml:space="preserve"><value>l'assistant IA</value></data>
+  <data name="Plan.Feature.Analyze" xml:space="preserve"><value>ce guide d'analyse</value></data>
+  <data name="Plan.Feature.AnalyzeWithAi" xml:space="preserve"><value>l'analyse par IA</value></data>
+  <data name="Plan.Feature.ExportAnalysisReport" xml:space="preserve"><value>l'export des rapports d'analyse</value></data>
+  <data name="Plan.Feature.ClauseManagerRead" xml:space="preserve"><value>la bibliothèque de clauses</value></data>
+  <data name="Plan.Feature.ClauseManagerWrite" xml:space="preserve"><value>la modification des clauses</value></data>
+  <data name="Plan.Feature.BackupRestore" xml:space="preserve"><value>la sauvegarde et la restauration</value></data>
+  <data name="Plan.Feature.DataExport" xml:space="preserve"><value>l'export des données</value></data>
+  <data name="Plan.Feature.VersionRestore" xml:space="preserve"><value>la restauration de versions</value></data>
+  <data name="Plan.Feature.DuplicateContract" xml:space="preserve"><value>la duplication de contrats</value></data>
+  <data name="Plan.Feature.CleanDocumentExport" xml:space="preserve"><value>l'export de documents sans filigrane</value></data>
+  <data name="Plan.ClauseReadOnly" xml:space="preserve"><value>Le forfait Gratuit permet uniquement de consulter la bibliothèque de clauses.</value></data>
   <data name="Update.Banner" xml:space="preserve"><value>La version {0} est disponible.</value></data>
   <data name="Update.WhatsNew" xml:space="preserve"><value>Nouveautés</value></data>
   <data name="Update.WhatsNewAutomation" xml:space="preserve"><value>Afficher les notes de version</value></data>
@@ -579,23 +620,6 @@
   <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>Ces données ont été protégées sous un autre compte Windows et ne peuvent pas être ouvertes ici. Restaurez-les depuis une sauvegarde portable.</value></data>
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>Ignorer</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
-  <data name="Onboarding.Profile.Title" xml:space="preserve"><value>Comment allez-vous utiliser DraftEngine ?</value></data>
-  <data name="Onboarding.Profile.Description" xml:space="preserve"><value>Choisissez un profil pour afficher les pages dont vous avez besoin. Vous pourrez le modifier dans les Paramètres.</value></data>
-  <data name="Onboarding.Profile.Lawyer.Title" xml:space="preserve"><value>Avocat</value></data>
-  <data name="Onboarding.Profile.Lawyer.Description" xml:space="preserve"><value>Boîte à outils complète de rédaction, analyse et bibliothèque de clauses.</value></data>
-  <data name="Onboarding.Profile.Business.Title" xml:space="preserve"><value>Entreprise</value></data>
-  <data name="Onboarding.Profile.Business.Description" xml:space="preserve"><value>Rédigez et révisez des accords sans la bibliothèque de clauses, avec un avis de non-conseil juridique.</value></data>
-  <data name="Onboarding.Profile.Mediator.Title" xml:space="preserve"><value>Médiateur</value></data>
-  <data name="Onboarding.Profile.Mediator.Description" xml:space="preserve"><value>Pages de rédaction partagées, avec un espace de médiation prévu.</value></data>
-  <data name="Profile.Notice.NotLegalAdvice" xml:space="preserve"><value>DraftEngine fournit des informations générales et une aide à la rédaction, pas un conseil juridique. Faites relire les accords importants par un avocat qualifié.</value></data>
-  <data name="Dashboard.MediationPlanned" xml:space="preserve"><value>Un espace de médiation dédié est prévu. Pour l’instant, les pages de rédaction et d’analyse partagées sont disponibles.</value></data>
-  <data name="Settings.Profile.Title" xml:space="preserve"><value>Profil</value></data>
-  <data name="Settings.Profile.Description" xml:space="preserve"><value>Choisissez les pages affichées par DraftEngine. Masquer une page ne supprime jamais ses données.</value></data>
-  <data name="Settings.Profile.Lawyer" xml:space="preserve"><value>Avocat</value></data>
-  <data name="Settings.Profile.Business" xml:space="preserve"><value>Entreprise</value></data>
-  <data name="Settings.Profile.Mediator" xml:space="preserve"><value>Médiateur</value></data>
-  <data name="Settings.ProfileChanged" xml:space="preserve"><value>Profil mis à jour. La barre latérale affiche désormais les pages de {0}.</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exporté vers {0}. L'historique des exportations n'a pas pu être mis à jour.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Gérer les pays dans les paramètres</value></data>
-  <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic</value></data>
 </root>

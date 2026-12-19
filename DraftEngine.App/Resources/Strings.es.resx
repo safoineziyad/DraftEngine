@@ -529,6 +529,47 @@
 <data name="License.ActivateAutomation" xml:space="preserve"><value>Activar licencia</value></data>
 <data name="License.PasteKey" xml:space="preserve"><value>Pega la clave de licencia que recibiste.</value></data>
 <data name="License.ActivationFailed" xml:space="preserve"><value>No se pudo activar la licencia. Comprueba la clave e inténtalo de nuevo.</value></data>
+<data name="Settings.LicenseSection" xml:space="preserve"><value>Licencia y plan</value></data>
+<data name="License.OfflineRefresh" xml:space="preserve"><value>DraftEngine actualiza las licencias sin conexión. Inicia sesión en el sitio web, renueva la licencia y pega aquí la nueva clave. Esta aplicación sin conexión solo recibe los cambios de revocación al instalar una clave nueva.</value></data>
+<data name="License.Status.Disabled" xml:space="preserve"><value>La activación de licencias está deshabilitada; el plan Gratis está activo.</value></data>
+<data name="License.Status.Missing" xml:space="preserve"><value>No hay ninguna licencia instalada; el plan Gratis está activo.</value></data>
+<data name="License.Status.Malformed" xml:space="preserve"><value>La clave de licencia tiene un formato incorrecto.</value></data>
+<data name="License.Status.InvalidSignature" xml:space="preserve"><value>La firma de la licencia no es válida.</value></data>
+<data name="License.Status.InvalidPayload" xml:space="preserve"><value>La información de la licencia no es válida o está incompleta.</value></data>
+<data name="License.Status.NotYetValid" xml:space="preserve"><value>Esta licencia aún no es válida.</value></data>
+<data name="License.Status.Expired" xml:space="preserve"><value>La licencia ha caducado; el acceso al plan Gratis sigue disponible.</value></data>
+<data name="License.Status.Grace" xml:space="preserve"><value>La licencia está en período de gracia.</value></data>
+<data name="License.Status.Revoked" xml:space="preserve"><value>Esta licencia ha sido revocada.</value></data>
+<data name="License.Status.MachineMismatch" xml:space="preserve"><value>Esta licencia está registrada en otro dispositivo.</value></data>
+<data name="License.Status.ClockRollback" xml:space="preserve"><value>El reloj del sistema parece haberse atrasado; el acceso a la licencia está limitado.</value></data>
+<data name="License.Status.Valid" xml:space="preserve"><value>La licencia está activa.</value></data>
+<data name="License.Status.ValidUntil" xml:space="preserve"><value>La licencia está activa hasta el {0}.</value></data>
+<data name="License.Status.ActivationFailed" xml:space="preserve"><value>No se pudo activar la licencia. Comprueba la clave e inténtalo de nuevo.</value></data>
+<data name="License.Status.LoadFailed" xml:space="preserve"><value>No se pudo leer la licencia guardada.</value></data>
+<data name="Plan.RequiredPro" xml:space="preserve"><value>Actualiza a un plan de pago para usar esta función.</value></data>
+<data name="Plan.Upgrade.Title" xml:space="preserve"><value>Actualiza tu plan</value></data>
+<data name="Plan.Upgrade.Body" xml:space="preserve"><value>{0} requiere un plan de pago. Tu plan actual es {1}.</value></data>
+<data name="Plan.State.Free" xml:space="preserve"><value>Gratis</value></data>
+<data name="Plan.State.Pro" xml:space="preserve"><value>Pro</value></data>
+<data name="Plan.State.Max" xml:space="preserve"><value>Max</value></data>
+<data name="Plan.State.Expired" xml:space="preserve"><value>Caducado</value></data>
+<data name="Plan.State.Revoked" xml:space="preserve"><value>Revocado</value></data>
+<data name="Plan.State.Grace" xml:space="preserve"><value>Período de gracia</value></data>
+<data name="Plan.Feature.ContractType" xml:space="preserve"><value>este tipo de contrato</value></data>
+<data name="Plan.Feature.GenerateContract" xml:space="preserve"><value>la generación de contratos</value></data>
+<data name="Plan.Feature.AiPolish" xml:space="preserve"><value>la mejora con IA</value></data>
+<data name="Plan.Feature.AiAssistant" xml:space="preserve"><value>el asistente de IA</value></data>
+<data name="Plan.Feature.Analyze" xml:space="preserve"><value>este análisis</value></data>
+<data name="Plan.Feature.AnalyzeWithAi" xml:space="preserve"><value>el análisis con IA</value></data>
+<data name="Plan.Feature.ExportAnalysisReport" xml:space="preserve"><value>la exportación de informes de análisis</value></data>
+<data name="Plan.Feature.ClauseManagerRead" xml:space="preserve"><value>la biblioteca de cláusulas</value></data>
+<data name="Plan.Feature.ClauseManagerWrite" xml:space="preserve"><value>la edición de cláusulas</value></data>
+<data name="Plan.Feature.BackupRestore" xml:space="preserve"><value>las copias de seguridad y la restauración</value></data>
+<data name="Plan.Feature.DataExport" xml:space="preserve"><value>la exportación de datos</value></data>
+<data name="Plan.Feature.VersionRestore" xml:space="preserve"><value>la restauración de versiones</value></data>
+<data name="Plan.Feature.DuplicateContract" xml:space="preserve"><value>la duplicación de contratos</value></data>
+<data name="Plan.Feature.CleanDocumentExport" xml:space="preserve"><value>la exportación de documentos sin marca de agua</value></data>
+<data name="Plan.ClauseReadOnly" xml:space="preserve"><value>El plan Gratis permite consultar la biblioteca de cláusulas, pero no editarla.</value></data>
 <data name="Update.Banner" xml:space="preserve"><value>La versión {0} está disponible.</value></data>
 <data name="Update.WhatsNew" xml:space="preserve"><value>Novedades</value></data>
 <data name="Update.WhatsNewAutomation" xml:space="preserve"><value>Mostrar las notas de la versión</value></data>
@@ -579,23 +620,6 @@
   <data name="Audit.ProtectedDataUnavailable" xml:space="preserve"><value>Estos datos se protegieron con otra cuenta de Windows y no se pueden abrir aquí. Restáuralos desde una copia de seguridad portátil.</value></data>
   <data name="Audit.ProtectedDataDismiss" xml:space="preserve"><value>Descartar</value></data>
   <data name="Audit.ProtectedDataDismissSymbol" xml:space="preserve"><value>✕</value></data>
-  <data name="Onboarding.Profile.Title" xml:space="preserve"><value>¿Cómo vas a usar DraftEngine?</value></data>
-  <data name="Onboarding.Profile.Description" xml:space="preserve"><value>Elige un perfil para mostrar las páginas que necesitas. Puedes cambiarlo más tarde en Ajustes.</value></data>
-  <data name="Onboarding.Profile.Lawyer.Title" xml:space="preserve"><value>Abogado</value></data>
-  <data name="Onboarding.Profile.Lawyer.Description" xml:space="preserve"><value>Conjunto completo de redacción, análisis y biblioteca de cláusulas.</value></data>
-  <data name="Onboarding.Profile.Business.Title" xml:space="preserve"><value>Empresa</value></data>
-  <data name="Onboarding.Profile.Business.Description" xml:space="preserve"><value>Redacta y revisa acuerdos sin la biblioteca de cláusulas, con un aviso de no asesoramiento jurídico.</value></data>
-  <data name="Onboarding.Profile.Mediator.Title" xml:space="preserve"><value>Mediador</value></data>
-  <data name="Onboarding.Profile.Mediator.Description" xml:space="preserve"><value>Páginas de redacción compartidas, con un espacio de mediación previsto.</value></data>
-  <data name="Profile.Notice.NotLegalAdvice" xml:space="preserve"><value>DraftEngine ofrece información general y ayuda de redacción, no asesoramiento jurídico. Haz que un abogado cualificado revise los acuerdos importantes.</value></data>
-  <data name="Dashboard.MediationPlanned" xml:space="preserve"><value>Está previsto un espacio de mediación dedicado. Por ahora están disponibles las páginas compartidas de redacción y análisis.</value></data>
-  <data name="Settings.Profile.Title" xml:space="preserve"><value>Perfil</value></data>
-  <data name="Settings.Profile.Description" xml:space="preserve"><value>Elige qué páginas muestra DraftEngine. Ocultar una página nunca borra sus datos.</value></data>
-  <data name="Settings.Profile.Lawyer" xml:space="preserve"><value>Abogado</value></data>
-  <data name="Settings.Profile.Business" xml:space="preserve"><value>Empresa</value></data>
-  <data name="Settings.Profile.Mediator" xml:space="preserve"><value>Mediador</value></data>
-  <data name="Settings.ProfileChanged" xml:space="preserve"><value>Perfil actualizado. La barra lateral ahora muestra las páginas de {0}.</value></data>
   <data name="ContractDetail.ExportedToHistoryFailed" xml:space="preserve"><value>Exportado a {0}. No se pudo actualizar el historial de exportaciones.</value></data>
   <data name="Wizard.ManageCountriesInSettings" xml:space="preserve"><value>Administrar países en Configuración</value></data>
-  <data name="Settings.PresetAnthropic" xml:space="preserve"><value>Anthropic</value></data>
 </root>

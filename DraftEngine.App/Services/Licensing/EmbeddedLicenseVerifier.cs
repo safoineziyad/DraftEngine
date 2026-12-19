@@ -13,6 +13,7 @@ public sealed class EmbeddedLicenseVerifier : ILicenseVerifier
         string? licenseKey,
         DateTimeOffset now,
         TimeSpan? gracePeriod = null,
-        DateTimeOffset? lastVerifiedUtc = null) =>
-        _verifier.Verify(licenseKey, now, gracePeriod, lastVerifiedUtc);
+        DateTimeOffset? lastVerifiedUtc = null,
+        string? machineId = null) =>
+        _verifier.Verify(licenseKey, now, gracePeriod, lastVerifiedUtc, machineId);
 }

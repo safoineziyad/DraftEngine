@@ -25,6 +25,8 @@ public sealed class LicenseService : ILicenseService
     private readonly ISecretProtector _protector;
     private readonly ILicenseVerifier _verifier;
     private readonly IDatabaseContextFactory _databaseFactory;
+    private readonly TimeProvider _timeProvider;
+    private readonly IMachineIdProvider _machineIdProvider;
     private readonly string _licensePath;
 
     private LicenseEvaluation _current =
@@ -41,16 +43,21 @@ public sealed class LicenseService : ILicenseService
         AppOptions options,
         ISecretProtector protector,
         ILicenseVerifier verifier,
-        IDatabaseContextFactory databaseFactory)
+        IDatabaseContextFactory databaseFactory,
+        TimeProvider? timeProvider = null,
+        IMachineIdProvider? machineIdProvider = null,
+        string? licensePath = null)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
         _protector = protector ?? throw new ArgumentNullException(nameof(protector));
         _verifier = verifier ?? throw new ArgumentNullException(nameof(verifier));
         _databaseFactory = databaseFactory ?? throw new ArgumentNullException(nameof(databaseFactory));
-        _licensePath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "DraftEngine",
-            "license.dat");
+        _timeProvider = timeProvider ?? TimeProvider.System;
+        _machineIdProvider = machineIdProvider ?? new MachineIdProvider();
+        _licensePath = licensePath ?? Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                "DraftEngine",
+                "license.dat");
     }
 
     /// <inheritdoc />
@@ -101,19 +108,36 @@ public sealed class LicenseService : ILicenseService
                 "No license has been activated on this computer.");
         }
 
+        var machineId = _machineIdProvider.CurrentMachineId;
+        if (!string.IsNullOrWhiteSpace(stored.MachineId) &&
+            !string.Equals(stored.MachineId, machineId, StringComparison.Ordinal))
+        {
+            return _current = new LicenseEvaluation(
+                LicenseStatus.MachineMismatch,
+                null,
+                "This saved license activation belongs to a different computer.");
+        }
+
+        var now = _timeProvider.GetUtcNow();
         var grace = TimeSpan.FromDays(Math.Max(0, _options.Features.LicenseGracePeriodDays));
         var evaluation = _verifier.Verify(
             stored.LicenseKey,
-            DateTimeOffset.UtcNow,
+            now,
             grace,
-            stored.LastVerifiedUtc);
+            stored.LastVerifiedUtc,
+            machineId);
 
         if (evaluation.IsUsable)
         {
             // Keep the rollback guard useful across restarts, then mirror the signed tier
             // into the existing local user row (no new subscription model).
-            stored.LastVerifiedUtc = DateTimeOffset.UtcNow;
+            stored.LastVerifiedUtc = now;
+            stored.MachineId = machineId;
             await TryPersistAsync(stored);
+        }
+
+        if (evaluation.License is not null)
+        {
             await SyncSubscriptionAsync(evaluation, cancellationToken);
         }
 
@@ -139,8 +163,9 @@ public sealed class LicenseService : ILicenseService
         }
 
         var grace = TimeSpan.FromDays(Math.Max(0, _options.Features.LicenseGracePeriodDays));
-        var now = DateTimeOffset.UtcNow;
-        var evaluation = _verifier.Verify(licenseKey.Trim(), now, grace);
+        var now = _timeProvider.GetUtcNow();
+        var machineId = _machineIdProvider.CurrentMachineId;
+        var evaluation = _verifier.Verify(licenseKey.Trim(), now, grace, machineId: machineId);
         if (!evaluation.IsUsable)
         {
             return _current = evaluation;
@@ -150,6 +175,7 @@ public sealed class LicenseService : ILicenseService
         {
             LicenseKey = licenseKey.Trim(),
             LastVerifiedUtc = now,
+            MachineId = machineId,
         };
 
         await PersistAsync(stored, cancellationToken);
@@ -198,7 +224,7 @@ public sealed class LicenseService : ILicenseService
                 return;
             }
 
-            user.SubscriptionTier = evaluation.Tier;
+            user.SubscriptionTier = evaluation.IsUsable ? evaluation.Tier : "Free";
             user.SubscriptionExpiresAt = evaluation.ExpiresAt?.UtcDateTime;
             await context.SaveChangesAsync(cancellationToken);
         }
@@ -215,5 +241,6 @@ public sealed class LicenseService : ILicenseService
     {
         public string LicenseKey { get; set; } = string.Empty;
         public DateTimeOffset? LastVerifiedUtc { get; set; }
+        public string? MachineId { get; set; }
     }
 }

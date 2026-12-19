@@ -12,10 +12,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Services;
 using DraftEngine.App.Services.Localization;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.App.Services.Settings;
 using DraftEngine.App.ViewModels.NewContract;
 using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using ContractTextDiff = DraftEngine.Core.Services.ContractTextDiff;
 using DiffLine = DraftEngine.Core.Services.DiffLine;
@@ -47,6 +49,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     private readonly IAppSettingsService _settingsService;
     private readonly IExportHistoryService? _exportHistoryService;
     private readonly ILocalizationService _localization;
+    private readonly IPlanService? _planService;
+    private readonly IUpgradeDialogService? _upgradeDialog;
 
     /// <summary>
     /// Contract id requested while an operation was still running; loaded as soon as the
@@ -245,6 +249,10 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
 
     /// <summary>True when AI chat editing can be attempted (contract generated first and API key configured).</summary>
     public bool CanChat => HasDocument && !IsBusy && HasApiKey;
+    public bool IsAiAssistantLocked =>
+        _planService is not null && !_planService.CanUse(PlanFeature.AiAssistant);
+    public bool IsAiPolishLocked =>
+        _planService is not null && !_planService.CanUse(PlanFeature.AiPolish);
 
     /// <summary>Creates the view model.</summary>
     public ContractDetailViewModel(
@@ -261,7 +269,9 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         IWizardDialogService dialogService,
         IAppSettingsService settingsService,
         IExportHistoryService? exportHistoryService = null,
-        ILocalizationService? localization = null)
+        ILocalizationService? localization = null,
+        IPlanService? planService = null,
+        IUpgradeDialogService? upgradeDialog = null)
     {
         _contractService = contractService ?? throw new ArgumentNullException(nameof(contractService));
         _contractEditService = contractEditService ?? throw new ArgumentNullException(nameof(contractEditService));
@@ -277,6 +287,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         _settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
         _exportHistoryService = exportHistoryService;
         _localization = localization ?? LocalizationSource.Current.Service ?? new LocalizationService();
+        _planService = planService;
+        _upgradeDialog = upgradeDialog;
         PageTitle = _localization.GetString("ContractDetail.PageTitle");
         _localization.LanguageChanged += OnLanguageChanged;
     }
@@ -292,6 +304,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         try
         {
             RaiseChatAvailability();
+            OnPropertyChanged(nameof(IsAiAssistantLocked));
+            OnPropertyChanged(nameof(IsAiPolishLocked));
             var contractId = parameter as int?;
             if (contractId is null or <= 0)
             {
@@ -363,6 +377,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     private async Task RegenerateAsync()
     {
         if (!CanSaveAndRegenerate || Contract is null) return;
+        if (!EnsurePlan(PlanFeature.ContractType, Contract.ContractType)) return;
+        if (UseAiPolish && !EnsurePlan(PlanFeature.AiPolish)) return;
 
         IsBusy = true;
         ErrorMessage = null;
@@ -469,6 +485,7 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     private async Task DuplicateContractAsync()
     {
         if (IsBusy || Contract is null) return;
+        if (!EnsurePlan(PlanFeature.DuplicateContract)) return;
 
         IsBusy = true;
         ErrorMessage = null;
@@ -814,6 +831,7 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     private async Task SendChatEditAsync()
     {
         if (IsBusy || Contract is null) return;
+        if (!EnsurePlan(PlanFeature.AiAssistant)) return;
 
         var instruction = ChatInput?.Trim();
         if (string.IsNullOrWhiteSpace(instruction)) return;
@@ -870,6 +888,7 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     private async Task AcceptAiEditAsync()
     {
         if (IsBusy || Contract is null || PendingAiEdit is null) return;
+        if (!EnsurePlan(PlanFeature.AiAssistant)) return;
 
         var pending = PendingAiEdit;
         var instruction = _pendingInstruction ?? string.Empty;
@@ -948,6 +967,7 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     private async Task RevertToVersionAsync(int versionId)
     {
         if (IsBusy || Contract is null) return;
+        if (!EnsurePlan(PlanFeature.VersionRestore)) return;
 
         IsBusy = true;
         ErrorMessage = null;
@@ -1031,9 +1051,10 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         InfoMessage = null;
         try
         {
+            var includeWatermark = !(_planService?.CanUse(PlanFeature.CleanDocumentExport) ?? true);
             var finalPath = fileType == FileType.Pdf
-                ? await _pdfBuilder.BuildPdfAsync(Contract!, DocumentText, targetPath)
-                : await _docxBuilder.BuildDocxAsync(Contract!, DocumentText, targetPath);
+                ? await _pdfBuilder.BuildPdfAsync(Contract!, DocumentText, targetPath, includeWatermark)
+                : await _docxBuilder.BuildDocxAsync(Contract!, DocumentText, targetPath, includeWatermark);
 
             // The file is the deliverable: once it is on disk the export succeeded. Recording it
             // is bookkeeping, so a database failure must not be reported as a failed export.
@@ -1306,6 +1327,25 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
     /// <summary>True when the text still contains raw <c>{{...}}</c> placeholders.</summary>
     private static bool HasUnresolvedPlaceholders(string text) =>
         text.Contains("{{", StringComparison.Ordinal);
+
+    partial void OnUseAiPolishChanged(bool value)
+    {
+        if (value && !EnsurePlan(PlanFeature.AiPolish))
+        {
+            UseAiPolish = false;
+        }
+    }
+
+    private bool EnsurePlan(PlanFeature feature, string? scope = null)
+    {
+        if (_planService is null || _planService.CanUse(feature, scope))
+        {
+            return true;
+        }
+
+        _upgradeDialog?.Show(feature, _planService.State);
+        return false;
+    }
 
     /// <summary>
     /// Asks for the AI data-sharing acknowledgement before the first chat edit, and persists

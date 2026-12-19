@@ -25,8 +25,22 @@ public class DocumentBuilder : IDocumentBuilder
         return _docxBuilder.BuildDocxAsync(contract, fullContractText, outputPath);
     }
 
+    public Task<string> BuildDocxAsync(
+        Contract contract,
+        string fullContractText,
+        string outputPath,
+        bool includeWatermark) =>
+        _docxBuilder.BuildDocxAsync(contract, fullContractText, outputPath, includeWatermark);
+
     public Task<string> BuildPdfAsync(Contract contract, string fullContractText, string outputPath)
     {
         return _pdfBuilder.BuildPdfAsync(contract, fullContractText, outputPath);
     }
+
+    public Task<string> BuildPdfAsync(
+        Contract contract,
+        string fullContractText,
+        string outputPath,
+        bool includeWatermark) =>
+        _pdfBuilder.BuildPdfAsync(contract, fullContractText, outputPath, includeWatermark);
 }

@@ -83,6 +83,23 @@ public class DocumentBuilderTests : IDisposable
     }
 
     [Fact]
+    public async Task BuildDocxAsync_WithFreePlanWatermark_KeepsNumberedHeadings()
+    {
+        var path = Path.Combine(_outputDir, "free-plan-nda.docx");
+        await new DocxBuilder().BuildDocxAsync(
+            CreateSampleContract(),
+            SampleContractText,
+            path,
+            includeWatermark: true);
+
+        using var document = WordprocessingDocument.Open(path, false);
+        var mainPart = document.MainDocumentPart!;
+
+        Assert.Contains("1. Confidentiality", mainPart.Document!.Body!.InnerText);
+        Assert.Contains("DraftEngine Free", mainPart.FooterParts.Single().Footer!.InnerText);
+    }
+
+    [Fact]
     public async Task BuildPdfAsync_WithSampleContract_ProducesValidPdf()
     {
         var builder = new PdfBuilder();

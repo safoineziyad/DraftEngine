@@ -8,9 +8,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Configuration;
 using DraftEngine.App.Services;
+using DraftEngine.App.Services.Localization;
 using DraftEngine.App.Services.Licensing;
 using DraftEngine.App.Services.Updates;
 using Serilog;
+using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 
 namespace DraftEngine.App.ViewModels;
 
@@ -23,7 +26,9 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
 {
     private readonly AppOptions _options;
     private readonly UpdateFlowViewModel? _updates;
-    private readonly ILicenseService _licenseService;
+    private readonly DraftEngine.App.Services.Licensing.ILicenseService _licenseService;
+    private readonly IPlanService? _planService;
+    private readonly ILocalizationService _localization;
 
     /// <summary>Page title shown in the header.</summary>
     public string PageTitle =>
@@ -73,6 +78,8 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
 
     /// <summary>True when offline licensing is enabled in configuration.</summary>
     public bool IsLicensingEnabled => _options.Features.LicensingEnabled;
+    public string CurrentPlanText =>
+        _localization.GetString($"Plan.State.{_planService?.State ?? PlanState.Free}");
 
     /// <summary>Status line for the last update check.</summary>
     [ObservableProperty]
@@ -84,7 +91,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
 
     /// <summary>Friendly license status text.</summary>
     [ObservableProperty]
-    private string licenseStatus = "No license has been activated.";
+    private string licenseStatus = string.Empty;
 
     /// <summary>True when a usable license is active.</summary>
     [ObservableProperty]
@@ -93,12 +100,18 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
     /// <summary>Creates the page.</summary>
     public AboutViewModel(
         AppOptions options,
-        ILicenseService licenseService,
-        UpdateFlowViewModel? updates = null)
+        DraftEngine.App.Services.Licensing.ILicenseService licenseService,
+        UpdateFlowViewModel? updates = null,
+        IPlanService? planService = null,
+        ILocalizationService? localization = null)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
         _licenseService = licenseService ?? throw new ArgumentNullException(nameof(licenseService));
         _updates = updates;
+        _planService = planService;
+        _localization = localization ?? LocalizationSource.Current.Service ?? new LocalizationService();
+        LicenseStatus = LicenseStatusFormatter.Format(_localization, _licenseService.Current);
+        _localization.LanguageChanged += OnLanguageChanged;
     }
 
     /// <inheritdoc />
@@ -145,7 +158,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
     {
         if (!IsLicensingEnabled)
         {
-            LicenseStatus = "Licensing is disabled in this build.";
+            LicenseStatus = _localization.GetString("License.Status.Disabled");
             return;
         }
 
@@ -161,7 +174,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Warning(ex, "License activation failed.");
-            LicenseStatus = "The license could not be activated. Check the key and try again.";
+            LicenseStatus = _localization.GetString("License.Status.ActivationFailed");
         }
     }
 
@@ -170,7 +183,8 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         if (!IsLicensingEnabled)
         {
             IsLicensed = false;
-            LicenseStatus = "Licensing is disabled in this build.";
+            LicenseStatus = _localization.GetString("License.Status.Disabled");
+            OnPropertyChanged(nameof(CurrentPlanText));
             return;
         }
 
@@ -181,15 +195,21 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         catch (Exception ex)
         {
             Log.Warning(ex, "Could not read the saved license.");
-            LicenseStatus = "The saved license could not be read.";
+            LicenseStatus = _localization.GetString("License.Status.LoadFailed");
         }
     }
 
     private void ApplyLicense(DraftEngine.Core.Licensing.LicenseEvaluation evaluation)
     {
         IsLicensed = evaluation.IsUsable;
-        LicenseStatus = evaluation.IsUsable
-            ? $"{evaluation.Tier} license · expires {evaluation.ExpiresAt?.ToLocalTime():d}"
-            : evaluation.Message;
+        LicenseStatus = LicenseStatusFormatter.Format(_localization, evaluation);
+        OnPropertyChanged(nameof(CurrentPlanText));
+    }
+
+    private void OnLanguageChanged(object? sender, EventArgs e)
+    {
+        LicenseStatus = LicenseStatusFormatter.Format(_localization, _licenseService.Current);
+        OnPropertyChanged(nameof(CurrentPlanText));
+        OnPropertyChanged(nameof(PageTitle));
     }
 }

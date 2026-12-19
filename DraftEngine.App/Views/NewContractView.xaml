@@ -132,7 +132,6 @@
                     <TextBlock Text="{Binding PageTitle}" Style="{StaticResource PageTitleStyle}" />
                     <TextBlock Text="{loc:T Wizard.Subtitle}"
                                Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
-                    <Border Background="{DynamicResource PanelBrush}" CornerRadius="6" Padding="10,8" Margin="0,10,0,0"
                     <Border Background="{DynamicResource PanelBrush}" CornerRadius="2" Padding="10,8" Margin="0,10,0,0"
                             Visibility="{Binding ShowNotLegalAdviceNotice, Converter={StaticResource BoolToVis}}">
                         <TextBlock Text="{Binding NotLegalAdviceText}" TextWrapping="Wrap"
@@ -233,6 +232,13 @@
                                                     Margin="8,0,0,0" VerticalAlignment="Top"
                                                     Visibility="{Binding IsComingSoon, Converter={StaticResource BoolToVis}}">
                                                 <TextBlock Text="{loc:T Wizard.ComingSoon}" FontSize="11"
+                                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            </Border>
+                                            <Border Grid.Column="1" CornerRadius="2" Padding="8,3"
+                                                    Background="{DynamicResource PanelBrush}"
+                                                    Margin="8,0,0,0" VerticalAlignment="Top"
+                                                    Visibility="{Binding IsPlanLocked, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock Text="{loc:T Plan.RequiredPro}" FontSize="11"
                                                            Foreground="{DynamicResource TextSecondaryBrush}" />
                                             </Border>
                                         </Grid>
@@ -472,6 +478,9 @@
                                   IsChecked="{Binding UseAiPolish}"
                                   AutomationProperties.Name="{Binding AiPolishAutomationName}"
                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{loc:T Plan.RequiredPro}"
+                                   Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0"
+                                   Visibility="{Binding IsAiPolishLocked, Converter={StaticResource BoolToVis}}" />
                     </StackPanel>
                 </ScrollViewer>
 

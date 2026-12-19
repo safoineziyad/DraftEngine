@@ -7,6 +7,7 @@ using System.Text.Json.Serialization;
 using DraftEngine.App.Services.Settings;
 using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using DraftEngine.Data;
 using Microsoft.EntityFrameworkCore;
@@ -65,17 +66,20 @@ public sealed class PortableBackupService : IPortableBackupService
     private readonly IDatabaseContextFactory _contextFactory;
     private readonly IAppSettingsService? _settingsService;
     private readonly ISecretProtector? _protector;
+    private readonly IPlanService? _planService;
     private readonly string _defaultBackupDirectory;
 
     public PortableBackupService(
         IDatabaseContextFactory contextFactory,
         IAppSettingsService? settingsService = null,
         string? backupDirectory = null,
-        ISecretProtector? protector = null)
+        ISecretProtector? protector = null,
+        IPlanService? planService = null)
     {
         _contextFactory = contextFactory ?? throw new ArgumentNullException(nameof(contextFactory));
         _settingsService = settingsService;
         _protector = protector;
+        _planService = planService;
         _defaultBackupDirectory = backupDirectory ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
             "DraftEngine",
@@ -88,6 +92,7 @@ public sealed class PortableBackupService : IPortableBackupService
         bool includeApiKey,
         CancellationToken cancellationToken = default)
     {
+        _planService?.Demand(PlanFeature.BackupRestore);
         ValidatePassword(password);
         var payload = await CollectAsync(includeApiKey, cancellationToken);
         var plaintext = JsonSerializer.SerializeToUtf8Bytes(payload, JsonOptions);
@@ -108,6 +113,7 @@ public sealed class PortableBackupService : IPortableBackupService
         string? preImportBackupPath = null,
         CancellationToken cancellationToken = default)
     {
+        _planService?.Demand(PlanFeature.BackupRestore);
         ValidatePassword(password);
         if (!confirmReplace)
         {
@@ -154,12 +160,14 @@ public sealed class PortableBackupService : IPortableBackupService
 
     public async Task WriteJsonAsync(Stream output, bool includeApiKey, CancellationToken cancellationToken = default)
     {
+        _planService?.Demand(PlanFeature.DataExport);
         var payload = await CollectAsync(includeApiKey, cancellationToken);
         await JsonSerializer.SerializeAsync(output, payload, new JsonSerializerOptions(JsonOptions) { WriteIndented = true }, cancellationToken);
     }
 
     public async Task WriteCsvAsync(Stream output, CancellationToken cancellationToken = default)
     {
+        _planService?.Demand(PlanFeature.DataExport);
         await using var writer = new StreamWriter(output, new UTF8Encoding(encoderShouldEmitUTF8Identifier: true), leaveOpen: true);
         await writer.WriteLineAsync(
             "Title,ContractType,Status,ClientName,GoverningLaw,GoverningLawCountry,GoverningLawSubdivision,VenueCountry,VenueCity,TermMonths,EffectiveDate,CreatedAt,UpdatedAt,Archived,IntakeAnswers");

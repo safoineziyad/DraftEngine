@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using DraftEngine.Analysis;
 using DraftEngine.App.Services.Settings;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using Microsoft.EntityFrameworkCore;
 using Serilog;
@@ -46,16 +47,19 @@ public sealed class AnalysisService : IAnalysisService
     private readonly IDatabaseContextFactory _contextFactory;
     private readonly IAppSettingsService _settings;
     private readonly IAiReviewer? _aiReviewer;
+    private readonly IPlanService? _planService;
     private readonly ContractAnalyzer _deterministicAnalyzer = new();
 
     public AnalysisService(
         IDatabaseContextFactory contextFactory,
         IAppSettingsService settings,
-        IAiReviewer? aiReviewer = null)
+        IAiReviewer? aiReviewer = null,
+        IPlanService? planService = null)
     {
         _contextFactory = contextFactory ?? throw new ArgumentNullException(nameof(contextFactory));
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
         _aiReviewer = aiReviewer;
+        _planService = planService;
     }
 
     public async Task<AnalysisResult> AnalyzeFileAsync(
@@ -64,6 +68,12 @@ public sealed class AnalysisService : IAnalysisService
         bool useAi,
         CancellationToken cancellationToken = default)
     {
+        _planService?.Demand(PlanFeature.Analyze, contractType);
+        if (useAi)
+        {
+            _planService?.Demand(PlanFeature.AnalyzeWithAi);
+        }
+
         var document = await DocumentImporter.ImportAsync(path, cancellationToken);
         var canUseAi = _settings.Current.CanUseAi;
         var analyzer = useAi && canUseAi && _aiReviewer is not null

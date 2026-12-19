@@ -24,6 +24,13 @@ public class DocxBuilder : IDocxBuilder
     private const uint HeaderFooterTwips = 720U;
 
     public async Task<string> BuildDocxAsync(Contract contract, string fullContractText, string outputPath)
+        => await BuildDocxAsync(contract, fullContractText, outputPath, includeWatermark: false);
+
+    public async Task<string> BuildDocxAsync(
+        Contract contract,
+        string fullContractText,
+        string outputPath,
+        bool includeWatermark)
     {
         ArgumentNullException.ThrowIfNull(contract);
         ArgumentNullException.ThrowIfNull(fullContractText);
@@ -52,7 +59,7 @@ public class DocxBuilder : IDocxBuilder
             await Task.Run(() =>
                 DocumentFileWriter.WriteAtomically(outputPath, tempPath =>
                 {
-                    WriteDocument(contract, title, segments, parties, signatures, tempPath);
+                    WriteDocument(contract, title, segments, parties, signatures, tempPath, includeWatermark);
                     DocumentFileWriter.ValidateDocx(tempPath);
                 }));
         }
@@ -73,7 +80,8 @@ public class DocxBuilder : IDocxBuilder
         IReadOnlyList<ContractSegment> segments,
         string parties,
         SignatureNames signatures,
-        string outputPath)
+        string outputPath,
+        bool includeWatermark)
     {
         using var document = WordprocessingDocument.Create(outputPath, WordprocessingDocumentType.Document);
         var mainPart = document.AddMainDocumentPart();
@@ -86,7 +94,7 @@ public class DocxBuilder : IDocxBuilder
         AppendContractBody(body, segments);
         AppendSignatureBlock(body, signatures);
 
-        AppendFooter(mainPart, body);
+        AppendFooter(mainPart, body, includeWatermark);
         mainPart.Document.Save();
     }
 
@@ -163,11 +171,16 @@ public class DocxBuilder : IDocxBuilder
             NewRun(rightLabel, BodyFontSizeHalfPoints)));
     }
 
-    private static void AppendFooter(MainDocumentPart mainPart, Body body)
+    private static void AppendFooter(MainDocumentPart mainPart, Body body, bool includeWatermark)
     {
         var footerPart = mainPart.AddNewPart<FooterPart>();
         var footerParagraph = new Paragraph(
             new ParagraphProperties(new Justification { Val = JustificationValues.Center }));
+
+        if (includeWatermark)
+        {
+            footerParagraph.Append(NewRun("DraftEngine Free | ", FooterFontSizeHalfPoints, bold: true));
+        }
 
         footerParagraph.Append(NewRun("Page ", FooterFontSizeHalfPoints));
         AppendField(footerParagraph, "PAGE", "1");

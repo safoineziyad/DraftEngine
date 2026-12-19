@@ -86,6 +86,8 @@
                 <StackPanel>
                     <TextBlock Text="{loc:T About.License}" FontWeight="SemiBold" FontSize="15"
                                Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding CurrentPlanText}"
+                               Style="{StaticResource SecondaryTextStyle}" Margin="0,6,0,0" />
                     <TextBlock Text="{Binding LicenseStatus}"
                                Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,6,0,10" />
                     <TextBox Text="{Binding LicenseKey, UpdateSourceTrigger=PropertyChanged}"

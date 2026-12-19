@@ -10,7 +10,10 @@ using CommunityToolkit.Mvvm.Input;
 using DraftEngine.Analysis;
 using DraftEngine.App.Services;
 using DraftEngine.App.Services.Analysis;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.App.Services.Settings;
+using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Documents.Builders;
 using Serilog;
 
@@ -42,7 +45,17 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
 {
     private readonly IAnalysisService _analysisService;
     private readonly IAppSettingsService _settings;
+    private readonly IPlanService? _planService;
+    private readonly IUpgradeDialogService? _upgradeDialog;
     private AnalysisResult? _currentResult;
+    private static readonly IReadOnlyList<ContractTypeOption> AllContractTypes =
+    [
+        new("MutualNda", "Mutual NDA"),
+        new("OneWayNda", "One-Way NDA"),
+        new("IndependentContractorAgreement", "Independent Contractor Agreement"),
+        new("ConsultingAgreement", "Consulting Agreement"),
+        new("Generic", "Other / generic contract")
+    ];
 
     /// <summary>Page title shown in the header.</summary>
     public string PageTitle =>
@@ -52,14 +65,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     /// <summary>Mandatory disclaimer shown with every result and export.</summary>
     public string Disclaimer => AnalysisResult.Disclaimer;
 
-    public IReadOnlyList<ContractTypeOption> ContractTypes { get; } =
-    [
-        new("MutualNda", "Mutual NDA"),
-        new("OneWayNda", "One-Way NDA"),
-        new("IndependentContractorAgreement", "Independent Contractor Agreement"),
-        new("ConsultingAgreement", "Consulting Agreement"),
-        new("Generic", "Other / generic contract")
-    ];
+    public IReadOnlyList<ContractTypeOption> ContractTypes { get; private set; } = AllContractTypes;
 
     public ObservableCollection<FindingRowViewModel> Findings { get; } = new();
     public ObservableCollection<AnalyzedClause> Clauses { get; } = new();
@@ -79,10 +85,14 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
 
     public bool HasStatus => !string.IsNullOrEmpty(StatusMessage);
     public bool CanUseAi => _settings.Current.CanUseAi;
+    public bool IsAiPlanLocked =>
+        _planService is not null && !_planService.CanUse(PlanFeature.AnalyzeWithAi);
     public bool HasApiKey => !string.IsNullOrWhiteSpace(_settings.Current.OpenAiApiKey);
-    public string AiConsentHint => CanUseAi
-        ? (HasApiKey ? "AI review uses the key and endpoint from Settings." : "Configure an API key in Settings to use AI review.")
-        : "AI review is off until you grant consent in Settings.";
+    public string AiConsentHint => IsAiPlanLocked
+        ? _localization.GetString("Plan.RequiredPro")
+        : CanUseAi
+            ? (HasApiKey ? "AI review uses the key and endpoint from Settings." : "Configure an API key in Settings to use AI review.")
+            : "AI review is off until you grant consent in Settings.";
     public int FindingCount => Findings.Count;
     public string FindingCountText => Findings.Count == 1 ? "1 finding" : $"{Findings.Count} findings";
 
@@ -100,16 +110,21 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         IAnalysisService analysisService,
         IAppSettingsService settings,
         DraftEngine.App.Services.Profiles.IProfileService? profileService = null,
-        DraftEngine.App.Services.Localization.ILocalizationService? localization = null)
+        DraftEngine.App.Services.Localization.ILocalizationService? localization = null,
+        IPlanService? planService = null,
+        IUpgradeDialogService? upgradeDialog = null)
     {
         _analysisService = analysisService ?? throw new ArgumentNullException(nameof(analysisService));
         _settings = settings ?? throw new ArgumentNullException(nameof(settings));
         _profileService = profileService;
+        _planService = planService;
+        _upgradeDialog = upgradeDialog;
         _localization = localization
             ?? DraftEngine.App.Services.Localization.LocalizationSource.Current.Service
             ?? new DraftEngine.App.Services.Localization.LocalizationService();
         SelectedContractType = ContractTypes[0];
         _settings.SettingsChanged += OnSettingsChanged;
+        RefreshContractTypes();
     }
 
     private void OnSettingsChanged()
@@ -117,6 +132,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         OnPropertyChanged(nameof(CanUseAi));
         OnPropertyChanged(nameof(HasApiKey));
         OnPropertyChanged(nameof(AiConsentHint));
+        OnPropertyChanged(nameof(IsAiPlanLocked));
         if (!CanUseAi)
         {
             UseAi = false;
@@ -125,6 +141,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
 
     public async void OnNavigatedTo(object? parameter)
     {
+        RefreshContractTypes();
         await ReloadRecentAsync();
         if (parameter is int analysisId && analysisId > 0)
         {
@@ -153,6 +170,16 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
     private async Task AnalyzeAsync()
     {
         if (string.IsNullOrWhiteSpace(CurrentFilePath) || IsBusy)
+        {
+            return;
+        }
+
+        if (!EnsurePlan(PlanFeature.Analyze, SelectedContractType?.Id))
+        {
+            return;
+        }
+
+        if (UseAi && !EnsurePlan(PlanFeature.AnalyzeWithAi, SelectedContractType?.Id))
         {
             return;
         }
@@ -242,6 +269,11 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
             return;
         }
 
+        if (!EnsurePlan(PlanFeature.ExportAnalysisReport))
+        {
+            return;
+        }
+
         var isPdf = string.Equals(format, "pdf", StringComparison.OrdinalIgnoreCase);
         var dialog = new Microsoft.Win32.SaveFileDialog
         {
@@ -315,7 +347,7 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
 
         ApplyResult(result, id);
         SelectedContractType = ContractTypes.FirstOrDefault(type => type.Id == result.Playbook.ContractType)
-            ?? ContractTypes[^1];
+            ?? ContractTypes[0];
         CurrentFilePath = result.Document.FileName;
         StatusMessage = "Saved analysis opened.";
     }
@@ -342,6 +374,36 @@ public partial class AnalyzeViewModel : ObservableObject, INavigationAware
         {
             RecentAnalyses.Add(summary);
         }
+    }
+
+    private void RefreshContractTypes()
+    {
+        ContractTypes = _planService is null
+            ? AllContractTypes
+            : AllContractTypes.Where(type => _planService.CanUse(PlanFeature.Analyze, type.Id)).ToArray();
+        if (ContractTypes.Count == 0)
+        {
+            ContractTypes = AllContractTypes;
+        }
+
+        if (SelectedContractType is null ||
+            !ContractTypes.Any(type => type.Id == SelectedContractType.Id))
+        {
+            SelectedContractType = ContractTypes[0];
+        }
+
+        OnPropertyChanged(nameof(ContractTypes));
+    }
+
+    private bool EnsurePlan(PlanFeature feature, string? scope = null)
+    {
+        if (_planService is null || _planService.CanUse(feature, scope))
+        {
+            return true;
+        }
+
+        _upgradeDialog?.Show(feature, _planService.State);
+        return false;
     }
 
     /// <summary>Refresh button on the saved-analyses card: reloads the list from the database.</summary>

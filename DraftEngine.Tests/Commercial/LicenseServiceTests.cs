@@ -70,7 +70,8 @@ public class LicenseServiceTests : IDisposable
             string? licenseKey,
             DateTimeOffset now,
             TimeSpan? gracePeriod = null,
-            DateTimeOffset? lastVerifiedUtc = null) =>
+            DateTimeOffset? lastVerifiedUtc = null,
+            string? machineId = null) =>
             new DraftEngine.Core.Licensing.LicenseEvaluation(
                 DraftEngine.Core.Licensing.LicenseStatus.Valid,
                 null,

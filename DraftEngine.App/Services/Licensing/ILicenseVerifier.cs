@@ -11,5 +11,6 @@ public interface ILicenseVerifier
         string? licenseKey,
         DateTimeOffset now,
         TimeSpan? gracePeriod = null,
-        DateTimeOffset? lastVerifiedUtc = null);
+        DateTimeOffset? lastVerifiedUtc = null,
+        string? machineId = null);
 }

@@ -36,7 +36,9 @@ public partial class LicenseActivationWindow : Window
                 return;
             }
 
-            StatusText.Text = evaluation.Message;
+            StatusText.Text = DraftEngine.App.Services.Localization.LocalizationSource.Current.Service is { } localization
+                ? LicenseStatusFormatter.Format(localization, evaluation)
+                : evaluation.Message;
         }
         catch
         {

@@ -60,10 +60,60 @@ public sealed class PlanMatrixTests
         Assert.Equal(expected, service.State);
     }
 
-    private sealed class FakeLicenseService(LicenseEvaluation current)
+    [Fact]
+    public void PlanService_WhenLicensingDisabled_AllowsAllFeatures()
+    {
+        var service = new PlanService(new FakeLicenseService(
+            LicenseEvaluation.Disabled, enabled: false));
+
+        Assert.True(service.CanUse(PlanFeature.ContractType, "ConsultingAgreement"));
+        Assert.True(service.CanUse(PlanFeature.CleanDocumentExport));
+        Assert.True(service.CanUse(PlanFeature.BackupRestore));
+        var exception = Record.Exception(() => service.Demand(PlanFeature.AiAssistant));
+        Assert.Null(exception);
+    }
+
+    [Fact]
+    public void PlanService_WhenEnabledAndMissingKey_BehavesAsFreePlan()
+    {
+        var service = new PlanService(new FakeLicenseService(
+            new LicenseEvaluation(LicenseStatus.Missing, null, "missing")));
+
+        Assert.Equal(PlanState.Free, service.State);
+        Assert.True(service.CanUse(PlanFeature.ContractType, PlanMatrix.FreeContractType));
+        Assert.True(service.CanUse(PlanFeature.GenerateContract));
+        Assert.False(service.CanUse(PlanFeature.ContractType, "ConsultingAgreement"));
+        Assert.False(service.CanUse(PlanFeature.BackupRestore));
+        Assert.Throws<PlanAccessDeniedException>(() => service.Demand(PlanFeature.AiAssistant));
+    }
+
+    [Fact]
+    public void PlanService_ValidPaidKey_AllowsPaidFeatures()
+    {
+        var service = new PlanService(new FakeLicenseService(
+            new LicenseEvaluation(LicenseStatus.Valid, new LicensePayload { Tier = "Pro" }, "valid")));
+
+        Assert.Equal(PlanState.Pro, service.State);
+        Assert.True(service.CanUse(PlanFeature.ContractType, "ConsultingAgreement"));
+        Assert.True(service.CanUse(PlanFeature.CleanDocumentExport));
+        Assert.True(service.CanUse(PlanFeature.AiAssistant));
+    }
+
+    [Fact]
+    public void PlanService_GracePeriod_AllowsPaidFeatures()
+    {
+        var service = new PlanService(new FakeLicenseService(
+            new LicenseEvaluation(LicenseStatus.InGrace, new LicensePayload { Tier = "Pro" }, "grace")));
+
+        Assert.Equal(PlanState.Grace, service.State);
+        Assert.True(service.CanUse(PlanFeature.ContractType, "ConsultingAgreement"));
+        Assert.True(service.CanUse(PlanFeature.BackupRestore));
+    }
+
+    private sealed class FakeLicenseService(LicenseEvaluation current, bool enabled = true)
         : DraftEngine.App.Services.Licensing.ILicenseService
     {
-        public bool IsEnabled => true;
+        public bool IsEnabled => enabled;
         public LicenseEvaluation Current { get; } = current;
         public Task<LicenseEvaluation> LoadAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult(Current);

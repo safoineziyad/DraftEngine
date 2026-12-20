@@ -15,13 +15,13 @@
 ; AppVersion (display name, may carry a prerelease tag) and AppFileVersion (numeric
 ; x.y.z.w, used for Windows upgrade ordering) are normally supplied by
 ; scripts\build-installer.ps1 from Directory.Build.props:
-;   ISCC.exe /DAppVersion=0.4.0-beta.2 /DAppFileVersion=0.4.0.2 installer\DraftEngine.iss
+;   ISCC.exe /DAppVersion=0.4.0-beta.3 /DAppFileVersion=0.4.0.3 installer\DraftEngine.iss
 ; The fallbacks below only keep a manual ISCC run from failing.
 #ifndef AppVersion
-#define AppVersion "0.4.0-beta.2"
+#define AppVersion "0.4.0-beta.3"
 #endif
 #ifndef AppFileVersion
-#define AppFileVersion "0.4.0.2"
+#define AppFileVersion "0.4.0.3"
 #endif
 ; ---------------------------------------------------------------------------
 

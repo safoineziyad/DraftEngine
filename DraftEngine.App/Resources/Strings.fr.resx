@@ -638,6 +638,9 @@
   <data name="Analyze.Status.ChooseToArchive" xml:space="preserve"><value>Choisissez une analyse enregistrée à archiver.</value></data>
   <data name="Analyze.Status.Archived" xml:space="preserve"><value>Analyse archivée. Elle reste dans la base de données.</value></data>
   <data name="Common.ClipboardUnavailable" xml:space="preserve"><value>Le presse-papiers n'est pas disponible.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>Une erreur inattendue s'est produite. L'erreur a été enregistrée.&#xA;&#xA;{0}</value></data>
+  <data name="Settings.DefaultProviderName" xml:space="preserve"><value>Fournisseur par défaut</value></data>
+  <data name="Settings.AiProviderName" xml:space="preserve"><value>Fournisseur IA</value></data>
   <data name="Analyze.Dialog.ChooseFileTitle" xml:space="preserve"><value>Choisir un contrat à analyser</value></data>
   <data name="Analyze.Dialog.ExportReportTitle" xml:space="preserve"><value>Exporter le rapport d'analyse</value></data>
   <data name="Analyze.Dialog.ContractFilter" xml:space="preserve"><value>Contrats (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Texte (*.txt)|*.txt</value></data>

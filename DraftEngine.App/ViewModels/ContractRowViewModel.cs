@@ -22,8 +22,19 @@ public class ContractRowViewModel
         ? _localization.GetString("Contract.Untitled")
         : Contract.Title;
 
-    /// <summary>The contract type (e.g. "Mutual NDA").</summary>
-    public string ContractType => ContractTypeRegistry.GetByDisplayName(Contract.ContractType).DisplayName;
+    /// <summary>The contract type (e.g. "Mutual NDA"), shown in the active language.</summary>
+    public string ContractType
+    {
+        get
+        {
+            var definition = ContractTypeRegistry.GetByDisplayName(Contract.ContractType);
+            var key = $"Wizard.Type.{definition.Id}.Name";
+            var value = _localization.GetString(key);
+            return string.IsNullOrWhiteSpace(value) || value == key || value == $"[{key}]"
+                ? definition.DisplayName
+                : value;
+        }
+    }
 
     /// <summary>The status text shown in the badge (Draft / Generated / Exported).</summary>
     public string StatusText => Contract.Status switch

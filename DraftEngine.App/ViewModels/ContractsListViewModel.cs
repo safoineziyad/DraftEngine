@@ -277,12 +277,21 @@ public partial class ContractsListViewModel : ObservableObject
         TypeFilters.Clear();
         TypeFilters.Add(new SelectOption(AllTypesId, _localization.GetString("Contracts.AllTypes")));
         foreach (var type in types)
-            TypeFilters.Add(new SelectOption(type.Id, type.DisplayName));
+            TypeFilters.Add(new SelectOption(type.Id, ContractTypeLabel(type)));
 
         SelectedTypeFilterId = types.Any(type =>
             string.Equals(type.Id, selectedId, StringComparison.OrdinalIgnoreCase))
             ? types.First(type => string.Equals(type.Id, selectedId, StringComparison.OrdinalIgnoreCase)).Id
             : AllTypesId;
+    }
+
+    private string ContractTypeLabel(ContractTypeDefinition definition)
+    {
+        var key = $"Wizard.Type.{definition.Id}.Name";
+        var value = _localization.GetString(key);
+        return string.IsNullOrWhiteSpace(value) || value == key || value == $"[{key}]"
+            ? definition.DisplayName
+            : value;
     }
 
     private void RebuildSortOptions()

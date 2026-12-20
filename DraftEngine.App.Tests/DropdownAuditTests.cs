@@ -104,7 +104,6 @@ public sealed class DropdownAuditTests : IClassFixture<StartupFixture>
         var allowedStringCollections = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "Choices",
-            "ContractTypes",
             "CategoryFilters",
             "SourceFilters",
             "Subdivisions",

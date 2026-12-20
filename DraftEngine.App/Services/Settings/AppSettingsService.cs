@@ -239,6 +239,12 @@ public sealed class AppSettingsService : IAppSettingsService
     /// Decrypts the stored profiles. Files written before profiles existed keep only the single
     /// legacy key/model/base URL, which becomes one default profile so nothing is lost.
     /// </summary>
+    private static string L(string key, string fallback)
+    {
+        var value = DraftEngine.App.Services.Localization.LocalizationSource.Current.Service?.GetString(key);
+        return string.IsNullOrWhiteSpace(value) || value == key || value == $"[{key}]" ? fallback : value;
+    }
+
     private List<AiProfile> LoadProfiles(StoredSettings stored)
     {
         var profiles = new List<AiProfile>();
@@ -247,7 +253,7 @@ public sealed class AppSettingsService : IAppSettingsService
             profiles.Add(new AiProfile
             {
                 Id = string.IsNullOrWhiteSpace(saved.Id) ? Guid.NewGuid().ToString("N") : saved.Id,
-                Name = string.IsNullOrWhiteSpace(saved.Name) ? "AI provider" : saved.Name,
+                Name = string.IsNullOrWhiteSpace(saved.Name) ? L("Settings.AiProviderName", "AI provider") : saved.Name,
                 Preset = saved.Preset,
                 BaseUrl = saved.BaseUrl ?? string.Empty,
                 Model = saved.Model ?? string.Empty,
@@ -273,7 +279,7 @@ public sealed class AppSettingsService : IAppSettingsService
         profiles.Add(new AiProfile
         {
             Id = "default",
-            Name = "Default provider",
+            Name = L("Settings.DefaultProviderName", "Default provider"),
             Preset = stored.UseCustomOpenAiEndpoint ? AiProviderPreset.Custom : AiProviderPreset.OpenAiCompatible,
             BaseUrl = stored.OpenAiBaseUrl ?? string.Empty,
             Model = stored.OpenAiModel ?? AppSettings.FallbackModel,

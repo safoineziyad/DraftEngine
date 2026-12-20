@@ -44,8 +44,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
         DraftEngine.App.Services.Localization.LocalizationSource.Current.Service?.GetString(key, arguments)
         ?? string.Format(System.Globalization.CultureInfo.CurrentCulture, fallback, arguments);
     public ObservableCollection<Clause> Clauses { get; } = new();
-    public ObservableCollection<string> ContractTypes { get; } =
-        new(ContractTypeRegistry.All.Select(type => type.DisplayName));
+    public ObservableCollection<SelectOption> ContractTypes { get; } = new();
     public ObservableCollection<string> CategoryFilters { get; } = new();
     public ObservableCollection<string> SourceFilters { get; } = new();
 
@@ -94,6 +93,7 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
         _planService = planService;
         _upgradeDialog = upgradeDialog;
         BuildFilterLists();
+        BuildContractTypes();
         if (_localization is not null)
         {
             _localization.LanguageChanged += OnLanguageChanged;
@@ -144,8 +144,30 @@ public partial class ClauseManagerViewModel : ObservableObject, INavigationAware
         SelectedSourceFilter = AllLabel;
     }
 
+    private void BuildContractTypes()
+    {
+        ContractTypes.Clear();
+        foreach (var type in ContractTypeRegistry.All)
+        {
+            var key = $"Wizard.Type.{type.Id}.Name";
+            var value = _localization?.GetString(key);
+            if (string.IsNullOrWhiteSpace(value) || value == key || value == $"[{key}]")
+            {
+                value = L(key, type.DisplayName);
+            }
+
+            if (string.IsNullOrWhiteSpace(value) || value == key || value == $"[{key}]")
+            {
+                value = type.DisplayName;
+            }
+
+            ContractTypes.Add(new SelectOption(type.DisplayName, value));
+        }
+    }
+
     private void OnLanguageChanged(object? sender, EventArgs e)
     {
+        BuildContractTypes();
         var category = SelectedCategoryFilter;
         var sourceToken = SourceToken(SelectedSourceFilter);
 

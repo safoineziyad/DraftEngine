@@ -51,7 +51,9 @@
                         <StackPanel Grid.Column="0" Orientation="Horizontal">
                             <ComboBox Width="180" Margin="0,0,8,0"
                                       ItemsSource="{Binding ContractTypes}"
-                                      SelectedItem="{Binding SelectedContractType, UpdateSourceTrigger=PropertyChanged}"
+                                      DisplayMemberPath="DisplayName"
+                                      SelectedValuePath="Id"
+                                      SelectedValue="{Binding SelectedContractType, UpdateSourceTrigger=PropertyChanged}"
                                       AutomationProperties.Name="{loc:T Clause.FilterType}" />
                             <ComboBox Width="150" Margin="0,0,8,0"
                                       ItemsSource="{Binding CategoryFilters}"

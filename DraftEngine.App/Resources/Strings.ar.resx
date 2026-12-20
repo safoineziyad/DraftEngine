@@ -638,6 +638,9 @@
   <data name="Analyze.Status.ChooseToArchive" xml:space="preserve"><value>اختر تحليلاً محفوظاً لأرشفته.</value></data>
   <data name="Analyze.Status.Archived" xml:space="preserve"><value>تمت أرشفة التحليل. يبقى في قاعدة البيانات.</value></data>
   <data name="Common.ClipboardUnavailable" xml:space="preserve"><value>الحافظة غير متاحة.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>حدث خطأ غير متوقع. تم تسجيل الخطأ.&#xA;&#xA;{0}</value></data>
+  <data name="Settings.DefaultProviderName" xml:space="preserve"><value>الموفر الافتراضي</value></data>
+  <data name="Settings.AiProviderName" xml:space="preserve"><value>موفر الذكاء الاصطناعي</value></data>
   <data name="Analyze.Dialog.ChooseFileTitle" xml:space="preserve"><value>اختر عقداً لتحليله</value></data>
   <data name="Analyze.Dialog.ExportReportTitle" xml:space="preserve"><value>تصدير تقرير المراجعة</value></data>
   <data name="Analyze.Dialog.ContractFilter" xml:space="preserve"><value>العقود (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|نص (*.txt)|*.txt</value></data>

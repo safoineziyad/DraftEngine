@@ -638,6 +638,9 @@
   <data name="Analyze.Status.ChooseToArchive" xml:space="preserve"><value>Choose a saved analysis to archive.</value></data>
   <data name="Analyze.Status.Archived" xml:space="preserve"><value>Analysis archived. It remains in the database.</value></data>
   <data name="Common.ClipboardUnavailable" xml:space="preserve"><value>The clipboard is unavailable.</value></data>
+  <data name="Common.UnexpectedError" xml:space="preserve"><value>An unexpected error occurred. The error has been logged.&#xA;&#xA;{0}</value></data>
+  <data name="Settings.DefaultProviderName" xml:space="preserve"><value>Default provider</value></data>
+  <data name="Settings.AiProviderName" xml:space="preserve"><value>AI provider</value></data>
   <data name="Analyze.Dialog.ChooseFileTitle" xml:space="preserve"><value>Choose a contract to analyze</value></data>
   <data name="Analyze.Dialog.ExportReportTitle" xml:space="preserve"><value>Export review report</value></data>
   <data name="Analyze.Dialog.ContractFilter" xml:space="preserve"><value>Contracts (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Text (*.txt)|*.txt</value></data>

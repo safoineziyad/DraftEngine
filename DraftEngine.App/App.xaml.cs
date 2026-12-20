@@ -322,8 +322,19 @@ public partial class App : Application
     private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
     {
         Log.Error(e.Exception, "Unhandled UI exception.");
+        const string fallback = "An unexpected error occurred. The error has been logged.\n\n";
+        var message = LocalizationSource.Current.Service?.GetString(
+            "Common.UnexpectedError",
+            e.Exception.Message);
+        if (string.IsNullOrWhiteSpace(message) ||
+            message == "Common.UnexpectedError" ||
+            message == "[Common.UnexpectedError]")
+        {
+            message = fallback + e.Exception.Message;
+        }
+
         MessageBox.Show(
-            "An unexpected error occurred. The error has been logged.\n\n" + e.Exception.Message,
+            message,
             "DraftEngine",
             MessageBoxButton.OK,
             MessageBoxImage.Warning);

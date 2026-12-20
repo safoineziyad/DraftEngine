@@ -8,10 +8,10 @@ Updated: 2026-12-20
 
 | Language | Resource file | Keys | Key parity | Human review |
 |---|---|---:|---|---|
-| English | `DraftEngine.App/Resources/Strings.resx` | 664 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
-| French | `DraftEngine.App/Resources/Strings.fr.resx` | 664 | Pass | Native-speaker review still required |
-| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 664 | Pass | Native-speaker and RTL layout review still required |
-| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 664 | Pass | Native-speaker review still required |
+| English | `DraftEngine.App/Resources/Strings.resx` | 669 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
+| French | `DraftEngine.App/Resources/Strings.fr.resx` | 669 | Pass | Native-speaker review still required |
+| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 669 | Pass | Native-speaker and RTL layout review still required |
+| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 669 | Pass | Native-speaker review still required |
 
 `LocalizationResourceTests.NoTranslationValue_IsEmpty` and
 `LocalizationResourceTests.EveryLocMarkupKey_ExistsInEveryLanguage` enforce non-empty
@@ -49,6 +49,16 @@ has not been viewed in any language, including Arabic RTL.**
 `Updates:PublicKey` is empty. `UpdateFlowViewModelTests.EmptyPublicKey_DisablesChecksCleanlyWithoutRequestsOrErrors`
 and `LicenseLocalizationTests` cover the new behavior. **All new values are machine-drafted and
 not human-reviewed; UI has not been visually checked in Arabic RTL.**
+
+## Remaining literal audit (2026-12-20, B5)
+
+Three further keys were added in EN/FR/AR/ES (666 keys after Task 3; 669 after B5):
+
+- `Wizard.Type.*.Name` is now used by dashboard/list contract rows, the contracts-list type filter and the clause-manager contract type picker (canonical ids stay unchanged; labels follow the active language).
+- `Settings.DefaultProviderName` and `Settings.AiProviderName` localize the fallback names shown for migrated or unnamed AI provider profiles in `AppSettingsService`.
+- `Common.UnexpectedError` localizes the unhandled-UI-exception dialog in `App.xaml.cs`.
+
+`RemainingLocalizationTests` cover the localized contract row, clause-manager options with canonical ids, default profile names and the new keys in all four languages. Values remain machine-drafted.
 
 ## Remaining known gaps (Phase 4)
 

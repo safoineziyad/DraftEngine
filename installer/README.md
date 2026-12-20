@@ -19,10 +19,10 @@ One command, from the repository root:
 powershell -ExecutionPolicy Bypass -File scripts\build-installer.ps1
 ```
 
-The script cleans and publishes `DraftEngine.App` to `publish\` (Release, `win-x64`, framework-dependent), finds `ISCC.exe`, compiles `installer\DraftEngine.iss`, writes the installer and SHA-256 checksum to `dist\`, and prints the created paths:
+The script cleans and publishes `DraftEngine.App` to `installer\publish\` (Release, `win-x64`, framework-dependent), finds `ISCC.exe`, reads the version from `Directory.Build.props`, compiles `installer\DraftEngine.iss`, writes the installer to `installer\Output\`, and prints the created path:
 
 ```
-dist\DraftEngine-Setup-0.4.0.1.exe
+installer\Output\DraftEngine-Setup-0.4.0-beta.3.exe
 ```
 
 Close a running DraftEngine process before building, as Windows locks its Release executable.
@@ -39,7 +39,12 @@ Close a running DraftEngine process before building, as Windows locks its Releas
 
 ## Updating the version
 
-The app's display version and build stamp come from assembly metadata generated from
-`DraftEngine.App.csproj`. The installer uses numeric `AppVersion` `0.4.0.1` for Windows
-upgrade ordering and output file naming; `scripts\build-installer.ps1` checks the expected
-installer version before building.
+Versions have one source: `Directory.Build.props`.
+
+- `DraftEngineVersion` is the display and installer name version (currently `0.4.0-beta.3`).
+- `DraftEngineFileVersion` is the numeric Windows file/upgrade version (currently `0.4.0.3`).
+
+`scripts\build-installer.ps1` reads both values and passes them to Inno Setup as
+`/DAppVersion` and `/DAppFileVersion`. `installer\DraftEngine.iss` has fallback defines with
+the same values for a manual `ISCC.exe` run. The app's version and build stamp come from
+assembly metadata generated from the project.

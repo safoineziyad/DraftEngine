@@ -45,7 +45,7 @@ has not been viewed in any language, including Arabic RTL.**
 
 ## Licensing and updates batch (2026-12-20)
 
-`Update.DisabledInBuild` was added in EN/FR/AR/ES (664 keys per language) for the clean skip when
+`Update.DisabledInBuild` was added in EN/FR/AR/ES (664 keys at that time; 669 now) for the clean skip when
 `Updates:PublicKey` is empty. `UpdateFlowViewModelTests.EmptyPublicKey_DisablesChecksCleanlyWithoutRequestsOrErrors`
 and `LicenseLocalizationTests` cover the new behavior. **All new values are machine-drafted and
 not human-reviewed; UI has not been visually checked in Arabic RTL.**

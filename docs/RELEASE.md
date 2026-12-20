@@ -104,16 +104,16 @@ Release notes are a small JSON file with `en` required and `fr`/`ar`/`es` option
 ```powershell
 # 1. ALWAYS dry-run first (validates version, notes and installer; signs and uploads nothing).
 powershell -ExecutionPolicy Bypass -File scripts\release.ps1 `
-  -Version 0.4.0-beta.2 -NotesFile notes.json -Prerelease -DryRun
+  -Version 0.4.0-beta.3 -NotesFile notes.json -Prerelease -DryRun
 
 # 2. Real preparation. Refuses without the dry-run marker above; stages dist\<version>\latest.json
 #    and copies the installer there. Still uploads nothing unless -Publish is passed.
 $env:DRAFTENGINE_UPDATE_KEY = 'C:\Users\<you>\DraftEngine-keys\update-signing-key.pem'
 powershell -ExecutionPolicy Bypass -File scripts\release.ps1 `
-  -Version 0.4.0-beta.2 -NotesFile notes.json -Prerelease
+  -Version 0.4.0-beta.3 -NotesFile notes.json -Prerelease
 
 # 3. Inspect dist\<version>\latest.json, then create a DRAFT release yourself (optional -Publish).
-gh release create v0.4.0-beta.2 dist\0.4.0-beta.2\DraftEngine-Setup-0.4.0.1.exe dist\0.4.0-beta.2\latest.json --draft --prerelease
+gh release create v0.4.0-beta.3 dist\0.4.0-beta.3\DraftEngine-Setup-0.4.0-beta.3.exe dist\0.4.0-beta.3\latest.json --draft --prerelease
 ```
 
 The manifest points at an allowlisted HTTPS installer URL and includes the installer size and

@@ -90,7 +90,7 @@ belong there.
 dotnet test DraftEngine.sln
 ```
 
-xUnit tests (291 as of v0.4.0 — run the command for the current count). All AI-dependent tests are mocked: no network calls and no API key are needed.
+xUnit tests (642 as of v0.4.0-beta.3, 2026-12-20 — Analysis 31, Tests 378, App 233; run the command for the current count). All AI-dependent tests are mocked: no network calls and no API key are needed.
 
 ## Installer
 

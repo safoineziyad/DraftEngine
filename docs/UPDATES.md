@@ -32,7 +32,7 @@ may point it at a separate public releases repository through configuration; no 
 ```json
 {
   "schemaVersion": 1,
-  "version": "0.4.0-beta.2",
+  "version": "0.4.0-beta.3",
   "publishedAt": "2026-11-20T10:00:00Z",
   "minimumSupportedVersion": "0.2.2",
   "releaseNotes": {
@@ -42,9 +42,9 @@ may point it at a separate public releases repository through configuration; no 
     "es": "…"
   },
   "installer": {
-    "url": "https://github.com/safoineziyad/DraftEngine/releases/download/v0.4.0-beta.2/DraftEngine-Setup-0.4.0.2.exe",
-    "fileName": "DraftEngine-Setup-0.4.0.2.exe",
-    "sizeBytes": 84567890,
+    "url": "https://github.com/safoineziyad/DraftEngine/releases/download/v0.4.0-beta.3/DraftEngine-Setup-0.4.0-beta.3.exe",
+    "fileName": "DraftEngine-Setup-0.4.0-beta.3.exe",
+    "sizeBytes": 14611179,
     "sha256": "9f2c…64 hex characters…"
   },
   "signature": "base64(ECDSA-P256-SHA256 signature)"
@@ -162,8 +162,8 @@ can be turned off in Settings, after which the app makes no update request at al
 
 ## 4. Release process
 
-1. Update `Directory.Build.props`: `DraftEngineVersion` (SemVer, e.g. `0.4.0-beta.2`) and
-   `DraftEngineFileVersion` (numeric, must increase, e.g. `0.4.0.2`).
+1. Update `Directory.Build.props`: `DraftEngineVersion` (SemVer, e.g. `0.4.0-beta.3`) and
+   `DraftEngineFileVersion` (numeric, must increase, e.g. `0.4.0.3`).
 2. Run build and tests, then `scripts\build-installer.ps1` (it passes the version to Inno Setup).
 3. Write release notes JSON (English required; fr/ar/es optional).
 4. Run `scripts\release.ps1 -Version ... -NotesFile ... [-Prerelease] -DryRun` first. It validates

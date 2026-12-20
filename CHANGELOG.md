@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0-beta.3] - 2026-12-20
+### Added
+- Offline DE1 licensing and Free/Pro/Max plan gating merged into `main`, with a 14-day grace period and no startup block.
+- Change license key button in Settings and About opens the modal activation window; plan and status refresh without restart.
+- Localized license status text in English, French, Arabic and Spanish.
+
+### Changed
+- Update checks skip cleanly when `Updates:PublicKey` is empty (zero requests, no repeated signature errors).
+- Localized remaining contract-type names, default provider names and the unexpected-error dialog.
+- Build version 0.4.0-beta.3 / file version 0.4.0.3; unsigned `DraftEngine-Setup-0.4.0-beta.3.exe` pre-release published.
+
 ## [0.4.0-beta.2] - 2026-12-09
 ### Added
 - Arabic RTL export: DOCX and PDF documents flow right to left, with Arabic fonts, mirrored margins and correct bidirectional order.

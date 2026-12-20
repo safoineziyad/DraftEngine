@@ -39,4 +39,5 @@ NEXT STEP: push `integration/rc1` after the gate, then start Phase 2 review.
 - Plan gating now skips when `Features:LicensingEnabled` is false; DI wiring passes `IClauseService` and `IPlanService` to `ContractService`.
 - Follow-up batch added update-key safety, localized license activation status, docs, tests and the `0.4.0-beta.3` version bump.
 - Follow-up (2026-12-20): wired the modal activation window to `Change license key` buttons in Settings and About (commit `ce90bc6`), built the unsigned `0.4.0-beta.3` installer (file version `0.4.0.3`) and published pre-release `v0.4.0-beta.3`.
+- Follow-up (2026-12-20, autonomous run): remaining contract-type, default-provider and error-dialog labels localized (669 keys ×4; `RemainingLocalizationTests`); README/installer/RELEASE/UPDATES/CHANGELOG synced to beta.3; final gate 642 passed, 0 failed; build 0 warnings/0 errors.
 - NEXT STEP: run Paddle/site E2E, have the maintainer supply `Updates:PublicKey`, and review Arabic RTL visually.

@@ -35,7 +35,7 @@ The update flow uses the named `updates` `HttpClient`, registered through
 
 | Trigger / call site | Request and data sent | HTTP client |
 | --- | --- | --- |
-| Update check (`UpdateService.CheckAsync`) | One HTTPS `GET` to the configured stable or beta manifest URL. Its only application-identifying header is `User-Agent: DraftEngine/<version>`; `Accept: application/json` is content negotiation. No query string, contract, party, settings, or other user data is sent. Checks are enabled by default and can be disabled in Settings. | `updates` (`IHttpClientFactory`) |
+| Update check (`UpdateService.CheckAsync`) | One HTTPS `GET` to the configured stable or beta manifest URL. Its only application-identifying header is `User-Agent: DraftEngine/<version>`; `Accept: application/json` is content negotiation. No query string, contract, party, settings, or other user data is sent. Checks are enabled by default and can be disabled in Settings. When `Updates:PublicKey` is empty (current build), the check skips cleanly as disabled-in-this-build with zero HTTP requests and no signature-failure log noise. | `updates` (`IHttpClientFactory`) |
 | Confirmed update download (`UpdateService.DownloadAsync`) | `GET` to the installer URL from the verified manifest, restricted to configured installer hosts. The request asks only for the installer; no contract or profile data is sent. The downloaded bytes are verified before launch. | `updates` (`IHttpClientFactory`) |
 
 ## License activation and refresh
@@ -47,9 +47,16 @@ license refresh endpoint, transmit the machine binding, or send account or contr
 licensing. A later revocation or account change is not visible to the offline app until the user
 installs a refreshed key; expired keys are evaluated locally using the configured grace period.
 
+Policy for a future network refresh: a desktop refresh call is allowed only when
+`Licensing:RefreshUrl` is explicitly configured and the stored subscription is active. No such
+call exists in this build; `Licensing:RefreshUrl` and `Licensing:RefreshIntervalHours` are
+reserved keys. Refresh happens in the user's browser session on the website, outside the desktop
+application. No telemetry is involved.
+
 ## Other network activity
 
 No other application HTTP clients, web requests, sockets, telemetry, or translation-provider
-calls were found in the source scan. Installer launch and “open folder” actions start local
-processes and are not application network requests. Desktop license activation and refresh are
-also local-only; refreshing a key in the user's web session is outside the desktop application.
+calls exist in the source. Installer launch and “open folder” actions start local processes and
+are not application network requests. Desktop license activation and refresh are local-only;
+refreshing a key in the user's web session is outside the desktop application. With an empty
+`Updates:PublicKey` there are zero update requests. There is no telemetry of any kind.

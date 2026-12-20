@@ -157,6 +157,46 @@ public sealed class AiProviderClientTests
     }
 
     [Fact]
+    public async Task TestConnection_Forbidden_ReportsAccessDenied()
+    {
+        var handler = RespondingWith(HttpStatusCode.Forbidden, """{"error":{"message":"forbidden"}}""");
+        var client = new AiProviderClient(new HttpClient(handler));
+
+        var result = await client.TestConnectionAsync(Profile());
+
+        Assert.False(result.Success);
+        Assert.Equal(AiConnectionErrorKind.AccessDenied, result.Error);
+        Assert.DoesNotContain(Key, result.Message);
+    }
+
+    [Fact]
+    public async Task TestConnection_RateLimited_ReportsRateLimited()
+    {
+        var handler = RespondingWith(HttpStatusCode.TooManyRequests,
+            """{"error":{"message":"rate limit exceeded"}}""");
+        var client = new AiProviderClient(new HttpClient(handler));
+
+        var result = await client.TestConnectionAsync(Profile());
+
+        Assert.False(result.Success);
+        Assert.Equal(AiConnectionErrorKind.RateLimited, result.Error);
+        Assert.DoesNotContain(Key, result.Message);
+    }
+
+    [Fact]
+    public async Task TestConnection_UnexpectedStatus_ReportsUnknown()
+    {
+        var handler = RespondingWith((HttpStatusCode)418, """{"error":{"message":"teapot"}}""");
+        var client = new AiProviderClient(new HttpClient(handler));
+
+        var result = await client.TestConnectionAsync(Profile());
+
+        Assert.False(result.Success);
+        Assert.Equal(AiConnectionErrorKind.Unknown, result.Error);
+        Assert.DoesNotContain(Key, result.Message);
+    }
+
+    [Fact]
     public async Task TestConnection_NoModelList_FallsBackToChatPing()
     {
         var handler = new RecordingHandler(request =>

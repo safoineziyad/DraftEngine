@@ -246,3 +246,13 @@ onboarding, About, licensing behind a flag.
 - **Privacy.** The disclosure sentence was appended to `About.PrivacyBody`, `Settings.PrivacyDescription` and a new onboarding bullet in all four languages; 48 new update/settings keys per language remain machine-drafted.
 - **Tests.** New `UpdateFlowViewModelTests` (banner/notes, decline never launches, confirm launches verified installer after snapshot, disabled zero requests, skip/remind persistence, invalid-signature localized error, settings toggles, 24 h throttle, language switch, four-language key parity). **GATE 3: exit 0, 493 passed, 0 failed** (335 + 130 + 28), up from 491.
 - **Not verified:** no update UI was opened or visually checked; the real signing key and release manifest do not exist yet (Phase 4).
+
+### Licensing enforcement, update-key safety and docs batch (2026-12-20)
+
+- **Merge.** `integration/rc1` (offline DE1 licensing, plan gating, watermark, localization) merged into `main`. Conflicts resolved: resx key union (663 keys), `.gitignore`, XAML views; Arabic export plus paid-plan watermark combined in `DocxBuilder`/`PdfBuilder`; `IClauseService` and `IPlanService` wired into DI `ContractService`.
+- **Enforcement.** `Features:LicensingEnabled` default is `true`; missing/invalid/expired keys run as Free, no startup block, grace default stays `14` (`Features:LicenseGracePeriodDays`). Plan enforcement is skipped when licensing is disabled. Tests cover enabled+no key => Free, valid key => paid, disabled => no gating, grace => paid, and missing-file load without crash/network.
+- **Updates.** Empty `Updates:PublicKey` now skips checks cleanly with localized `Update.DisabledInBuild`, zero HTTP requests and no signature-failure noise. New EN/FR/AR/ES key added (664 keys per language). `Updates:PublicKey` setup is documented in README and `docs/UPDATES.md`.
+- **Localization.** Core `LicenseKeyVerifier` keeps English fallback messages, but the UI formats every result with `LicenseStatusFormatter` (including `LicenseActivationWindow`). `LicenseLocalizationTests` cover all statuses in EN/FR/AR/ES. Key counts updated to 664.
+- **Docs.** Added `docs/LICENSING.md` and `docs/AI-VERIFICATION.md`; updated `docs/NETWORK-CALLS.md` and `docs/INVARIANTS.md` #9. Added AI error-class tests for AccessDenied, RateLimited and Unknown.
+- **Housekeeping.** Removed unreferenced `Themes/Colors.xaml`; version bumped to `0.4.0-beta.3` / `0.4.0.3`; Inno Setup is not installed on this machine, so no installer was built.
+- **Evidence.** `dotnet build DraftEngine.sln -c Release` 0 warnings / 0 errors; full test run with a fresh `DRAFTENGINE_DATA_DIR` passes (counts recorded in the batch report). UI not visually checked; Arabic RTL still unseen.

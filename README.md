@@ -69,6 +69,21 @@ Enter the key under **Settings → OpenAI → API key**, then **Save**. Key reso
 
 **Data safety:** Contract text, intake answers, chat history and version snapshots are encrypted at rest with Windows DPAPI using your Windows user profile. If you migrate to a new Windows profile, reset your Windows password, or copy the database to another account, encrypted contract data will be unreadable. Export important contracts to DOCX/PDF before changing Windows users. The OpenAI API key is also encrypted with Windows DPAPI scoped to the current Windows user and stored in encrypted form only. Contract text is stored locally in the SQLite database under `%APPDATA%\DraftEngine\`. Network calls are only made to OpenAI when you explicitly use AI features (chat edits/connection test), and only with your own API key.
 
+## Configuration keys
+
+`DraftEngine.App/appsettings.json` holds public, non-secret configuration. Server-only keys never
+belong there.
+
+| Key | Purpose |
+| --- | --- |
+| `Features:LicensingEnabled` | Default `true`. Missing/invalid/expired licenses run on the Free plan; `false` disables plan gating. |
+| `Features:LicenseGracePeriodDays` | Offline grace days after a paid license expires (default `14`). |
+| `Features:AutoUpdateEnabled` | Turns update checks on or off. |
+| `Updates:ManifestUrl`, `Updates:BetaManifestUrl` | Signed update manifest URLs. |
+| `Updates:PublicKey` | ECDSA P-256 public key for the update manifest. **Empty by default**; while empty, update checks skip cleanly as disabled in this build (zero requests). Supply it later by running `tools\UpdateKeyTool keygen` (outside the repo), keeping the private key offline, and pasting only the printed public key into `appsettings.json` -> `Updates:PublicKey`. |
+| `Updates:AllowedInstallerHosts`, `Updates:RequireAuthenticode`, `Updates:EnableBetaChannel` | Installer host allowlist and signing options. |
+| `Licensing:PublicKey`, `Licensing:RefreshUrl`, `Licensing:RefreshIntervalHours`, `Licensing:GraceDays`, `Licensing:MaxDevices`, `Website:PricingUrl`, `Website:AccountUrl` | Licensing and website keys documented in [docs/LICENSING.md](docs/LICENSING.md). The release license public key is currently embedded in code; the refresh keys are reserved (offline refresh in this build). |
+
 ## Tests
 
 ```powershell
@@ -100,6 +115,13 @@ See [installer/README.md](installer/README.md) for prerequisites, options, and t
 | `DraftEngine.Tests` | Core/data/documents view-model tests (mocked, offline) |
 | `DraftEngine.App.Tests` | Startup DI/navigation and WPF App service tests |
 | `DraftEngine.Analysis.Tests` | Importers, analysis precision/recall, grounding and export tests |
+
+## Licensing and updates documentation
+
+- [docs/LICENSING.md](docs/LICENSING.md): DE1 key format, verification states, plan gating matrix, grace, refresh protocol, privacy and config keys.
+- [docs/UPDATES.md](docs/UPDATES.md): signed update manifest, release process and `Updates:PublicKey` setup.
+- [docs/NETWORK-CALLS.md](docs/NETWORK-CALLS.md): every outbound network call.
+- [docs/AI-VERIFICATION.md](docs/AI-VERIFICATION.md): automated and manual AI verification checklist.
 
 ## License
 

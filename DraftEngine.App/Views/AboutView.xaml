@@ -93,10 +93,15 @@
                     <TextBox Text="{Binding LicenseKey, UpdateSourceTrigger=PropertyChanged}"
                              AutomationProperties.Name="{loc:T About.LicenseKeyLabel}"
                              ToolTip="{loc:T About.LicenseKeyTooltip}" />
-                    <Button Content="{loc:T About.ActivateLicense}" Padding="12,0" Height="32" Margin="0,8,0,0"
-                            HorizontalAlignment="Left"
-                            AutomationProperties.Name="{loc:T About.ActivateLicense}"
-                            Command="{Binding ActivateLicenseCommand}" />
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="{loc:T About.ActivateLicense}" Padding="12,0" Height="32"
+                                AutomationProperties.Name="{loc:T About.ActivateLicense}"
+                                Command="{Binding ActivateLicenseCommand}" />
+                        <Button Content="{loc:T License.ChangeKey}" Padding="12,0" Height="32" Margin="8,0,0,0"
+                                Style="{StaticResource QuietButtonStyle}"
+                                AutomationProperties.Name="{loc:T License.ChangeKeyAutomation}"
+                                Command="{Binding OpenActivationWindowCommand}" />
+                    </WrapPanel>
                 </StackPanel>
             </Border>
         </StackPanel>

@@ -512,6 +512,8 @@
   <data name="License.Activate" xml:space="preserve"><value>Activate</value></data>
   <data name="License.ActivateAutomation" xml:space="preserve"><value>Activate license</value></data>
   <data name="License.PasteKey" xml:space="preserve"><value>Paste the license key you received.</value></data>
+  <data name="License.ChangeKey" xml:space="preserve"><value>Change license key</value></data>
+  <data name="License.ChangeKeyAutomation" xml:space="preserve"><value>Change license key</value></data>
   <data name="License.ActivationFailed" xml:space="preserve"><value>The license could not be activated. Check the key and try again.</value></data>
   <data name="Settings.LicenseSection" xml:space="preserve"><value>License and plan</value></data>
   <data name="License.OfflineRefresh" xml:space="preserve"><value>License refresh is offline in DraftEngine. Sign in on the website, refresh your license, then paste the new key here. Revocation changes reach this app only when a new key is installed.</value></data>

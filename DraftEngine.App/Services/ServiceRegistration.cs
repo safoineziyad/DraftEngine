@@ -85,6 +85,7 @@ public static class ServiceRegistration
             DraftEngine.Core.Interfaces.IPlanService,
             DraftEngine.App.Services.Licensing.PlanService>();
         services.AddSingleton<IUpgradeDialogService, UpgradeDialogService>();
+        services.AddSingleton<ILicenseActivationDialogService, LicenseActivationDialogService>();
         // Signed update flow: one shared HTTP client, confirmation prompts and a pre-update snapshot.
         services.AddHttpClient("updates", client => client.Timeout = TimeSpan.FromSeconds(30));
         services.AddSingleton<DraftEngine.App.Services.Updates.IUpdatePrompt,

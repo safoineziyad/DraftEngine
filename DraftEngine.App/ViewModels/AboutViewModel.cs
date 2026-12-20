@@ -29,6 +29,7 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
     private readonly DraftEngine.App.Services.Licensing.ILicenseService _licenseService;
     private readonly IPlanService? _planService;
     private readonly ILocalizationService _localization;
+    private readonly ILicenseActivationDialogService? _activationDialog;
 
     /// <summary>Localized string with an English fallback when the resource service is not ready.</summary>
     private static string L(string key, string fallback, params object[] arguments)
@@ -117,13 +118,15 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         DraftEngine.App.Services.Licensing.ILicenseService licenseService,
         UpdateFlowViewModel? updates = null,
         IPlanService? planService = null,
-        ILocalizationService? localization = null)
+        ILocalizationService? localization = null,
+        ILicenseActivationDialogService? licenseActivationDialog = null)
     {
         _options = options ?? throw new ArgumentNullException(nameof(options));
         _licenseService = licenseService ?? throw new ArgumentNullException(nameof(licenseService));
         _updates = updates;
         _planService = planService;
         _localization = localization ?? LocalizationSource.Current.Service ?? new LocalizationService();
+        _activationDialog = licenseActivationDialog;
         LicenseStatus = LicenseStatusFormatter.Format(_localization, _licenseService.Current);
         _localization.LanguageChanged += OnLanguageChanged;
     }
@@ -189,6 +192,34 @@ public partial class AboutViewModel : ObservableObject, INavigationAware
         {
             Log.Warning(ex, "License activation failed.");
             LicenseStatus = _localization.GetString("License.Status.ActivationFailed");
+        }
+    }
+
+    /// <summary>Opens the modal activation window and refreshes the plan UI after a successful activation.</summary>
+    [RelayCommand]
+    private async Task OpenActivationWindowAsync()
+    {
+        if (!IsLicensingEnabled)
+        {
+            IsLicensed = false;
+            LicenseStatus = _localization.GetString("License.Status.Disabled");
+            OnPropertyChanged(nameof(CurrentPlanText));
+            return;
+        }
+
+        if (_activationDialog is null || !_activationDialog.ShowDialog())
+        {
+            return;
+        }
+
+        try
+        {
+            ApplyLicense(await _licenseService.LoadAsync());
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "Could not reload the license after activation.");
+            LicenseStatus = _localization.GetString("License.Status.LoadFailed");
         }
     }
 

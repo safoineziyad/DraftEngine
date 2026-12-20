@@ -527,7 +527,9 @@
 <data name="License.QuitAutomation" xml:space="preserve"><value>Salir de DraftEngine</value></data>
 <data name="License.Activate" xml:space="preserve"><value>Activar</value></data>
 <data name="License.ActivateAutomation" xml:space="preserve"><value>Activar licencia</value></data>
-<data name="License.PasteKey" xml:space="preserve"><value>Pega la clave de licencia que recibiste.</value></data>
+  <data name="License.PasteKey" xml:space="preserve"><value>Pega la clave de licencia que recibiste.</value></data>
+  <data name="License.ChangeKey" xml:space="preserve"><value>Cambiar clave de licencia</value></data>
+  <data name="License.ChangeKeyAutomation" xml:space="preserve"><value>Cambiar clave de licencia</value></data>
 <data name="License.ActivationFailed" xml:space="preserve"><value>No se pudo activar la licencia. Comprueba la clave e inténtalo de nuevo.</value></data>
 <data name="Settings.LicenseSection" xml:space="preserve"><value>Licencia y plan</value></data>
 <data name="License.OfflineRefresh" xml:space="preserve"><value>DraftEngine actualiza las licencias sin conexión. Inicia sesión en el sitio web, renueva la licencia y pega aquí la nueva clave. Esta aplicación sin conexión solo recibe los cambios de revocación al instalar una clave nueva.</value></data>

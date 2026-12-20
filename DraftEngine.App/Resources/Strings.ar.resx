@@ -512,6 +512,8 @@
   <data name="License.Activate" xml:space="preserve"><value>تفعيل</value></data>
   <data name="License.ActivateAutomation" xml:space="preserve"><value>تفعيل الترخيص</value></data>
   <data name="License.PasteKey" xml:space="preserve"><value>الصق مفتاح الترخيص الذي تلقيته.</value></data>
+  <data name="License.ChangeKey" xml:space="preserve"><value>تغيير مفتاح الترخيص</value></data>
+  <data name="License.ChangeKeyAutomation" xml:space="preserve"><value>تغيير مفتاح الترخيص</value></data>
   <data name="License.ActivationFailed" xml:space="preserve"><value>تعذر تفعيل الترخيص. تحقق من المفتاح وحاول مجددًا.</value></data>
   <data name="Settings.LicenseSection" xml:space="preserve"><value>الترخيص والخطة</value></data>
   <data name="License.OfflineRefresh" xml:space="preserve"><value>يتم تحديث الترخيص دون اتصال داخل DraftEngine. سجّل الدخول إلى الموقع، وجدّد الترخيص، ثم الصق المفتاح الجديد هنا. لا يتلقى التطبيق غير المتصل تغييرات الإلغاء إلا عند تثبيت مفتاح جديد.</value></data>

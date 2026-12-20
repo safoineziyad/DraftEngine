@@ -512,6 +512,8 @@
   <data name="License.Activate" xml:space="preserve"><value>Activer</value></data>
   <data name="License.ActivateAutomation" xml:space="preserve"><value>Activer la licence</value></data>
   <data name="License.PasteKey" xml:space="preserve"><value>Collez la clé de licence que vous avez reçue.</value></data>
+  <data name="License.ChangeKey" xml:space="preserve"><value>Changer la clé de licence</value></data>
+  <data name="License.ChangeKeyAutomation" xml:space="preserve"><value>Changer la clé de licence</value></data>
   <data name="License.ActivationFailed" xml:space="preserve"><value>Impossible d'activer la licence. Vérifiez la clé et réessayez.</value></data>
   <data name="Settings.LicenseSection" xml:space="preserve"><value>Licence et forfait</value></data>
   <data name="License.OfflineRefresh" xml:space="preserve"><value>Le renouvellement de licence s'effectue hors ligne dans DraftEngine. Connectez-vous au site web, actualisez votre licence, puis collez la nouvelle clé ici. L'application hors ligne ne prend connaissance d'une révocation qu'après l'installation d'une nouvelle clé.</value></data>

@@ -117,6 +117,40 @@ public sealed class UpdateFlowViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task EmptyPublicKey_DisablesChecksCleanlyWithoutRequestsOrErrors()
+    {
+        _settings.Current.UpdateChecksEnabled = true;
+        var options = new DraftEngine.App.Configuration.AppOptions();
+        options.Features.AutoUpdateEnabled = true;
+        options.Updates.PublicKey = string.Empty;
+        options.Updates.ManifestUrl =
+            "https://github.com/safoineziyad/DraftEngine/releases/latest/download/latest.json";
+        options.Updates.AllowedInstallerHosts = ["github.com"];
+        _handler.ManifestJson = SignManifest(tamper: false);
+
+        var snapshot = new UpdateSnapshotService(
+            "Data Source=" + Path.Combine(_directory, "app.db"),
+            Path.Combine(_directory, "snapshots"));
+        var viewModel = new UpdateFlowViewModel(
+            _settings,
+            options,
+            _prompt,
+            snapshot,
+            _localization,
+            new SingleClientFactory(new HttpClient(_handler)));
+
+        await viewModel.CheckAsync();
+        await viewModel.CheckOnStartupAsync(TimeSpan.Zero);
+
+        Assert.Equal(0, _handler.RequestCount);
+        Assert.False(viewModel.IsUpdateAvailable);
+        Assert.False(viewModel.IsBannerVisible);
+        Assert.Null(viewModel.ErrorMessage);
+        Assert.False(_prompt.LastErrorShown);
+        Assert.Equal(_localization.GetString("Update.DisabledInBuild"), viewModel.StatusMessage);
+    }
+
+    [Fact]
     public async Task SkipVersion_PersistsVersionAndHidesBanner()
     {
         var viewModel = CreateViewModel();
@@ -276,6 +310,7 @@ public sealed class UpdateFlowViewModelTests : IDisposable
                      "Update.Skipped", "Update.UpToDate", "Update.Checking", "Update.LastCheckedAt",
                      "Settings.UpdatesSection", "Settings.AutomaticUpdateChecks", "Settings.CheckNow",
                      "Update.Error.Signature", "Update.Error.Hash", "Update.Error.Generic",
+                     "Update.DisabledInBuild",
                  })
         {
             foreach (var language in new[] { "en", "fr", "ar", "es" })
@@ -355,6 +390,11 @@ public sealed class UpdateFlowViewModelTests : IDisposable
             signature,
         });
         return json;
+    }
+
+    private sealed class SingleClientFactory(HttpClient client) : IHttpClientFactory
+    {
+        public HttpClient CreateClient(string name) => client;
     }
 
     private sealed class FixedClock : IUpdateClock

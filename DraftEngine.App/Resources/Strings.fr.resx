@@ -667,4 +667,5 @@
   <data name="Clause.Filter.All" xml:space="preserve"><value>Tous</value></data>
   <data name="Clause.Source.System" xml:space="preserve"><value>Système</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>Utilisateur</value></data>
+  <data name="Update.DisabledInBuild" xml:space="preserve"><value>Les vérifications de mise à jour sont désactivées dans cette version.</value></data>
 </root>

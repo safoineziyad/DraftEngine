@@ -28,6 +28,7 @@ public partial class UpdateFlowViewModel : ObservableObject
     private readonly UpdateSnapshotService _snapshot;
     private readonly ILocalizationService _localization;
     private UpdateManifest? _manifest;
+    private readonly bool _signingConfigured;
     private bool _remindedLater;
 
     /// <summary>Raised after a confirmed install so the shell can shut down cleanly.</summary>
@@ -110,6 +111,7 @@ public partial class UpdateFlowViewModel : ObservableObject
         _localization = localization ?? throw new ArgumentNullException(nameof(localization));
         _flowOptions = dependencies.Options;
         _service = dependencies.Service;
+        _signingConfigured = !string.IsNullOrWhiteSpace(dependencies.Options.PublicKeySpkiBase64);
 
         _automaticChecksEntry = settings.Current.UpdateChecksEnabled;
         _includeBetaEntry = settings.Current.UpdateIncludeBeta;
@@ -130,9 +132,14 @@ public partial class UpdateFlowViewModel : ObservableObject
         IAuthenticodeVerifier? authenticode)
     {
         var config = options?.Updates ?? new DraftEngine.App.Configuration.UpdateOptions();
+        // Without Updates:PublicKey no manifest can be trusted, so check cleanly skips
+        // with the disabled-in-this-build state instead of sending a request that fails.
+        var signingConfigured = !string.IsNullOrWhiteSpace(config.PublicKey);
         var flowOptions = new DraftEngine.Updates.UpdateOptions
         {
-            ChecksEnabled = (options?.Features.AutoUpdateEnabled ?? true) && settings.Current.UpdateChecksEnabled,
+            ChecksEnabled = signingConfigured &&
+                (options?.Features.AutoUpdateEnabled ?? true) &&
+                settings.Current.UpdateChecksEnabled,
             ManifestUrl = config.ManifestUrl,
             BetaManifestUrl = config.BetaManifestUrl,
             AllowedInstallerHosts = config.AllowedInstallerHosts,
@@ -141,9 +148,9 @@ public partial class UpdateFlowViewModel : ObservableObject
             UserAgent = "DraftEngine/" + AppVersion.Display,
         };
 
-        IManifestVerifier verifier = string.IsNullOrWhiteSpace(config.PublicKey)
-            ? new RejectAllManifestVerifier()
-            : new EcdsaManifestVerifier(config.PublicKey);
+        IManifestVerifier verifier = signingConfigured
+            ? new EcdsaManifestVerifier(config.PublicKey)
+            : new RejectAllManifestVerifier();
 
         var service = new UpdateService(
             httpClientFactory.CreateClient("updates"),
@@ -247,9 +254,12 @@ public partial class UpdateFlowViewModel : ObservableObject
         }
 
         _automaticChecksEntry = value;
-        _flowOptions.ChecksEnabled = value;
+        _flowOptions.ChecksEnabled = value && _signingConfigured;
         PersistSettings(settings => settings.UpdateChecksEnabled = value);
-        StatusMessage = _localization.GetString(value ? "Update.ChecksOn" : "Update.ChecksOff");
+        StatusMessage = _localization.GetString(
+            !_signingConfigured
+                ? "Update.DisabledInBuild"
+                : value ? "Update.ChecksOn" : "Update.ChecksOff");
     }
 
     partial void OnIncludeBetaChanged(bool value)
@@ -331,7 +341,8 @@ public partial class UpdateFlowViewModel : ObservableObject
                     break;
                 case UpdateCheckStatus.Disabled:
                     IsUpdateAvailable = false;
-                    StatusMessage = _localization.GetString("Update.Error.Disabled");
+                    StatusMessage = _localization.GetString(
+                        _signingConfigured ? "Update.Error.Disabled" : "Update.DisabledInBuild");
                     break;
                 default:
                     IsUpdateAvailable = false;

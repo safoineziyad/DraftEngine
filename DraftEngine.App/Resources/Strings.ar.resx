@@ -667,4 +667,5 @@
   <data name="Clause.Filter.All" xml:space="preserve"><value>الكل</value></data>
   <data name="Clause.Source.System" xml:space="preserve"><value>النظام</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>المستخدم</value></data>
+  <data name="Update.DisabledInBuild" xml:space="preserve"><value>فحوصات التحديث معطّلة في هذه النسخة.</value></data>
 </root>

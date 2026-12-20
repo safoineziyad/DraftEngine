@@ -667,4 +667,5 @@
   <data name="Clause.Filter.All" xml:space="preserve"><value>All</value></data>
   <data name="Clause.Source.System" xml:space="preserve"><value>System</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>User</value></data>
+  <data name="Update.DisabledInBuild" xml:space="preserve"><value>Update checks are disabled in this build.</value></data>
 </root>

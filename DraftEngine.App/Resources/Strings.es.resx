@@ -667,4 +667,5 @@
   <data name="Clause.Filter.All" xml:space="preserve"><value>Todos</value></data>
   <data name="Clause.Source.System" xml:space="preserve"><value>Sistema</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>Usuario</value></data>
+  <data name="Update.DisabledInBuild" xml:space="preserve"><value>Las comprobaciones de actualización están desactivadas en esta compilación.</value></data>
 </root>

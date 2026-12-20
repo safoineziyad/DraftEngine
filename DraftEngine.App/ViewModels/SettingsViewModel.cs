@@ -10,12 +10,14 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Services.Backup;
 using DraftEngine.App.Services.Localization;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.App.Services.Profiles;
 using DraftEngine.App.Services.Settings;
 using DraftEngine.App.Services.Updates;
 using DraftEngine.App.Themes;
 using DraftEngine.AI.Services;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using Serilog;
 
@@ -35,6 +37,9 @@ public partial class SettingsViewModel : ObservableObject
     private readonly IHttpClientFactory? _httpClientFactory;
     private readonly UpdateFlowViewModel? _updateFlow;
     private readonly IProfileService? _profileService;
+    private readonly DraftEngine.App.Services.Licensing.ILicenseService? _licenseService;
+    private readonly IPlanService? _planService;
+    private readonly IUpgradeDialogService? _upgradeDialog;
     private bool _isApplyingProfile;
     private bool _isLoading;
     private bool _isApplyingLanguage;
@@ -191,6 +196,18 @@ public partial class SettingsViewModel : ObservableObject
     [ObservableProperty]
     private bool aiConsentGranted;
 
+    [ObservableProperty]
+    private string licenseKey = string.Empty;
+
+    [ObservableProperty]
+    private bool isActivatingLicense;
+
+    [ObservableProperty]
+    private string licenseStatusText = string.Empty;
+
+    public bool IsLicensingEnabled => _licenseService?.IsEnabled == true;
+    public string CurrentPlanText => _localization.GetString($"Plan.State.{_planService?.State ?? PlanState.Free}");
+
     /// <summary>True when the term-months validation error should be shown.</summary>
     public bool HasTermMonthsError => !string.IsNullOrEmpty(TermMonthsError);
 
@@ -236,9 +253,15 @@ public partial class SettingsViewModel : ObservableObject
         IThemeService? themeService = null,
         IHttpClientFactory? httpClientFactory = null,
         UpdateFlowViewModel? updateFlow = null,
-        IProfileService? profileService = null)
+        IProfileService? profileService = null,
+        DraftEngine.App.Services.Licensing.ILicenseService? licenseService = null,
+        IPlanService? planService = null,
+        IUpgradeDialogService? upgradeDialog = null)
     {
         _profileService = profileService;
+        _licenseService = licenseService;
+        _planService = planService;
+        _upgradeDialog = upgradeDialog;
         _settingsService = settingsService ?? throw new ArgumentNullException(nameof(settingsService));
         _redactionService = redactionService;
         _backupService = backupService;
@@ -247,6 +270,9 @@ public partial class SettingsViewModel : ObservableObject
         _updateFlow = updateFlow;
         _localization = localization ?? LocalizationSource.Current.Service
             ?? throw new ArgumentNullException(nameof(localization));
+        LicenseStatusText = _licenseService is null
+            ? _localization.GetString("License.Status.Missing")
+            : LicenseStatusFormatter.Format(_localization, _licenseService.Current);
         PresetOptions =
         [
             new AiPresetChoice(AiProviderPreset.OpenAiCompatible, "Settings.PresetOpenAi", _localization),
@@ -332,12 +358,60 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>False while a backup operation is running.</summary>
     public bool CanUseBackup => !IsBackupBusy;
 
+    [RelayCommand]
+    private async Task ActivateLicenseAsync()
+    {
+        if (_licenseService is null || !_licenseService.IsEnabled)
+        {
+            LicenseStatusText = _localization.GetString("License.Status.Disabled");
+            return;
+        }
+
+        IsActivatingLicense = true;
+        try
+        {
+            var evaluation = await _licenseService.ActivateAsync(LicenseKey);
+            LicenseStatusText = LicenseStatusFormatter.Format(_localization, evaluation);
+            if (evaluation.IsUsable)
+            {
+                LicenseKey = string.Empty;
+            }
+
+            OnPropertyChanged(nameof(CurrentPlanText));
+        }
+        catch (Exception ex)
+        {
+            Log.Warning(ex, "License activation failed from Settings.");
+            LicenseStatusText = _localization.GetString("License.Status.ActivationFailed");
+        }
+        finally
+        {
+            IsActivatingLicense = false;
+        }
+    }
+
+    private bool EnsurePlan(PlanFeature feature)
+    {
+        if (_planService is null || _planService.CanUse(feature))
+        {
+            return true;
+        }
+
+        _upgradeDialog?.Show(feature, _planService.State);
+        return false;
+    }
+
     partial void OnIsBackupBusyChanged(bool value) => OnPropertyChanged(nameof(CanUseBackup));
 
     /// <summary>Writes a password-encrypted portable backup of all local data.</summary>
     [RelayCommand]
     private async Task ExportBackupAsync()
     {
+        if (!EnsurePlan(PlanFeature.BackupRestore))
+        {
+            return;
+        }
+
         if (_backupService is null)
         {
             return;
@@ -383,6 +457,11 @@ public partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private async Task RestoreBackupAsync()
     {
+        if (!EnsurePlan(PlanFeature.BackupRestore))
+        {
+            return;
+        }
+
         if (_backupService is null)
         {
             return;
@@ -447,6 +526,11 @@ public partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private async Task ExportDataAsync(string? format)
     {
+        if (!EnsurePlan(PlanFeature.DataExport))
+        {
+            return;
+        }
+
         if (_backupService is null)
         {
             return;
@@ -1010,6 +1094,11 @@ public partial class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(PageTitle));
         OnPropertyChanged(nameof(SupportedLanguages));
         OnPropertyChanged(nameof(ThemeOptions));
+        OnPropertyChanged(nameof(CurrentPlanText));
+        if (_licenseService is not null)
+        {
+            LicenseStatusText = LicenseStatusFormatter.Format(_localization, _licenseService.Current);
+        }
         foreach (var option in ThemeOptions)
         {
             option.RefreshLocalization();

@@ -529,6 +529,47 @@
 <data name="License.ActivateAutomation" xml:space="preserve"><value>Activar licencia</value></data>
 <data name="License.PasteKey" xml:space="preserve"><value>Pega la clave de licencia que recibiste.</value></data>
 <data name="License.ActivationFailed" xml:space="preserve"><value>No se pudo activar la licencia. Comprueba la clave e inténtalo de nuevo.</value></data>
+<data name="Settings.LicenseSection" xml:space="preserve"><value>Licencia y plan</value></data>
+<data name="License.OfflineRefresh" xml:space="preserve"><value>DraftEngine actualiza las licencias sin conexión. Inicia sesión en el sitio web, renueva la licencia y pega aquí la nueva clave. Esta aplicación sin conexión solo recibe los cambios de revocación al instalar una clave nueva.</value></data>
+<data name="License.Status.Disabled" xml:space="preserve"><value>La activación de licencias está deshabilitada; el plan Gratis está activo.</value></data>
+<data name="License.Status.Missing" xml:space="preserve"><value>No hay ninguna licencia instalada; el plan Gratis está activo.</value></data>
+<data name="License.Status.Malformed" xml:space="preserve"><value>La clave de licencia tiene un formato incorrecto.</value></data>
+<data name="License.Status.InvalidSignature" xml:space="preserve"><value>La firma de la licencia no es válida.</value></data>
+<data name="License.Status.InvalidPayload" xml:space="preserve"><value>La información de la licencia no es válida o está incompleta.</value></data>
+<data name="License.Status.NotYetValid" xml:space="preserve"><value>Esta licencia aún no es válida.</value></data>
+<data name="License.Status.Expired" xml:space="preserve"><value>La licencia ha caducado; el acceso al plan Gratis sigue disponible.</value></data>
+<data name="License.Status.Grace" xml:space="preserve"><value>La licencia está en período de gracia.</value></data>
+<data name="License.Status.Revoked" xml:space="preserve"><value>Esta licencia ha sido revocada.</value></data>
+<data name="License.Status.MachineMismatch" xml:space="preserve"><value>Esta licencia está registrada en otro dispositivo.</value></data>
+<data name="License.Status.ClockRollback" xml:space="preserve"><value>El reloj del sistema parece haberse atrasado; el acceso a la licencia está limitado.</value></data>
+<data name="License.Status.Valid" xml:space="preserve"><value>La licencia está activa.</value></data>
+<data name="License.Status.ValidUntil" xml:space="preserve"><value>La licencia está activa hasta el {0}.</value></data>
+<data name="License.Status.ActivationFailed" xml:space="preserve"><value>No se pudo activar la licencia. Comprueba la clave e inténtalo de nuevo.</value></data>
+<data name="License.Status.LoadFailed" xml:space="preserve"><value>No se pudo leer la licencia guardada.</value></data>
+<data name="Plan.RequiredPro" xml:space="preserve"><value>Actualiza a un plan de pago para usar esta función.</value></data>
+<data name="Plan.Upgrade.Title" xml:space="preserve"><value>Actualiza tu plan</value></data>
+<data name="Plan.Upgrade.Body" xml:space="preserve"><value>{0} requiere un plan de pago. Tu plan actual es {1}.</value></data>
+<data name="Plan.State.Free" xml:space="preserve"><value>Gratis</value></data>
+<data name="Plan.State.Pro" xml:space="preserve"><value>Pro</value></data>
+<data name="Plan.State.Max" xml:space="preserve"><value>Max</value></data>
+<data name="Plan.State.Expired" xml:space="preserve"><value>Caducado</value></data>
+<data name="Plan.State.Revoked" xml:space="preserve"><value>Revocado</value></data>
+<data name="Plan.State.Grace" xml:space="preserve"><value>Período de gracia</value></data>
+<data name="Plan.Feature.ContractType" xml:space="preserve"><value>este tipo de contrato</value></data>
+<data name="Plan.Feature.GenerateContract" xml:space="preserve"><value>la generación de contratos</value></data>
+<data name="Plan.Feature.AiPolish" xml:space="preserve"><value>la mejora con IA</value></data>
+<data name="Plan.Feature.AiAssistant" xml:space="preserve"><value>el asistente de IA</value></data>
+<data name="Plan.Feature.Analyze" xml:space="preserve"><value>este análisis</value></data>
+<data name="Plan.Feature.AnalyzeWithAi" xml:space="preserve"><value>el análisis con IA</value></data>
+<data name="Plan.Feature.ExportAnalysisReport" xml:space="preserve"><value>la exportación de informes de análisis</value></data>
+<data name="Plan.Feature.ClauseManagerRead" xml:space="preserve"><value>la biblioteca de cláusulas</value></data>
+<data name="Plan.Feature.ClauseManagerWrite" xml:space="preserve"><value>la edición de cláusulas</value></data>
+<data name="Plan.Feature.BackupRestore" xml:space="preserve"><value>las copias de seguridad y la restauración</value></data>
+<data name="Plan.Feature.DataExport" xml:space="preserve"><value>la exportación de datos</value></data>
+<data name="Plan.Feature.VersionRestore" xml:space="preserve"><value>la restauración de versiones</value></data>
+<data name="Plan.Feature.DuplicateContract" xml:space="preserve"><value>la duplicación de contratos</value></data>
+<data name="Plan.Feature.CleanDocumentExport" xml:space="preserve"><value>la exportación de documentos sin marca de agua</value></data>
+<data name="Plan.ClauseReadOnly" xml:space="preserve"><value>El plan Gratis permite consultar la biblioteca de cláusulas, pero no editarla.</value></data>
 <data name="Update.Banner" xml:space="preserve"><value>La versión {0} está disponible.</value></data>
 <data name="Update.WhatsNew" xml:space="preserve"><value>Novedades</value></data>
 <data name="Update.WhatsNewAutomation" xml:space="preserve"><value>Mostrar las notas de la versión</value></data>
@@ -584,4 +625,46 @@
   <data name="Analyze.DocumentEmpty" xml:space="preserve"><value>Elija un archivo para ver su texto aquí.</value></data>
   <data name="Contracts.ColumnActions" xml:space="preserve"><value>Acciones</value></data>
   <data name="Settings.DefaultGoverningLawSubdivision" xml:space="preserve"><value>Región o estado (opcional)</value></data>
+  <data name="Analyze.Status.AiSaved" xml:space="preserve"><value>Análisis guardado. La IA revisó el documento; {0} hallazgos de IA conservados, {1} descartados por no estar respaldados.</value></data>
+  <data name="Analyze.Status.SavedOffline" xml:space="preserve"><value>Análisis guardado. Las comprobaciones deterministas se completaron sin conexión.</value></data>
+  <data name="Analyze.Status.AnalysisFailed" xml:space="preserve"><value>No se pudo analizar el documento.</value></data>
+  <data name="Analyze.Status.ReportExported" xml:space="preserve"><value>Informe de revisión exportado. Incluye el aviso de revisión jurídica.</value></data>
+  <data name="Analyze.Status.ReportExportFailed" xml:space="preserve"><value>No se pudo exportar el informe.</value></data>
+  <data name="Analyze.Status.FixCopied" xml:space="preserve"><value>Corrección sugerida copiada al portapapeles.</value></data>
+  <data name="Analyze.Status.OpenFailed" xml:space="preserve"><value>No se pudo abrir ese análisis.</value></data>
+  <data name="Analyze.Status.Opened" xml:space="preserve"><value>Análisis guardado abierto.</value></data>
+  <data name="Analyze.Status.ChooseToArchive" xml:space="preserve"><value>Elige un análisis guardado para archivar.</value></data>
+  <data name="Analyze.Status.Archived" xml:space="preserve"><value>Análisis archivado. Sigue en la base de datos.</value></data>
+  <data name="Common.ClipboardUnavailable" xml:space="preserve"><value>El portapapeles no está disponible.</value></data>
+  <data name="Analyze.Dialog.ChooseFileTitle" xml:space="preserve"><value>Elegir un contrato para analizar</value></data>
+  <data name="Analyze.Dialog.ExportReportTitle" xml:space="preserve"><value>Exportar informe de revisión</value></data>
+  <data name="Analyze.Dialog.ContractFilter" xml:space="preserve"><value>Contratos (*.docx;*.pdf;*.txt)|*.docx;*.pdf;*.txt|DOCX (*.docx)|*.docx|PDF (*.pdf)|*.pdf|Texto (*.txt)|*.txt</value></data>
+  <data name="Analyze.Dialog.PdfFilter" xml:space="preserve"><value>PDF (*.pdf)|*.pdf</value></data>
+  <data name="Analyze.Dialog.DocxFilter" xml:space="preserve"><value>Documento de Word (*.docx)|*.docx</value></data>
+  <data name="Analyze.AiHint.WithKey" xml:space="preserve"><value>La revisión con IA usa la clave y el punto de conexión de Ajustes.</value></data>
+  <data name="Analyze.AiHint.NoKey" xml:space="preserve"><value>Configura una clave de API en Ajustes para usar la revisión con IA.</value></data>
+  <data name="Analyze.AiHint.ConsentRequired" xml:space="preserve"><value>La revisión con IA está desactivada hasta que des tu consentimiento en Ajustes.</value></data>
+  <data name="Analyze.FindingCount.One" xml:space="preserve"><value>1 hallazgo</value></data>
+  <data name="Analyze.FindingCount.Many" xml:space="preserve"><value>{0} hallazgos</value></data>
+  <data name="Analyze.ContractType.Generic" xml:space="preserve"><value>Otro / contrato genérico</value></data>
+  <data name="Analyze.Severity.Info" xml:space="preserve"><value>Info</value></data>
+  <data name="Analyze.Severity.Low" xml:space="preserve"><value>Bajo</value></data>
+  <data name="Analyze.Severity.Medium" xml:space="preserve"><value>Medio</value></data>
+  <data name="Analyze.Severity.High" xml:space="preserve"><value>Alto</value></data>
+  <data name="Analyze.Severity.Critical" xml:space="preserve"><value>Crítico</value></data>
+  <data name="About.Status.DiagnosticsCopied" xml:space="preserve"><value>Diagnósticos copiados (solo versión, Windows y .NET).</value></data>
+  <data name="About.Status.LogsOpenFailed" xml:space="preserve"><value>No se pudo abrir la carpeta de registros.</value></data>
+  <data name="About.Status.DataOpenFailed" xml:space="preserve"><value>No se pudo abrir la carpeta de datos.</value></data>
+  <data name="About.Status.LicensingDisabled" xml:space="preserve"><value>La licencia está desactivada en esta compilación.</value></data>
+  <data name="About.Status.ActivationFailed" xml:space="preserve"><value>No se pudo activar la licencia. Comprueba la clave e inténtalo de nuevo.</value></data>
+  <data name="About.Status.LicenseReadFailed" xml:space="preserve"><value>No se pudo leer la licencia guardada.</value></data>
+  <data name="About.Status.NoLicense" xml:space="preserve"><value>No se ha activado ninguna licencia.</value></data>
+  <data name="About.Status.ActiveLicense" xml:space="preserve"><value>Licencia {0} · caduca el {1}</value></data>
+  <data name="License.Status.NotActivated" xml:space="preserve"><value>No se ha activado ninguna licencia.</value></data>
+  <data name="License.Status.NotActivatedOnComputer" xml:space="preserve"><value>No se ha activado ninguna licencia en este equipo.</value></data>
+  <data name="License.Status.ReadFailed" xml:space="preserve"><value>No se pudo leer la licencia guardada. Vuelve a introducir tu clave de licencia.</value></data>
+  <data name="License.Status.PasteKey" xml:space="preserve"><value>Pega la clave de licencia que recibiste.</value></data>
+  <data name="Clause.Filter.All" xml:space="preserve"><value>Todos</value></data>
+  <data name="Clause.Source.System" xml:space="preserve"><value>Sistema</value></data>
+  <data name="Clause.Source.User" xml:space="preserve"><value>Usuario</value></data>
 </root>

@@ -2,6 +2,7 @@ using DraftEngine.AI.Services;
 using DraftEngine.App.Configuration;
 using DraftEngine.App.Services.Backup;
 using DraftEngine.App.Services.Localization;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.App.Themes;
 using DraftEngine.App.ViewModels;
 using DraftEngine.Core.Interfaces;
@@ -58,15 +59,17 @@ public static class ServiceRegistration
             new DraftEngine.App.Services.Analysis.AnalysisService(
                 provider.GetRequiredService<IDatabaseContextFactory>(),
                 provider.GetRequiredService<DraftEngine.App.Services.Settings.IAppSettingsService>(),
-                provider.GetRequiredService<DraftEngine.Analysis.IAiReviewer>()));
+                provider.GetRequiredService<DraftEngine.Analysis.IAiReviewer>(),
+                provider.GetRequiredService<DraftEngine.Core.Interfaces.IPlanService>()));
 
         // Portable encrypted backup/restore and plain data export.
         services.AddSingleton<IPortableBackupService>(provider => new PortableBackupService(
             provider.GetRequiredService<IDatabaseContextFactory>(),
             provider.GetRequiredService<DraftEngine.App.Services.Settings.IAppSettingsService>(),
-            protector: provider.GetRequiredService<DraftEngine.App.Services.Settings.ISecretProtector>()));
+            protector: provider.GetRequiredService<DraftEngine.App.Services.Settings.ISecretProtector>(),
+            planService: provider.GetRequiredService<DraftEngine.Core.Interfaces.IPlanService>()));
 
-        // Wizard draft persistence, licensing (disabled by default), update check (off by default).
+        // Wizard draft persistence, optional offline license activation and signed update checks.
         services.AddTransient<IWizardDraftService, WizardDraftService>();
         services.AddSingleton<
             DraftEngine.App.Services.Licensing.ILicenseVerifier,
@@ -74,6 +77,14 @@ public static class ServiceRegistration
         services.AddSingleton<
             DraftEngine.App.Services.Licensing.ILicenseService,
             DraftEngine.App.Services.Licensing.LicenseService>();
+        services.AddSingleton<TimeProvider>(TimeProvider.System);
+        services.AddSingleton<
+            DraftEngine.App.Services.Licensing.IMachineIdProvider,
+            DraftEngine.App.Services.Licensing.MachineIdProvider>();
+        services.AddSingleton<
+            DraftEngine.Core.Interfaces.IPlanService,
+            DraftEngine.App.Services.Licensing.PlanService>();
+        services.AddSingleton<IUpgradeDialogService, UpgradeDialogService>();
         // Signed update flow: one shared HTTP client, confirmation prompts and a pre-update snapshot.
         services.AddHttpClient("updates", client => client.Timeout = TimeSpan.FromSeconds(30));
         services.AddSingleton<DraftEngine.App.Services.Updates.IUpdatePrompt,

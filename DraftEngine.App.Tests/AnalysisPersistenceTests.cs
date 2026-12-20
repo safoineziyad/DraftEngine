@@ -63,7 +63,10 @@ public sealed class AnalysisPersistenceTests : IClassFixture<StartupFixture>
     public async Task MissingFile_IsReportedAsImportFailure()
     {
         await Assert.ThrowsAsync<DocumentImportException>(() =>
-            Service.AnalyzeFileAsync(Path.Combine(_fixture.Directory, "missing.docx"), null, useAi: false));
+            Service.AnalyzeFileAsync(
+                Path.Combine(_fixture.Directory, "missing.docx"),
+                PlaybookCatalog.MutualNda,
+                useAi: false));
     }
 
     private async Task<string> ReadRawResultAsync(int id)

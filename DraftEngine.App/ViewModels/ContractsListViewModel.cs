@@ -8,7 +8,9 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Services;
 using DraftEngine.App.Services.Localization;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using DraftEngine.Core.Models.ContractTypes;
 using Serilog;
@@ -37,6 +39,8 @@ public partial class ContractsListViewModel : ObservableObject
     private readonly INavigationService _navigation;
     private readonly IWizardDialogService _dialogs;
     private readonly ILocalizationService _localization;
+    private readonly IPlanService? _planService;
+    private readonly IUpgradeDialogService? _upgradeDialog;
     private List<Contract> _allContracts = new();
     private string? _errorKey;
 
@@ -102,13 +106,17 @@ public partial class ContractsListViewModel : ObservableObject
         IContractEditService contractEditService,
         INavigationService navigation,
         IWizardDialogService dialogs,
-        ILocalizationService? localization = null)
+        ILocalizationService? localization = null,
+        IPlanService? planService = null,
+        IUpgradeDialogService? upgradeDialog = null)
     {
         _contractService = contractService ?? throw new ArgumentNullException(nameof(contractService));
         _contractEditService = contractEditService ?? throw new ArgumentNullException(nameof(contractEditService));
         _navigation = navigation ?? throw new ArgumentNullException(nameof(navigation));
         _dialogs = dialogs ?? throw new ArgumentNullException(nameof(dialogs));
         _localization = localization ?? LocalizationSource.Current.Service ?? new LocalizationService();
+        _planService = planService;
+        _upgradeDialog = upgradeDialog;
 
         RebuildSortOptions();
         RebuildTypeFilters();
@@ -164,6 +172,12 @@ public partial class ContractsListViewModel : ObservableObject
     private async Task DuplicateAsync(Contract? contract)
     {
         if (contract is null || IsLoading) return;
+        if (_planService is not null &&
+            !_planService.CanUse(PlanFeature.DuplicateContract))
+        {
+            _upgradeDialog?.Show(PlanFeature.DuplicateContract, _planService.State);
+            return;
+        }
 
         IsLoading = true;
         ClearError();

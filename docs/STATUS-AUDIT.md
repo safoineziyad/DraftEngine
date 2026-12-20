@@ -1,5 +1,9 @@
 # DraftEngine v0.4.0 — Stage 0 Status Audit
 
+> **Historical snapshot 2026-11-08; later sections in this file and `docs/PROGRESS.md` supersede it.**
+> The 207-key / 313-test baseline below is from the start of the audit. Current state is tracked in
+> `docs/TRANSLATION-STATUS.md` and `docs/PROGRESS.md`.
+
 Audit date: 2026-11-08  
 Branch: `feature/i18n-theme`  
 Scope: documentation and code inspection only; no feature code changed.

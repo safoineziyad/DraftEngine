@@ -10,10 +10,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Services;
 using DraftEngine.App.Services.Localization;
+using DraftEngine.App.Services.Licensing;
 using DraftEngine.App.Services.Profiles;
 using DraftEngine.App.Services.Settings;
 using DraftEngine.App.ViewModels.NewContract;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models.ContractTypes;
 
 namespace DraftEngine.App.ViewModels;
@@ -44,6 +46,8 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     private readonly IContractTypeRegistry _contractTypeRegistry;
     private readonly ILocalizationService _localization;
     private readonly IProfileService? _profileService;
+    private readonly IPlanService? _planService;
+    private readonly IUpgradeDialogService? _upgradeDialog;
 
     /// <summary>Business profile sees the short not-legal-advice notice on this page.</summary>
     public bool ShowNotLegalAdviceNotice =>
@@ -138,6 +142,8 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     public string BackAutomationName => _localization.GetString("Wizard.BackAutomation");
     public string NextAutomationName => _localization.GetString("Wizard.NextAutomation");
     public string AiPolishAutomationName => _localization.GetString("Wizard.AiPolishAutomation");
+    public bool IsAiPolishLocked =>
+        _planService is not null && !_planService.CanUse(PlanFeature.AiPolish);
 
     /// <summary>Navigates to Settings to manage default country and jurisdiction preferences.</summary>
     [RelayCommand]
@@ -154,9 +160,13 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         IWizardDraftService drafts,
         IContractTypeRegistry? contractTypeRegistry = null,
         ILocalizationService? localization = null,
-        IProfileService? profileService = null)
+        IProfileService? profileService = null,
+        IPlanService? planService = null,
+        IUpgradeDialogService? upgradeDialog = null)
     {
         _profileService = profileService;
+        _planService = planService;
+        _upgradeDialog = upgradeDialog;
         _contractService = contractService;
         _clauseService = clauseService;
         _fieldService = fieldService;
@@ -189,6 +199,13 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     {
         if (option is null || !option.IsAvailable)
         {
+            return;
+        }
+
+        if (_planService is not null &&
+            !_planService.CanUse(PlanFeature.ContractType, option.Id))
+        {
+            _upgradeDialog?.Show(PlanFeature.ContractType, _planService.State);
             return;
         }
 
@@ -248,6 +265,8 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
     /// <inheritdoc cref="INavigationAware" />
     public void OnNavigatedTo(object? parameter)
     {
+        BuildContractTypes();
+        OnPropertyChanged(nameof(IsAiPolishLocked));
         ActivateWizard();
     }
 
@@ -290,7 +309,21 @@ public partial class NewContractViewModel : ObservableObject, INavigationAware
         foreach (var definition in _contractTypeRegistry.All)
         {
             ContractTypes.Add(new ContractTypeOptionViewModel(
-                definition, isAvailable: true, _localization));
+                definition,
+                isAvailable: true,
+                _localization,
+                isPlanLocked: _planService is not null &&
+                    !_planService.CanUse(PlanFeature.ContractType, definition.Id)));
+        }
+    }
+
+    partial void OnUseAiPolishChanged(bool value)
+    {
+        if (value && _planService is not null &&
+            !_planService.CanUse(PlanFeature.AiPolish))
+        {
+            UseAiPolish = false;
+            _upgradeDialog?.Show(PlanFeature.AiPolish, _planService.State);
         }
     }
 

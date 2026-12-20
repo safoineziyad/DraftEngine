@@ -49,6 +49,9 @@
                           IsEnabled="{Binding CanEditContract}"
                           AutomationProperties.Name="{loc:T ContractDetail.AiPolishAutomation}"
                           Foreground="{DynamicResource TextPrimaryBrush}" />
+                <TextBlock Text="{loc:T Plan.RequiredPro}" Style="{StaticResource SecondaryTextStyle}"
+                           VerticalAlignment="Center" Margin="4,0,0,0"
+                           Visibility="{Binding IsAiPolishLocked, Converter={StaticResource BoolToVis}}" />
                 <Button Content="{loc:T ContractDetail.ExportDocx}" Padding="14,0" Height="32" Margin="8,0,0,0"
                         AutomationProperties.Name="{loc:T ContractDetail.ExportDocxAutomation}"
                         Command="{Binding ExportDocxCommand}"
@@ -447,8 +450,14 @@
                                 Command="{Binding SendChatEditCommand}"
                                 IsEnabled="{Binding CanChat}">
                             <Button.ToolTip>
-                                <ToolTip Content="{loc:T ContractDetail.ApiKeyWarning}"
-                                         Visibility="{Binding ShowApiKeyWarning, Converter={StaticResource BoolToVis}}" />
+                                <ToolTip>
+                                    <StackPanel>
+                                        <TextBlock Text="{loc:T ContractDetail.ApiKeyWarning}"
+                                                   Visibility="{Binding ShowApiKeyWarning, Converter={StaticResource BoolToVis}}" />
+                                        <TextBlock Text="{loc:T Plan.RequiredPro}"
+                                                   Visibility="{Binding IsAiAssistantLocked, Converter={StaticResource BoolToVis}}" />
+                                    </StackPanel>
+                                </ToolTip>
                             </Button.ToolTip>
                         </Button>
                     </Grid>

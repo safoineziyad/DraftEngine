@@ -39,7 +39,9 @@ public static class ServiceCollectionExtensions
             provider.GetRequiredService<IFieldService>(),
             provider.GetService<IContractAiService>(),
             provider.GetService<ILogger<ContractService>>(),
-            provider.GetService<IAiRedactionService>()));
+            provider.GetService<IAiRedactionService>(),
+            provider.GetService<IClauseService>(),
+            provider.GetService<IPlanService>()));
 
         services.AddTransient<IChatService>(provider =>
             new ChatService(provider.GetRequiredService<IDatabaseContextFactory>()));

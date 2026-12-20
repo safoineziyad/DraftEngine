@@ -5,6 +5,7 @@ using System.Text.Json;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.ViewModels.NewContract;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using DraftEngine.Core.Models.ContractTypes;
 using DraftEngine.Core.Services;
@@ -40,6 +41,20 @@ public partial class NewContractViewModel
     {
         if (IsBusy)
         {
+            return;
+        }
+
+        if (_planService is not null &&
+            !_planService.CanUse(PlanFeature.ContractType, SelectedDefinition.Id))
+        {
+            _upgradeDialog?.Show(PlanFeature.ContractType, _planService.State);
+            return;
+        }
+
+        if (UseAiPolish && _planService is not null &&
+            !_planService.CanUse(PlanFeature.AiPolish))
+        {
+            _upgradeDialog?.Show(PlanFeature.AiPolish, _planService.State);
             return;
         }
 
@@ -103,6 +118,10 @@ public partial class NewContractViewModel
                 _dialogs.ShowError(_localization.GetString("Wizard.ErrorCreatedDraftClear"));
             }
             _navigation.Navigate("contract-detail", created.Id);
+        }
+        catch (PlanAccessDeniedException exception)
+        {
+            _upgradeDialog?.Show(exception.Feature, exception.State);
         }
         catch (Exception ex)
         {

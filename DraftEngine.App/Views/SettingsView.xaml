@@ -27,6 +27,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <!-- Header spans both columns -->
@@ -397,8 +398,31 @@
                 </StackPanel>
             </Border>
 
-            <!-- Row 5: Backup/data safety spans both columns -->
+            <!-- Row 5: License and plan -->
             <Border Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.LicenseSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}" />
+                    <TextBlock Text="{Binding CurrentPlanText}"
+                               Style="{StaticResource BodyTextStyle}" Margin="0,4,0,0" />
+                    <TextBlock Text="{Binding LicenseStatusText}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <TextBlock Text="{loc:T License.OfflineRefresh}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <TextBox Text="{Binding LicenseKey, UpdateSourceTrigger=PropertyChanged}"
+                             IsEnabled="{Binding IsLicensingEnabled}"
+                             AutomationProperties.Name="{loc:T License.KeyLabel}"
+                             ToolTip="{loc:T About.LicenseKeyTooltip}" />
+                    <Button Content="{loc:T License.Activate}" Padding="12,0" Height="32" Margin="0,8,0,0"
+                            HorizontalAlignment="Left"
+                            AutomationProperties.Name="{loc:T License.ActivateAutomation}"
+                            Command="{Binding ActivateLicenseCommand}"
+                            IsEnabled="{Binding IsLicensingEnabled}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Row 6: Backup/data safety spans both columns -->
+            <Border Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
                 <StackPanel>
                     <TextBlock Text="{loc:T Settings.BackupSection, Uppercase=True}"
                                Style="{StaticResource SectionHeaderStyle}" />
@@ -446,8 +470,8 @@
                 </StackPanel>
             </Border>
 
-            <!-- Row 6: Save bar spans both columns -->
-            <Border Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
+            <!-- Row 7: Save bar spans both columns -->
+            <Border Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

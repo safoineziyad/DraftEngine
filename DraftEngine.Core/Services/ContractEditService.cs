@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,14 +17,17 @@ namespace DraftEngine.Core.Services;
 public class ContractEditService : IContractEditService
 {
     private readonly IDatabaseContextFactory _databaseFactory;
+    private readonly IPlanService? _planService;
 
-    public ContractEditService(IDatabaseContextFactory databaseFactory)
+    public ContractEditService(IDatabaseContextFactory databaseFactory, IPlanService? planService = null)
     {
         _databaseFactory = databaseFactory;
+        _planService = planService;
     }
 
     public async Task<Contract?> DuplicateContractAsync(int sourceContractId, string newTitle)
     {
+        _planService?.Demand(PlanFeature.DuplicateContract);
         using var database = _databaseFactory.CreateContext();
         var source = await database.Set<Contract>().Include(c => c.ContractClauses).Include(c => c.ContractFields)
             .FirstOrDefaultAsync(c => c.Id == sourceContractId);

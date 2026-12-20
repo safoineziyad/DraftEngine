@@ -83,3 +83,6 @@ dist/
 artifacts/
 bin/
 obj/
+
+# Local diagnostic scratch project
+.tmpdiag/

@@ -28,6 +28,13 @@ public class PdfBuilder : IPdfBuilder
     private const string ArabicFont = "Amiri";
 
     public async Task<string> BuildPdfAsync(Contract contract, string fullContractText, string outputPath)
+        => await BuildPdfAsync(contract, fullContractText, outputPath, includeWatermark: false);
+
+    public async Task<string> BuildPdfAsync(
+        Contract contract,
+        string fullContractText,
+        string outputPath,
+        bool includeWatermark)
     {
         ArgumentNullException.ThrowIfNull(contract);
         ArgumentNullException.ThrowIfNull(fullContractText);
@@ -67,7 +74,8 @@ public class PdfBuilder : IPdfBuilder
                             segments,
                             parties,
                             signatures,
-                            isArabic))
+                            isArabic,
+                            includeWatermark))
                         .WithMetadata(new DocumentMetadata
                         {
                             Title = title,
@@ -97,7 +105,8 @@ public class PdfBuilder : IPdfBuilder
         IReadOnlyList<ContractSegment> segments,
         string parties,
         SignatureNames signatures,
-        bool isArabic)
+        bool isArabic,
+        bool includeWatermark)
     {
         container.Page(page =>
         {
@@ -188,6 +197,11 @@ public class PdfBuilder : IPdfBuilder
 
             page.Footer().AlignCenter().Text(text =>
             {
+                if (includeWatermark)
+                {
+                    text.Span("DraftEngine Free | ").Bold().FontSize(FooterFontSize);
+                }
+
                 text.Span("Page ").FontSize(FooterFontSize);
                 text.CurrentPageNumber().FontSize(FooterFontSize);
                 text.Span(" of ").FontSize(FooterFontSize);

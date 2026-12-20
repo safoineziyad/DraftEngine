@@ -234,6 +234,13 @@
                                                 <TextBlock Text="{loc:T Wizard.ComingSoon}" FontSize="11"
                                                            Foreground="{DynamicResource TextSecondaryBrush}" />
                                             </Border>
+                                            <Border Grid.Column="1" CornerRadius="2" Padding="8,3"
+                                                    Background="{DynamicResource PanelBrush}"
+                                                    Margin="8,0,0,0" VerticalAlignment="Top"
+                                                    Visibility="{Binding IsPlanLocked, Converter={StaticResource BoolToVis}}">
+                                                <TextBlock Text="{loc:T Plan.RequiredPro}" FontSize="11"
+                                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            </Border>
                                         </Grid>
                                         <TextBlock Grid.Row="1" Text="{Binding Description}"
                                                    Style="{StaticResource SecondaryTextStyle}"
@@ -471,6 +478,9 @@
                                   IsChecked="{Binding UseAiPolish}"
                                   AutomationProperties.Name="{Binding AiPolishAutomationName}"
                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                        <TextBlock Text="{loc:T Plan.RequiredPro}"
+                                   Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0"
+                                   Visibility="{Binding IsAiPolishLocked, Converter={StaticResource BoolToVis}}" />
                     </StackPanel>
                 </ScrollViewer>
 

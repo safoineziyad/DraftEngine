@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using DraftEngine.Core.Enums;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using DraftEngine.Core.Models.ContractTypes;
 using Microsoft.EntityFrameworkCore;
@@ -51,6 +52,7 @@ public class ContractService : IContractService
     private readonly IClauseService? _clauseService;
     private readonly IContractAiService? _aiService;
     private readonly IAiRedactionService? _redaction;
+    private readonly IPlanService? _planService;
     private readonly ILogger<ContractService>? _logger;
 
     /// <summary>Creates the contract service.</summary>
@@ -69,7 +71,8 @@ public class ContractService : IContractService
         IContractAiService? aiService = null,
         ILogger<ContractService>? logger = null,
         IAiRedactionService? redaction = null,
-        IClauseService? clauseService = null)
+        IClauseService? clauseService = null,
+        IPlanService? planService = null)
     {
         ArgumentNullException.ThrowIfNull(databaseFactory);
         ArgumentNullException.ThrowIfNull(fieldService);
@@ -79,12 +82,14 @@ public class ContractService : IContractService
         _logger = logger;
         _redaction = redaction;
         _clauseService = clauseService;
+        _planService = planService;
     }
 
     /// <inheritdoc />
     public async Task<Contract> CreateAsync(Contract contract)
     {
         ArgumentNullException.ThrowIfNull(contract);
+        _planService?.Demand(PlanFeature.ContractType, contract.ContractType);
 
         using var database = _databaseFactory.CreateContext();
 
@@ -232,6 +237,13 @@ public class ContractService : IContractService
             throw new InvalidOperationException(ContractNotFound);
         }
 
+        _planService?.Demand(PlanFeature.ContractType, contract.ContractType);
+        _planService?.Demand(PlanFeature.GenerateContract);
+        if (useAiPolish)
+        {
+            _planService?.Demand(PlanFeature.AiPolish);
+        }
+
         if (selectedClauseIds is { Count: > 0 })
         {
             await SyncSelectionAsync(database, contract, selectedClauseIds);
@@ -347,6 +359,7 @@ public class ContractService : IContractService
     /// </summary>
     public async Task<AiEditPreview> PreviewChatEditAsync(int contractId, string userInstruction)
     {
+        _planService?.Demand(PlanFeature.AiAssistant);
         ValidateInstruction(userInstruction);
 
         using var database = _databaseFactory.CreateContext();
@@ -430,6 +443,7 @@ public class ContractService : IContractService
         string userInstruction,
         string updatedText)
     {
+        _planService?.Demand(PlanFeature.AiAssistant);
         ValidateInstruction(userInstruction);
         if (string.IsNullOrWhiteSpace(updatedText))
         {
@@ -546,6 +560,7 @@ public class ContractService : IContractService
     /// <inheritdoc />
     public async Task<string> RevertToVersionAsync(int contractId, int versionId)
     {
+        _planService?.Demand(PlanFeature.VersionRestore);
         using var database = _databaseFactory.CreateContext();
 
         var contract = await database.Set<Contract>()

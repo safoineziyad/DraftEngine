@@ -38,8 +38,18 @@ The update flow uses the named `updates` `HttpClient`, registered through
 | Update check (`UpdateService.CheckAsync`) | One HTTPS `GET` to the configured stable or beta manifest URL. Its only application-identifying header is `User-Agent: DraftEngine/<version>`; `Accept: application/json` is content negotiation. No query string, contract, party, settings, or other user data is sent. Checks are enabled by default and can be disabled in Settings. | `updates` (`IHttpClientFactory`) |
 | Confirmed update download (`UpdateService.DownloadAsync`) | `GET` to the installer URL from the verified manifest, restricted to configured installer hosts. The request asks only for the installer; no contract or profile data is sent. The downloaded bytes are verified before launch. | `updates` (`IHttpClientFactory`) |
 
+## License activation and refresh
+
+License activation is offline. The user obtains or refreshes a DE1 key on the DraftEngine
+website and pastes it into the desktop app. The app verifies the RSA-SHA256 signature with its
+embedded public key and stores the key encrypted locally. The desktop does not call the website's
+license refresh endpoint, transmit the machine binding, or send account or contract data for
+licensing. A later revocation or account change is not visible to the offline app until the user
+installs a refreshed key; expired keys are evaluated locally using the configured grace period.
+
 ## Other network activity
 
 No other application HTTP clients, web requests, sockets, telemetry, or translation-provider
 calls were found in the source scan. Installer launch and “open folder” actions start local
-processes and are not application network requests.
+processes and are not application network requests. Desktop license activation and refresh are
+also local-only; refreshing a key in the user's web session is outside the desktop application.

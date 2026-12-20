@@ -30,6 +30,12 @@ public enum LicenseStatus
     /// <summary>The license has expired but is still inside the offline grace period.</summary>
     InGrace,
 
+    /// <summary>The signed issuer marked this license as revoked.</summary>
+    Revoked,
+
+    /// <summary>The signed license is bound to a different machine.</summary>
+    MachineMismatch,
+
     /// <summary>The license is valid.</summary>
     Valid,
 

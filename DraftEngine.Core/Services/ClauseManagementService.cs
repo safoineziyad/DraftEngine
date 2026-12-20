@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using DraftEngine.Core.Interfaces;
+using DraftEngine.Core.Licensing;
 using DraftEngine.Core.Models;
 using DraftEngine.Core.Models.ContractTypes;
 using Microsoft.EntityFrameworkCore;
@@ -18,11 +19,13 @@ namespace DraftEngine.Core.Services;
 public class ClauseManagementService : IClauseManagementService
 {
     private readonly IDatabaseContextFactory _databaseFactory;
+    private readonly IPlanService? _planService;
     private static readonly Regex PlaceholderPattern = new(@"\{\{([\w\-.]+)\}\}", RegexOptions.Compiled);
 
-    public ClauseManagementService(IDatabaseContextFactory databaseFactory)
+    public ClauseManagementService(IDatabaseContextFactory databaseFactory, IPlanService? planService = null)
     {
         _databaseFactory = databaseFactory;
+        _planService = planService;
     }
 
     public async Task<List<Clause>> GetClausesAsync(string contractType, string? category = null, string? source = null)
@@ -53,6 +56,7 @@ public class ClauseManagementService : IClauseManagementService
 
     public async Task<Clause> CreateUserClauseAsync(string contractType, Clause clause)
     {
+        _planService?.Demand(PlanFeature.ClauseManagerWrite);
         using var database = _databaseFactory.CreateContext();
         var created = new Clause
         {
@@ -76,6 +80,7 @@ public class ClauseManagementService : IClauseManagementService
 
     public async Task<Clause?> UpdateUserClauseAsync(int clauseId, Clause clause)
     {
+        _planService?.Demand(PlanFeature.ClauseManagerWrite);
         using var database = _databaseFactory.CreateContext();
         var existing = await database.Set<Clause>().FirstOrDefaultAsync(c =>
             c.Id == clauseId && c.Source == "User" && !c.IsArchived);
@@ -92,6 +97,7 @@ public class ClauseManagementService : IClauseManagementService
 
     public async Task DuplicateClauseAsync(int sourceClauseId, string contractType)
     {
+        _planService?.Demand(PlanFeature.ClauseManagerWrite);
         using var database = _databaseFactory.CreateContext();
         var source = await database.Set<Clause>().FirstOrDefaultAsync(c => c.Id == sourceClauseId && !c.IsArchived);
         if (source is null) return;
@@ -116,6 +122,7 @@ public class ClauseManagementService : IClauseManagementService
 
     public async Task ArchiveUserClauseAsync(int clauseId)
     {
+        _planService?.Demand(PlanFeature.ClauseManagerWrite);
         using var database = _databaseFactory.CreateContext();
         var clause = await database.Set<Clause>().FirstOrDefaultAsync(c =>
             c.Id == clauseId && c.Source == "User" && !c.IsArchived);

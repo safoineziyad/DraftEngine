@@ -23,6 +23,9 @@
             <TextBlock Text="{Binding PageTitle}" Style="{StaticResource PageTitleStyle}" />
             <TextBlock Text="{loc:T Clause.Subtitle}"
                        Style="{StaticResource SecondaryTextStyle}" Margin="0,4,0,0" />
+            <TextBlock Text="{loc:T Plan.ClauseReadOnly}"
+                       Style="{StaticResource SecondaryTextStyle}" Margin="0,6,0,0"
+                       Visibility="{Binding IsReadOnly, Converter={StaticResource BoolToVis}}" />
         </StackPanel>
 
         <!-- Clause list -->

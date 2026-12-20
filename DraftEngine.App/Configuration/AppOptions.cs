@@ -49,8 +49,9 @@ public sealed class AppOptions
         options.Data.ConnectionString = configuration["Data:ConnectionString"] ?? options.Data.ConnectionString;
         options.Serilog.FilePath = configuration["Serilog:FilePath"] ?? options.Serilog.FilePath;
 
-        // Commercial features stay opt-in except for the non-identifying GitHub auto-update check.
-        options.Features.LicensingEnabled = ReadBool(configuration, "Features:LicensingEnabled");
+        // A missing license receives Free entitlements; activation itself is optional.
+        options.Features.LicensingEnabled = ReadBool(
+            configuration, "Features:LicensingEnabled", options.Features.LicensingEnabled);
         options.Features.LicenseGracePeriodDays = ReadNonNegativeInt(
             configuration, "Features:LicenseGracePeriodDays", options.Features.LicenseGracePeriodDays);
         options.Features.AutoUpdateEnabled = ReadBool(
@@ -177,8 +178,8 @@ public sealed class UpdateOptions
 
 public sealed class FeatureOptions
 {
-    /// <summary>Gets or sets whether the offline license check/activation screen is enabled.</summary>
-    public bool LicensingEnabled { get; set; }
+    /// <summary>Gets or sets whether signed license activation is enabled.</summary>
+    public bool LicensingEnabled { get; set; } = true;
 
     /// <summary>Gets or sets how many days after expiry the app keeps working offline.</summary>
     public int LicenseGracePeriodDays { get; set; } = 14;

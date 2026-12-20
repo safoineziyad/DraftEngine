@@ -9,4 +9,7 @@ namespace DraftEngine.Core.Interfaces;
 public interface IDocxBuilder
 {
     Task<string> BuildDocxAsync(Contract contract, string fullContractText, string outputPath);
+
+    Task<string> BuildDocxAsync(Contract contract, string fullContractText, string outputPath, bool includeWatermark) =>
+        BuildDocxAsync(contract, fullContractText, outputPath);
 }

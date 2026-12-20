@@ -110,6 +110,9 @@ public sealed class FullSystemStressTest
             .Build();
 
         var options = AppOptions.Load(configuration);
+        // This stress test covers generation, editing and export for every contract type,
+        // independent of plan gating. Run it with licensing off.
+        options.Features.LicensingEnabled = false;
         Assert.Contains(dataDirectory, options.Data.ConnectionString, StringComparison.OrdinalIgnoreCase);
 
         var services = new ServiceCollection();

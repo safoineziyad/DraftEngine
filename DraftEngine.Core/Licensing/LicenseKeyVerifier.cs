@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -35,11 +36,13 @@ public sealed class LicenseKeyVerifier
     /// <param name="now">The current UTC time.</param>
     /// <param name="gracePeriod">Allowed offline time after expiry. Defaults to 14 days.</param>
     /// <param name="lastVerifiedUtc">The last successful local check, used to detect clock rollback.</param>
+    /// <param name="machineId">Current machine identifier for licenses with a signed machine binding.</param>
     public LicenseEvaluation Verify(
         string? licenseKey,
         DateTimeOffset now,
         TimeSpan? gracePeriod = null,
-        DateTimeOffset? lastVerifiedUtc = null)
+        DateTimeOffset? lastVerifiedUtc = null,
+        string? machineId = null)
     {
         if (string.IsNullOrWhiteSpace(licenseKey))
         {
@@ -82,7 +85,17 @@ public sealed class LicenseKeyVerifier
         LicensePayload? payload;
         try
         {
-            payload = JsonSerializer.Deserialize<LicensePayload>(payloadBytes, LicenseKeyCodec.JsonOptions);
+            using var document = JsonDocument.Parse(payloadBytes);
+            if (document.RootElement.ValueKind != JsonValueKind.Object ||
+                !HasRequiredPayloadFields(document.RootElement))
+            {
+                return new LicenseEvaluation(
+                    LicenseStatus.InvalidPayload,
+                    null,
+                    "This license key is not valid for DraftEngine.");
+            }
+
+            payload = JsonSerializer.Deserialize<LicensePayload>(document.RootElement.GetRawText(), LicenseKeyCodec.JsonOptions);
         }
         catch (JsonException)
         {
@@ -91,10 +104,30 @@ public sealed class LicenseKeyVerifier
 
         if (payload is null ||
             !string.Equals(payload.Product, "DraftEngine", StringComparison.OrdinalIgnoreCase) ||
-            string.IsNullOrWhiteSpace(payload.Tier) ||
+            !IsSupportedTier(payload.Tier) ||
+            string.IsNullOrWhiteSpace(payload.LicenseId) ||
+            string.IsNullOrWhiteSpace(payload.DisplayName) ||
+            string.IsNullOrWhiteSpace(payload.Email) ||
             payload.IssuedAt == default)
         {
             return new LicenseEvaluation(LicenseStatus.InvalidPayload, null, "This license key is not valid for DraftEngine.");
+        }
+
+        if (payload.Revoked)
+        {
+            return new LicenseEvaluation(
+                LicenseStatus.Revoked,
+                payload,
+                "This license has been revoked. Contact DraftEngine support.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(payload.MachineId) &&
+            !string.Equals(payload.MachineId, machineId, StringComparison.Ordinal))
+        {
+            return new LicenseEvaluation(
+                LicenseStatus.MachineMismatch,
+                payload,
+                "This license is bound to a different computer.");
         }
 
         // Allow a little clock skew for freshly issued keys.
@@ -144,5 +177,28 @@ public sealed class LicenseKeyVerifier
             LicenseStatus.Expired,
             payload,
             $"This license expired on {expiresAt.UtcDateTime:yyyy-MM-dd}.");
+    }
+
+    private static bool IsSupportedTier(string? tier) =>
+        string.Equals(tier, "Free", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(tier, "Pro", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(tier, "Max", StringComparison.OrdinalIgnoreCase);
+
+    private static bool HasRequiredPayloadFields(JsonElement payload)
+    {
+        string[] requiredFields =
+        [
+            "LicenseId",
+            "DisplayName",
+            "Email",
+            "Product",
+            "Tier",
+            "IssuedAt",
+            "ExpiresAt"
+        ];
+
+        return requiredFields.All(requiredField =>
+            payload.EnumerateObject().Any(property =>
+                string.Equals(property.Name, requiredField, StringComparison.OrdinalIgnoreCase)));
     }
 }

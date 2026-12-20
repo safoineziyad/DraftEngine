@@ -127,23 +127,13 @@ public partial class App : Application
             var themeService = _host.Services.GetRequiredService<IThemeService>();
             themeService.Initialize(settingsService.Current.Theme);
 
-            // Offline license gate (only when Features:LicensingEnabled is on). With the
-            // default configuration this block is skipped entirely and startup is unchanged.
+            // License state is loaded for plan gating. Missing, expired, or revoked licenses
+            // continue on the Free plan; activation is never a startup requirement.
             if (_appOptions.Features.LicensingEnabled)
             {
                 var licenseService = _host.Services.GetRequiredService<
                     DraftEngine.App.Services.Licensing.ILicenseService>();
-                var evaluation = await licenseService.LoadAsync();
-                if (!evaluation.IsUsable)
-                {
-                    var activation = new LicenseActivationWindow(licenseService);
-                    ThemeService.TrySetDarkTitleBar(activation, themeService.AppliedTheme == AppliedTheme.Dark);
-                    if (activation.ShowDialog() != true)
-                    {
-                        Shutdown();
-                        return;
-                    }
-                }
+                await licenseService.LoadAsync();
             }
 
             var mainWindow = new MainWindow

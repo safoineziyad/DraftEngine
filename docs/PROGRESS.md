@@ -256,3 +256,9 @@ onboarding, About, licensing behind a flag.
 - **Docs.** Added `docs/LICENSING.md` and `docs/AI-VERIFICATION.md`; updated `docs/NETWORK-CALLS.md` and `docs/INVARIANTS.md` #9. Added AI error-class tests for AccessDenied, RateLimited and Unknown.
 - **Housekeeping.** Removed unreferenced `Themes/Colors.xaml`; version bumped to `0.4.0-beta.3` / `0.4.0.3`; Inno Setup is not installed on this machine, so no installer was built.
 - **Evidence.** `dotnet build DraftEngine.sln -c Release` 0 warnings / 0 errors; full test run with a fresh `DRAFTENGINE_DATA_DIR` passes (counts recorded in the batch report). UI not visually checked; Arabic RTL still unseen.
+
+### Activation window wiring and beta.3 installer batch (2026-12-20)
+
+- **Activation window.** Added `ILicenseActivationDialogService` and `LicenseActivationDialogService` to show `LicenseActivationWindow` as a modal owned by the main window. Settings license card and About license section each have a localized `Change license key` button (EN/FR/AR/ES, 666 keys per language). On a true dialog result the view model reloads the license and refreshes plan and status text without restart. `LicenseActivationWiringTests` cover activated and cancelled paths in both view models.
+- **Installer.** Inno Setup 6 was found at `%LOCALAPPDATA%\Programs\Inno Setup 6\ISCC.exe`. `scripts/build-installer.ps1` produced `installer/Output/DraftEngine-Setup-0.4.0-beta.3.exe` (14,611,179 bytes, SHA-256 `111dbdccce66d29620c5ff8c1f7039ac036083fe31300bf5dc9f7826417a9f04`), file version 0.4.0.3, display version 0.4.0-beta.3, unsigned. Published as pre-release `v0.4.0-beta.3` (tag on `ce90bc6`); the installer and build output are not committed.
+- **Not verified:** installer wizard, installed app and the activation dialog were not opened or visually checked.

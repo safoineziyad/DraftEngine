@@ -38,4 +38,5 @@ NEXT STEP: push `integration/rc1` after the gate, then start Phase 2 review.
 - `integration/rc1` merged into `main` at the licensing merge commit. All conflicts resolved; resx union is 663 keys before the new `Update.DisabledInBuild` key (664 after).
 - Plan gating now skips when `Features:LicensingEnabled` is false; DI wiring passes `IClauseService` and `IPlanService` to `ContractService`.
 - Follow-up batch added update-key safety, localized license activation status, docs, tests and the `0.4.0-beta.3` version bump.
+- Follow-up (2026-12-20): wired the modal activation window to `Change license key` buttons in Settings and About (commit `ce90bc6`), built the unsigned `0.4.0-beta.3` installer (file version `0.4.0.3`) and published pre-release `v0.4.0-beta.3`.
 - NEXT STEP: run Paddle/site E2E, have the maintainer supply `Updates:PublicKey`, and review Arabic RTL visually.

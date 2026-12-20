@@ -111,6 +111,10 @@ desktop network refresh call exists in this build. If a future build adds refres
 `Licensing:RefreshUrl` only when that URL is configured and the stored subscription is active; it
 must not send contract data and must remain opt-in.
 
+## Activation window entry points
+
+Settings and About each have inline activation (paste key, press Activate). They also have a `Change license key` button that opens `LicenseActivationWindow` as a modal dialog owned by the main window. When the dialog returns true, the view model calls `ILicenseService.LoadAsync()` and updates the plan and status text immediately; no app restart is needed. The dialog service is `ILicenseActivationDialogService` (WPF implementation `LicenseActivationDialogService`).
+
 ## Privacy
 
 - No telemetry, analytics, or background upload for licensing.

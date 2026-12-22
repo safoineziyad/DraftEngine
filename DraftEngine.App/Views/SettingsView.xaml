@@ -28,6 +28,7 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
             <!-- Header spans both columns -->
@@ -476,8 +477,27 @@
                 </StackPanel>
             </Border>
 
-            <!-- Row 7: Save bar spans both columns -->
-            <Border Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
+            <!-- Row 7: Danger zone -->
+            <Border Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="{loc:T Settings.DangerZoneSection, Uppercase=True}"
+                               Style="{StaticResource SectionHeaderStyle}"
+                               Foreground="{DynamicResource DangerBrush}" />
+                    <TextBlock Text="{loc:T Settings.DangerZoneDescription}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,4,0,8" />
+                    <TextBlock Text="{loc:T Settings.DeleteAllDataWarning}"
+                               Style="{StaticResource SecondaryTextStyle}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <Button Content="{loc:T Settings.DeleteAllData}" Padding="12,0" Height="32"
+                            HorizontalAlignment="Left"
+                            Foreground="{DynamicResource DangerBrush}"
+                            AutomationProperties.Name="{loc:T Settings.DeleteAllDataAutomation}"
+                            Command="{Binding DeleteAllLocalDataCommand}"
+                            IsEnabled="{Binding CanUseBackup}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Row 8: Save bar spans both columns -->
+            <Border Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="3" Style="{StaticResource Card}">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />

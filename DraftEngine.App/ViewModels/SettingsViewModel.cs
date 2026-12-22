@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Linq;
 using System.IO;
 using System.Net.Http;
@@ -11,6 +12,7 @@ using CommunityToolkit.Mvvm.Input;
 using DraftEngine.App.Services.Backup;
 using DraftEngine.App.Services.Localization;
 using DraftEngine.App.Services.Licensing;
+using DraftEngine.App.Services.Privacy;
 using DraftEngine.App.Services.Profiles;
 using DraftEngine.App.Services.Settings;
 using DraftEngine.App.Services.Updates;
@@ -41,6 +43,8 @@ public partial class SettingsViewModel : ObservableObject
     private readonly IPlanService? _planService;
     private readonly IUpgradeDialogService? _upgradeDialog;
     private readonly ILicenseActivationDialogService? _activationDialog;
+    private readonly ILocalDataResetService? _localDataResetService;
+    private readonly IDeleteAllDataDialogService? _deleteAllDataDialog;
     private bool _isApplyingProfile;
     private bool _isLoading;
     private bool _isApplyingLanguage;
@@ -258,8 +262,12 @@ public partial class SettingsViewModel : ObservableObject
         DraftEngine.App.Services.Licensing.ILicenseService? licenseService = null,
         IPlanService? planService = null,
         IUpgradeDialogService? upgradeDialog = null,
-        ILicenseActivationDialogService? licenseActivationDialog = null)
+        ILicenseActivationDialogService? licenseActivationDialog = null,
+        ILocalDataResetService? localDataResetService = null,
+        IDeleteAllDataDialogService? deleteAllDataDialog = null)
     {
+        _localDataResetService = localDataResetService;
+        _deleteAllDataDialog = deleteAllDataDialog;
         _profileService = profileService;
         _licenseService = licenseService;
         _planService = planService;
@@ -614,6 +622,100 @@ public partial class SettingsViewModel : ObservableObject
         {
             IsBackupBusy = false;
         }
+    }
+
+    /// <summary>
+    /// Danger zone: asks for a typed DELETE confirmation, deletes all local user data and
+    /// offers to restart DraftEngine. The user is warned in the confirmation dialog to export
+    /// a backup first.
+    /// </summary>
+    [RelayCommand]
+    private async Task DeleteAllLocalDataAsync()
+    {
+        if (IsBackupBusy || _localDataResetService is null || _deleteAllDataDialog is null)
+        {
+            return;
+        }
+
+        if (!_deleteAllDataDialog.ShowDialog())
+        {
+            return;
+        }
+
+        IsBackupBusy = true;
+        try
+        {
+            var result = await _localDataResetService.ResetAsync();
+            if (result.FilesNotRemoved > 0)
+            {
+                Log.Warning(
+                    "Local data reset removed {Rows} contract row(s) but {Failed} file(s) could not be removed.",
+                    result.ContractsRemoved,
+                    result.FilesNotRemoved);
+                SetBackupStatus("Settings.ErrorDeleteAllData");
+                return;
+            }
+
+            if (_licenseService is not null && _licenseService.IsEnabled)
+            {
+                try
+                {
+                    await _licenseService.LoadAsync();
+                    LicenseStatusText = LicenseStatusFormatter.Format(_localization, _licenseService.Current);
+                    OnPropertyChanged(nameof(CurrentPlanText));
+                }
+                catch (Exception ex)
+                {
+                    Log.Warning("License reload after local reset failed ({ExceptionType}).", ex.GetType().Name);
+                }
+            }
+
+            SetBackupStatus("Settings.DeleteAllDataDone");
+            PromptRestartAfterReset();
+        }
+        catch (Exception ex)
+        {
+            Log.Error(ex, "Local data reset failed.");
+            SetBackupStatus("Settings.ErrorDeleteAllData");
+        }
+        finally
+        {
+            IsBackupBusy = false;
+        }
+    }
+
+    private void PromptRestartAfterReset()
+    {
+        if (Application.Current is null)
+        {
+            return;
+        }
+
+        var answer = MessageBox.Show(
+            Text("Settings.DeleteAllDataRestartPrompt"),
+            Text("Settings.DeleteAllDataRestartTitle"),
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question,
+            MessageBoxResult.Yes);
+        if (answer != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        try
+        {
+            var processPath = Environment.ProcessPath;
+            if (!string.IsNullOrWhiteSpace(processPath))
+            {
+                Process.Start(new ProcessStartInfo(processPath) { UseShellExecute = true });
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Warning("Could not restart DraftEngine after local reset ({ExceptionType}).", ex.GetType().Name);
+        }
+
+        Application.Current.Shutdown();
     }
 
     /// <summary>Masks or reveals the API key.</summary>

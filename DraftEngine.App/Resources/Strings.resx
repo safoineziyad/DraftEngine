@@ -673,4 +673,20 @@
   <data name="Clause.Source.System" xml:space="preserve"><value>System</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>User</value></data>
   <data name="Update.DisabledInBuild" xml:space="preserve"><value>Update checks are disabled in this build.</value></data>
+  <data name="Settings.DangerZoneSection" xml:space="preserve"><value>Danger zone</value></data>
+  <data name="Settings.DangerZoneDescription" xml:space="preserve"><value>Irreversible actions on the data stored on this computer.</value></data>
+  <data name="Settings.DeleteAllData" xml:space="preserve"><value>Delete all local data</value></data>
+  <data name="Settings.DeleteAllDataAutomation" xml:space="preserve"><value>Delete all local data</value></data>
+  <data name="Settings.DeleteAllDataWarning" xml:space="preserve"><value>Permanently removes from this computer all contracts, intake answers, custom clauses, versions, chat history, analyses, drafts, settings, license, logs and app-owned backups. Export a backup first if you want to keep your data. Backups saved in another folder are not touched.</value></data>
+  <data name="Settings.DeleteAllDataDone" xml:space="preserve"><value>Local data deleted. Restart DraftEngine.</value></data>
+  <data name="Settings.DeleteAllDataRestartTitle" xml:space="preserve"><value>Restart DraftEngine</value></data>
+  <data name="Settings.DeleteAllDataRestartPrompt" xml:space="preserve"><value>Local data deleted. Restart DraftEngine now?</value></data>
+  <data name="Settings.ErrorDeleteAllData" xml:space="preserve"><value>Local data could not be fully deleted. Close DraftEngine and try again.</value></data>
+  <data name="DeleteAllData.WindowTitle" xml:space="preserve"><value>Delete all local data</value></data>
+  <data name="DeleteAllData.Heading" xml:space="preserve"><value>Delete all local data</value></data>
+  <data name="DeleteAllData.Body" xml:space="preserve"><value>This permanently removes from this computer all contracts, intake answers, custom clauses, versions, chat history, analyses, drafts, settings, license, logs, app-owned backups and pre-update snapshots. It does not remove the application or backups you saved in another folder. This cannot be undone: export an encrypted backup first if you want to keep your data.</value></data>
+  <data name="DeleteAllData.ConfirmLabel" xml:space="preserve"><value>Type DELETE to confirm</value></data>
+  <data name="DeleteAllData.ConfirmAutomation" xml:space="preserve"><value>Confirmation text</value></data>
+  <data name="DeleteAllData.DeleteButton" xml:space="preserve"><value>Delete all local data</value></data>
+  <data name="DeleteAllData.CancelButton" xml:space="preserve"><value>Cancel</value></data>
 </root>

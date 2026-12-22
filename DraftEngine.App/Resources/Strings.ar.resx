@@ -673,4 +673,20 @@
   <data name="Clause.Source.System" xml:space="preserve"><value>النظام</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>المستخدم</value></data>
   <data name="Update.DisabledInBuild" xml:space="preserve"><value>فحوصات التحديث معطّلة في هذه النسخة.</value></data>
+  <data name="Settings.DangerZoneSection" xml:space="preserve"><value>منطقة الخطر</value></data>
+  <data name="Settings.DangerZoneDescription" xml:space="preserve"><value>إجراءات لا يمكن التراجع عنها على البيانات المخزنة على هذا الكمبيوتر.</value></data>
+  <data name="Settings.DeleteAllData" xml:space="preserve"><value>حذف جميع البيانات المحلية</value></data>
+  <data name="Settings.DeleteAllDataAutomation" xml:space="preserve"><value>حذف جميع البيانات المحلية</value></data>
+  <data name="Settings.DeleteAllDataWarning" xml:space="preserve"><value>يحذف نهائيًا من هذا الكمبيوتر جميع العقود وإجابات الاستبيان والبنود المخصصة والإصدارات وسجل المحادثة والتحليلات والمسودات والإعدادات والترخيص والسجلات والنسخ الاحتياطية الخاصة بالتطبيق. صدّر نسخة احتياطية أولًا إذا أردت الاحتفاظ ببياناتك. لا تُحذف النسخ المحفوظة في مجلد آخر.</value></data>
+  <data name="Settings.DeleteAllDataDone" xml:space="preserve"><value>تم حذف البيانات المحلية. أعد تشغيل DraftEngine.</value></data>
+  <data name="Settings.DeleteAllDataRestartTitle" xml:space="preserve"><value>إعادة تشغيل DraftEngine</value></data>
+  <data name="Settings.DeleteAllDataRestartPrompt" xml:space="preserve"><value>تم حذف البيانات المحلية. هل تريد إعادة تشغيل DraftEngine الآن؟</value></data>
+  <data name="Settings.ErrorDeleteAllData" xml:space="preserve"><value>تعذر حذف البيانات المحلية بالكامل. أغلق DraftEngine وحاول مرة أخرى.</value></data>
+  <data name="DeleteAllData.WindowTitle" xml:space="preserve"><value>حذف جميع البيانات المحلية</value></data>
+  <data name="DeleteAllData.Heading" xml:space="preserve"><value>حذف جميع البيانات المحلية</value></data>
+  <data name="DeleteAllData.Body" xml:space="preserve"><value>يحذف هذا الإجراء نهائيًا من هذا الكمبيوتر جميع العقود وإجابات الاستبيان والبنود المخصصة والإصدارات وسجل المحادثة والتحليلات والمسودات والإعدادات والترخيص والسجلات والنسخ الاحتياطية الخاصة بالتطبيق ولقطات ما قبل التحديث. لا يحذف التطبيق ولا النسخ الاحتياطي المحفوظة في مجلد آخر. لا يمكن التراجع عن هذا الإجراء: صدّر نسخة احتياطية مشفرة أولًا إذا أردت الاحتفاظ ببياناتك.</value></data>
+  <data name="DeleteAllData.ConfirmLabel" xml:space="preserve"><value>اكتب DELETE للتأكيد</value></data>
+  <data name="DeleteAllData.ConfirmAutomation" xml:space="preserve"><value>نص التأكيد</value></data>
+  <data name="DeleteAllData.DeleteButton" xml:space="preserve"><value>حذف جميع البيانات المحلية</value></data>
+  <data name="DeleteAllData.CancelButton" xml:space="preserve"><value>إلغاء</value></data>
 </root>

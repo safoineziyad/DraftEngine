@@ -673,4 +673,20 @@
   <data name="Clause.Source.System" xml:space="preserve"><value>Système</value></data>
   <data name="Clause.Source.User" xml:space="preserve"><value>Utilisateur</value></data>
   <data name="Update.DisabledInBuild" xml:space="preserve"><value>Les vérifications de mise à jour sont désactivées dans cette version.</value></data>
+  <data name="Settings.DangerZoneSection" xml:space="preserve"><value>Zone sensible</value></data>
+  <data name="Settings.DangerZoneDescription" xml:space="preserve"><value>Actions irréversibles sur les données enregistrées sur cet ordinateur.</value></data>
+  <data name="Settings.DeleteAllData" xml:space="preserve"><value>Supprimer toutes les données locales</value></data>
+  <data name="Settings.DeleteAllDataAutomation" xml:space="preserve"><value>Supprimer toutes les données locales</value></data>
+  <data name="Settings.DeleteAllDataWarning" xml:space="preserve"><value>Supprime définitivement de cet ordinateur tous les contrats, réponses du questionnaire, clauses personnalisées, versions, historiques de chat, analyses, brouillons, paramètres, licence, journaux et sauvegardes de l&apos;application. Exportez d&apos;abord une sauvegarde si vous voulez conserver vos données. Les sauvegardes enregistrées dans un autre dossier ne sont pas touchées.</value></data>
+  <data name="Settings.DeleteAllDataDone" xml:space="preserve"><value>Données locales supprimées. Redémarrez DraftEngine.</value></data>
+  <data name="Settings.DeleteAllDataRestartTitle" xml:space="preserve"><value>Redémarrer DraftEngine</value></data>
+  <data name="Settings.DeleteAllDataRestartPrompt" xml:space="preserve"><value>Données locales supprimées. Redémarrer DraftEngine maintenant ?</value></data>
+  <data name="Settings.ErrorDeleteAllData" xml:space="preserve"><value>Les données locales n&apos;ont pas pu être supprimées complètement. Fermez DraftEngine et réessayez.</value></data>
+  <data name="DeleteAllData.WindowTitle" xml:space="preserve"><value>Supprimer toutes les données locales</value></data>
+  <data name="DeleteAllData.Heading" xml:space="preserve"><value>Supprimer toutes les données locales</value></data>
+  <data name="DeleteAllData.Body" xml:space="preserve"><value>Cette action supprime définitivement de cet ordinateur tous les contrats, réponses du questionnaire, clauses personnalisées, versions, historiques de chat, analyses, brouillons, paramètres, licence, journaux, sauvegardes de l&apos;application et instantanés avant mise à jour. Elle ne supprime pas l&apos;application ni les sauvegardes que vous avez enregistrées dans un autre dossier. Cette action est irréversible : exportez d&apos;abord une sauvegarde chiffrée si vous voulez conserver vos données.</value></data>
+  <data name="DeleteAllData.ConfirmLabel" xml:space="preserve"><value>Saisissez DELETE pour confirmer</value></data>
+  <data name="DeleteAllData.ConfirmAutomation" xml:space="preserve"><value>Texte de confirmation</value></data>
+  <data name="DeleteAllData.DeleteButton" xml:space="preserve"><value>Supprimer toutes les données locales</value></data>
+  <data name="DeleteAllData.CancelButton" xml:space="preserve"><value>Annuler</value></data>
 </root>

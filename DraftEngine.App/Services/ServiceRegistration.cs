@@ -3,6 +3,7 @@ using DraftEngine.App.Configuration;
 using DraftEngine.App.Services.Backup;
 using DraftEngine.App.Services.Localization;
 using DraftEngine.App.Services.Licensing;
+using DraftEngine.App.Services.Privacy;
 using DraftEngine.App.Themes;
 using DraftEngine.App.ViewModels;
 using DraftEngine.Core.Interfaces;
@@ -86,6 +87,12 @@ public static class ServiceRegistration
             DraftEngine.App.Services.Licensing.PlanService>();
         services.AddSingleton<IUpgradeDialogService, UpgradeDialogService>();
         services.AddSingleton<ILicenseActivationDialogService, LicenseActivationDialogService>();
+
+        // Local privacy controls: export (existing backup service) and delete-all-local-data.
+        services.AddSingleton<ILocalDataResetService>(provider => new LocalDataResetService(
+            provider.GetRequiredService<IDatabaseContextFactory>(),
+            provider.GetRequiredService<DraftEngine.App.Services.Settings.IAppSettingsService>()));
+        services.AddSingleton<IDeleteAllDataDialogService, DeleteAllDataDialogService>();
         // Signed update flow: one shared HTTP client, confirmation prompts and a pre-update snapshot.
         services.AddHttpClient("updates", client => client.Timeout = TimeSpan.FromSeconds(30));
         services.AddSingleton<DraftEngine.App.Services.Updates.IUpdatePrompt,

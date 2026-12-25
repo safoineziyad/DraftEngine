@@ -136,7 +136,8 @@ public sealed class AppSettingsService : IAppSettingsService
         // Keep the in-memory copy in sync (decrypt fresh from what we just stored).
         Current = LoadFromDisk();
         SettingsChanged?.Invoke();
-        Log.Information("Settings saved to {Path}.", _settingsPath);
+        // Log only a generic message: the full path can contain the Windows user name.
+        Log.Information("Settings saved.");
     }
 
     /// <inheritdoc />

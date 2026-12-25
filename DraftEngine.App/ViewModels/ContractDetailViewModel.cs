@@ -1120,11 +1120,11 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         }
         catch (Exception ex)
         {
+            // Do not log the export path: it can contain the Windows user name.
             Log.Warning(
                 ex,
-                "Exported {FileType} to {Path} but could not record it in the export history.",
-                fileType,
-                finalPath);
+                "Exported {FileType} but could not record it in the export history.",
+                fileType);
             return false;
         }
     }
@@ -1331,7 +1331,8 @@ public partial class ContractDetailViewModel : ObservableObject, INavigationAwar
         catch (Exception ex)
         {
             // The export itself succeeded; an unopenable file (deleted, no handler) is not an error.
-            Log.Warning(ex, "Failed to open the exported file {Path}.", path);
+            // Do not log the file path: it can contain the Windows user name.
+            Log.Warning(ex, "Failed to open the exported file.");
         }
     }
 

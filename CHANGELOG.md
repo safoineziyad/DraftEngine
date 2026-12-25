@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased — security, privacy and completion (after 0.4.0-beta.3)
+### Added
+- Security policy (`SECURITY.md`) and technical security notes (`docs/SECURITY.md`).
+- Security regression test map (`docs/SECURITY-TESTS.md`) with new tests for DE1 wrong-product keys, export filename path traversal and the PDF page cap.
+- Settings Danger zone: "Delete all local data" with a typed-DELETE confirmation. It clears all user rows, resets the local user record, keeps system clauses and removes local settings, license, logs, app-owned backups and pre-update snapshots. A restart prompt follows the reset.
+- Local data reset and log privacy tests, plus a portable backup export coverage test.
+- English, French, Arabic and Spanish strings for the Danger zone and delete-all-data dialog (685 keys per language).
+
+### Changed
+- Log privacy: settings save, export history and open-exported-file warnings no longer log full file paths, which can contain the Windows user name. They log only generic messages or the file type. All other log lines record only counts, types, exception type names, ids or localization keys.
+
 ## [0.4.0-beta.3] - 2026-12-20
 ### Added
 - Offline DE1 licensing and Free/Pro/Max plan gating merged into `main`, with a 14-day grace period and no startup block.

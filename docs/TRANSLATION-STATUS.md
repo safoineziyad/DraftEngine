@@ -2,16 +2,16 @@
 
 > The 17 pre-existing duplicate keys per file were removed to mirror main's ea717e4/252a06c repair (no key added, renamed or re-translated).
 
-Updated: 2026-12-20
+Updated: 2026-12-25
 
 ## Resource coverage
 
 | Language | Resource file | Keys | Key parity | Human review |
 |---|---|---:|---|---|
-| English | `DraftEngine.App/Resources/Strings.resx` | 669 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
-| French | `DraftEngine.App/Resources/Strings.fr.resx` | 669 | Pass | Native-speaker review still required |
-| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 669 | Pass | Native-speaker and RTL layout review still required |
-| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 669 | Pass | Native-speaker review still required |
+| English | `DraftEngine.App/Resources/Strings.resx` | 685 | Pass: `LocalizationResourceTests.AllLanguages_HaveTheSameKeys` | Source language |
+| French | `DraftEngine.App/Resources/Strings.fr.resx` | 685 | Pass | Native-speaker review still required |
+| Arabic | `DraftEngine.App/Resources/Strings.ar.resx` | 685 | Pass | Native-speaker and RTL layout review still required |
+| Spanish | `DraftEngine.App/Resources/Strings.es.resx` | 685 | Pass | Native-speaker review still required |
 
 `LocalizationResourceTests.NoTranslationValue_IsEmpty` and
 `LocalizationResourceTests.EveryLocMarkupKey_ExistsInEveryLanguage` enforce non-empty
@@ -45,14 +45,14 @@ has not been viewed in any language, including Arabic RTL.**
 
 ## Licensing and updates batch (2026-12-20)
 
-`Update.DisabledInBuild` was added in EN/FR/AR/ES (664 keys at that time; 669 now) for the clean skip when
+`Update.DisabledInBuild` was added in EN/FR/AR/ES (664 keys at that time; 685 now) for the clean skip when
 `Updates:PublicKey` is empty. `UpdateFlowViewModelTests.EmptyPublicKey_DisablesChecksCleanlyWithoutRequestsOrErrors`
 and `LicenseLocalizationTests` cover the new behavior. **All new values are machine-drafted and
 not human-reviewed; UI has not been visually checked in Arabic RTL.**
 
 ## Remaining literal audit (2026-12-20, B5)
 
-Three further keys were added in EN/FR/AR/ES (666 keys after Task 3; 669 after B5):
+Three further keys were added in EN/FR/AR/ES (666 keys after Task 3; 685 now):
 
 - `Wizard.Type.*.Name` is now used by dashboard/list contract rows, the contracts-list type filter and the clause-manager contract type picker (canonical ids stay unchanged; labels follow the active language).
 - `Settings.DefaultProviderName` and `Settings.AiProviderName` localize the fallback names shown for migrated or unnamed AI provider profiles in `AppSettingsService`.
@@ -76,3 +76,17 @@ Three further keys were added in EN/FR/AR/ES (666 keys after Task 3; 669 after B
 - **Visual verification.** No screen has been checked visually in any language; Arabic RTL
   is wired through the shared window style (`FlowDirection` binding) but has not been seen.
 - **Human review.** All non-English values remain machine-drafted.
+
+## Local data controls batch (2026-12-25, C3)
+
+16 new keys in EN/FR/AR/ES bring each language from 669 to **685** keys:
+`Settings.DangerZoneSection`, `Settings.DangerZoneDescription`, `Settings.DeleteAllData`,
+`Settings.DeleteAllDataAutomation`, `Settings.DeleteAllDataWarning`, `Settings.DeleteAllDataDone`,
+`Settings.DeleteAllDataRestartTitle`, `Settings.DeleteAllDataRestartPrompt`,
+`Settings.ErrorDeleteAllData`, `DeleteAllData.WindowTitle`, `DeleteAllData.Heading`,
+`DeleteAllData.Body`, `DeleteAllData.ConfirmLabel`, `DeleteAllData.ConfirmAutomation`,
+`DeleteAllData.DeleteButton`, `DeleteAllData.CancelButton`.
+`LocalizationResourceTests.AllLanguages_HaveTheSameKeys`, `NoTranslationValue_IsEmpty` and
+`EveryLocMarkupKey_ExistsInEveryLanguage` pass. **All new values are machine-drafted and not
+human-reviewed; the Danger zone and dialog have not been visually checked, including Arabic RTL.**
+The website locales (EN/FR/AR dictionaries) are unchanged in this run.

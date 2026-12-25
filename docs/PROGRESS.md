@@ -1,5 +1,20 @@
 # DraftEngine — Progress
 
+## Security, privacy and completion run (2026-12-25)
+
+| Task | Status | Notes |
+|---|---|---|
+| C1 — NuGet vulnerability audit | Done | `dotnet list DraftEngine.sln package --vulnerable --include-transitive`: no vulnerable packages. |
+| C2 — Desktop security docs | Done | `SECURITY.md` (policy) and `docs/SECURITY.md` (technical controls, limitations). |
+| C3 — Local data controls | Done | Portable backup export coverage test; Settings Danger zone "Delete all local data" with typed-DELETE modal and restart prompt; 16 new keys in EN/FR/AR/ES (685 per language). |
+| C4 — Log privacy | Done | Removed full-path logs from settings save and two export warnings; added `LogPrivacyTests` (marker path and fake API key must not appear in logs). |
+| C5 — Security test map | Done | `docs/SECURITY-TESTS.md`; added DE1 wrong-product, filename traversal and PDF page cap tests. One listed gap: total uncompressed DOCX size cap has no dedicated test. |
+| C6 — Docs and translation status | Done | CHANGELOG and this file updated; `docs/TRANSLATION-STATUS.md` counts corrected to 685 keys per language. |
+
+Final gates at the end of this run: Release build 0 warnings / 0 errors; 652 tests passed, 0 failed
+(`DraftEngine.Analysis.Tests` 32, `DraftEngine.Tests` 379, `DraftEngine.App.Tests` 241);
+no vulnerable NuGet packages. Version stays 0.4.0-beta.3. No UI was visually verified in this run.
+
 ## v0.4.0 (Phase 2A)
 
 | Stage | Status | Notes |

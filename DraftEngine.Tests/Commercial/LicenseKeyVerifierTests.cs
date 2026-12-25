@@ -46,6 +46,18 @@ public sealed class LicenseKeyVerifierTests : IDisposable
     }
 
     [Fact]
+    public void Verify_RejectsKeyForAnotherProduct()
+    {
+        var payload = ValidPayload();
+        payload.Product = "OtherApp";
+
+        var evaluation = _verifier.Verify(Sign(payload), _now);
+
+        Assert.Equal(LicenseStatus.InvalidPayload, evaluation.Status);
+        Assert.False(evaluation.IsUsable);
+    }
+
+    [Fact]
     public void Verify_RejectsTamperedPayload()
     {
         var key = Sign(ValidPayload());

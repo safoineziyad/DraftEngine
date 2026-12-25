@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO;
 using DraftEngine.App.Services;
 
 namespace DraftEngine.App.Tests;
@@ -33,6 +34,22 @@ public sealed class ExportFileNameSanitizerTests
         Assert.Equal("A_B.docx", ExportFileNameSanitizer.Sanitize("A\u0001B", "docx"));
         Assert.Equal("Contract.docx", ExportFileNameSanitizer.Sanitize("  ...  ", "docx"));
         Assert.Equal("Contract.docx", ExportFileNameSanitizer.Sanitize(null, "docx"));
+    }
+
+    [Theory]
+    [InlineData("..\\..\\evil")]
+    [InlineData("../../etc/passwd")]
+    [InlineData("folder/name")]
+    [InlineData("C:\\Users\\someone\\secret")]
+    public void PathTraversal_AndDirectorySeparators_AreReplaced(string rawName)
+    {
+        var name = ExportFileNameSanitizer.Sanitize(rawName, "docx");
+
+        Assert.DoesNotContain('/', name);
+        Assert.DoesNotContain('\\', name);
+        Assert.DoesNotContain(':', name);
+        Assert.Equal(name, Path.GetFileName(name));
+        Assert.True(ExportFileNameSanitizer.IsSafe(name));
     }
 
     [Fact]
